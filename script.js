@@ -36,9 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "MyCite Journals",
       "hero.viewProjects": "Explore Systems & IoT",
       "hero.downloadResume": "Download Latest Resume",
-      "hero.lanyardHint": "Drag to swing • Click Back to flip 3D",
-      "pass.flipBack": "Back",
-      "pass.flipFront": "Front",
+      "hero.lanyardHint": "Click card to flip • Drag to swing",
       "pass.coreStack": "CORE ENGINEERING STACK",
       "pass.academic": "VERIFIED INSTITUTION",
       "hero.askAi": "Ask Al-Amin AI",
@@ -214,9 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "Jurnal MyCite",
       "hero.viewProjects": "Lihat Sistem & IoT",
       "hero.downloadResume": "Muat Turun Resume Terkini",
-      "hero.lanyardHint": "Tarik untuk hayun • Klik Belakang untuk pusing 3D",
-      "pass.flipBack": "Belakang",
-      "pass.flipFront": "Depan",
+      "hero.lanyardHint": "Klik kad untuk pusing • Tarik untuk hayun",
       "pass.coreStack": "TERAS TEKNOLOGI KEJURUTERAAN",
       "pass.academic": "INSTITUSI DISAHKAN",
       "hero.askAi": "Tanya AI Al-Amin",
@@ -558,64 +554,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // -------------------------------------------------------------------------
-  // 5. Interactive Lanyard ID Card Swing & 3D Tilt Physics
+  // 5. Interactive Lanyard ID Card Swing, 3D Tilt & Smooth Click-to-Flip Physics
   // -------------------------------------------------------------------------
   const lanyardRig = document.getElementById('lanyardRig');
   const idBadgeCard = document.getElementById('idBadgeCard');
   const idCardSheen = document.getElementById('idCardSheen');
+  const passFlipper = document.getElementById('passFlipper');
 
   if (lanyardRig && idBadgeCard) {
     let angle = 0;
-    let velocity = 0.08;
+    let velocity = 0.06;
     let tiltX = 0;
     let tiltY = 0;
     let targetTiltX = 0;
     let targetTiltY = 0;
+
+    // Smooth delta-time damped spring for 3D flip (0° <-> 180°)
+    let isFlipped = false;
+    let flipAngle = 0;
+    let flipVelocity = 0;
+
     let isDragging = false;
+    let hasDragged = false;
     let startX = 0;
+    let startY = 0;
     let dragAngle = 0;
     let time = 0;
+    let lastTimestamp = performance.now();
 
-    // Gentle damped spring pendulum + 3D perspective animation loop
-    function animateLanyard() {
-      time += 0.022;
+    function animateLanyard(now) {
+      // Normalize dt to 60fps frames (clamped so tab-switches never explode physics)
+      const dt = Math.min(2.2, Math.max(0.25, (now - lastTimestamp) / 16.6667));
+      lastTimestamp = now;
+      time += 0.02 * dt;
 
+      // 1. Pendulum swing physics
       if (isDragging) {
-        angle += (dragAngle - angle) * 0.35;
+        const lerp = 1 - Math.pow(1 - 0.28, dt);
+        angle += (dragAngle - angle) * lerp;
         velocity = 0;
       } else {
-        // Spring force back toward gentle natural idle sway
-        const idleTarget = Math.sin(time) * 1.4;
-        const stiffness = 0.055;
-        const damping = 0.91;
-        const force = (idleTarget - angle) * stiffness;
-        velocity = (velocity + force) * damping;
-        angle += velocity;
+        const idleTarget = Math.sin(time) * 1.25;
+        const stiffness = 0.048;
+        const damping = Math.pow(0.92, dt);
+        velocity = (velocity + (idleTarget - angle) * stiffness * dt) * damping;
+        angle += velocity * dt;
       }
 
-      tiltX += (targetTiltX - tiltX) * 0.14;
-      tiltY += (targetTiltY - tiltY) * 0.14;
+      // 2. Hover 3D tilt smoothing
+      const tiltLerp = 1 - Math.pow(1 - 0.14, dt);
+      tiltX += (targetTiltX - tiltX) * tiltLerp;
+      tiltY += (targetTiltY - tiltY) * tiltLerp;
 
-      lanyardRig.style.transform = `rotateZ(${angle.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+      // 3. Smooth spring 3D flip physics (0° <-> 180°)
+      const targetFlip = isFlipped ? 180 : 0;
+      const flipStiffness = 0.075;
+      const flipDamping = Math.pow(0.84, dt);
+      flipVelocity = (flipVelocity + (targetFlip - flipAngle) * flipStiffness * dt) * flipDamping;
+      flipAngle += flipVelocity * dt;
+
+      // Subtle natural scale lift mid-flip for fluid 3D feel
+      const flipLift = Math.sin((Math.max(0, Math.min(180, flipAngle)) * Math.PI) / 180) * 0.032;
+
+      lanyardRig.style.transform = `rotateZ(${angle.toFixed(3)}deg) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg)`;
+      if (passFlipper) {
+        passFlipper.style.transform = `rotateY(${flipAngle.toFixed(3)}deg) scale(${(1 + flipLift).toFixed(4)})`;
+      }
+
       requestAnimationFrame(animateLanyard);
     }
     requestAnimationFrame(animateLanyard);
 
-    // Mouse hover 3D tilt + specular glare movement
+    // Mouse hover 3D tilt + holographic specular glare
     idBadgeCard.addEventListener('pointermove', (e) => {
       if (isDragging) return;
       const rect = idBadgeCard.getBoundingClientRect();
       const normX = (e.clientX - rect.left) / rect.width - 0.5;
       const normY = (e.clientY - rect.top) / rect.height - 0.5;
 
-      targetTiltY = normX * 14;
-      targetTiltX = -normY * 12;
+      targetTiltY = normX * 13;
+      targetTiltX = -normY * 11;
 
       if (idCardSheen) {
         const px = ((normX + 0.5) * 100).toFixed(1);
         const py = ((normY + 0.5) * 100).toFixed(1);
-        idCardSheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 64%)`;
-        idCardSheen.style.opacity = '0.55';
+        idCardSheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(147, 197, 253, 0.45) 0%, rgba(167, 139, 250, 0.16) 34%, rgba(255, 255, 255, 0) 66%)`;
+        idCardSheen.style.opacity = '0.58';
       }
     });
 
@@ -623,15 +647,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isDragging) {
         targetTiltX = 0;
         targetTiltY = 0;
-        if (idCardSheen) idCardSheen.style.opacity = '0.28';
+        if (idCardSheen) idCardSheen.style.opacity = '0.32';
       }
     });
 
-    // Grab & drag to swing lanyard with release momentum (ignore clicks on flip buttons & links)
+    // Click to smoothly flip 3D OR drag horizontally to swing lanyard
     lanyardRig.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, a')) return;
+      if (e.target.closest('a')) return;
       isDragging = true;
+      hasDragged = false;
       startX = e.clientX;
+      startY = e.clientY;
       dragAngle = angle;
       lanyardRig.classList.add('dragging');
       lanyardRig.setPointerCapture(e.pointerId);
@@ -640,41 +666,39 @@ document.addEventListener('DOMContentLoaded', () => {
     lanyardRig.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const deltaX = e.clientX - startX;
-      dragAngle = Math.max(-24, Math.min(24, -deltaX * 0.16));
-      targetTiltY = Math.max(-16, Math.min(16, deltaX * 0.08));
-      targetTiltX = 4;
+      const deltaY = e.clientY - startY;
+      if (Math.hypot(deltaX, deltaY) > 7) {
+        hasDragged = true;
+      }
+      if (hasDragged) {
+        dragAngle = Math.max(-24, Math.min(24, -deltaX * 0.15));
+        targetTiltY = Math.max(-14, Math.min(14, deltaX * 0.07));
+        targetTiltX = 3;
+      }
     });
 
     function releaseLanyard(e) {
       if (!isDragging) return;
       isDragging = false;
       lanyardRig.classList.remove('dragging');
-      velocity = -dragAngle * 0.12;
-      targetTiltX = 0;
-      targetTiltY = 0;
       if (e && lanyardRig.hasPointerCapture && lanyardRig.hasPointerCapture(e.pointerId)) {
         lanyardRig.releasePointerCapture(e.pointerId);
       }
+
+      if (!hasDragged) {
+        // Pure click/tap on the card -> buttery-smooth 3D spring flip!
+        isFlipped = !isFlipped;
+        if (passFlipper) passFlipper.classList.toggle('is-flipped', isFlipped);
+        velocity += isFlipped ? 0.95 : -0.95;
+      } else {
+        velocity = -dragAngle * 0.11;
+      }
+      targetTiltX = 0;
+      targetTiltY = 0;
     }
 
     lanyardRig.addEventListener('pointerup', releaseLanyard);
     lanyardRig.addEventListener('pointercancel', releaseLanyard);
-
-    // 3D Pass Flip Interaction (Front <-> Back)
-    const passFlipper = document.getElementById('passFlipper');
-    const passFlipFrontBtn = document.getElementById('passFlipFrontBtn');
-    const passFlipBackBtn = document.getElementById('passFlipBackBtn');
-
-    function togglePassFlip(e) {
-      if (e) e.stopPropagation();
-      if (!passFlipper) return;
-      passFlipper.classList.toggle('is-flipped');
-      velocity += passFlipper.classList.contains('is-flipped') ? 1.15 : -1.15;
-    }
-
-    if (passFlipFrontBtn) passFlipFrontBtn.addEventListener('click', togglePassFlip);
-    if (passFlipBackBtn) passFlipBackBtn.addEventListener('click', togglePassFlip);
-    idBadgeCard.addEventListener('dblclick', togglePassFlip);
   }
 
   // -------------------------------------------------------------------------

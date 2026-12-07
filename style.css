@@ -1519,17 +1519,14 @@ svg {
   z-index: 6;
 }
 
-/* 3D Flippable Inner Smartcard */
+/* 3D Flippable Inner Smartcard (Spring-Physics Driven via JS rAF) */
 .pass-flipper {
   position: relative;
   width: 100%;
   height: 454px;
   transform-style: preserve-3d;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pass-flipper.is-flipped {
-  transform: rotateY(180deg);
+  will-change: transform;
+  cursor: pointer;
 }
 
 .pass-face {
@@ -1549,6 +1546,11 @@ svg {
 .pass-back {
   transform: rotateY(180deg);
   background: linear-gradient(168deg, #0b1224 0%, #070b15 62%, #0f172a 100%);
+}
+
+.pass-flipper:not(.is-flipped) .pass-back,
+.pass-flipper.is-flipped .pass-front {
+  pointer-events: none;
 }
 
 /* Dynamic Holographic Sheen */
@@ -1799,26 +1801,23 @@ svg {
   letter-spacing: 0.08em;
 }
 
-.pass-flip-btn {
+.pass-live-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.35);
-  background: rgba(59, 130, 246, 0.16);
-  color: #93c5fd;
-  font-size: 0.68rem;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  letter-spacing: 0.08em;
+  color: #34d399;
 }
 
-.pass-flip-btn:hover {
-  background: #2563eb;
-  border-color: #3b82f6;
-  color: #ffffff;
-  transform: scale(1.04);
+.pass-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
 }
 
 /* ==================== BACK FACE STYLING ==================== */
