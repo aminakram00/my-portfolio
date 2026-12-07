@@ -13,9 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.about": "About",
       "nav.experience": "Experience",
       "nav.projects": "Projects",
+      "nav.credentials": "Credentials",
       "nav.education": "Education",
+      "nav.educationSub": "UiTM Degree & Coursework",
       "nav.leadership": "Leadership",
+      "nav.leadershipSub": "YDP • 60+ Programmes",
       "nav.publications": "Publications",
+      "nav.publicationsSub": "3 MyCite • 2x Best Paper",
       "nav.skills": "Skills",
       "nav.contact": "Contact",
       "nav.resume": "Resume",
@@ -154,9 +158,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.about": "Tentang Saya",
       "nav.experience": "Pengalaman",
       "nav.projects": "Projek",
+      "nav.credentials": "Kelayakan",
       "nav.education": "Pendidikan",
+      "nav.educationSub": "Ijazah UiTM & Kursus",
       "nav.leadership": "Kepimpinan",
+      "nav.leadershipSub": "YDP • 60+ Program",
       "nav.publications": "Penerbitan",
+      "nav.publicationsSub": "3 MyCite • 2x Kertas Terbaik",
       "nav.skills": "Kemahiran",
       "nav.contact": "Hubungi",
       "nav.resume": "Resume",
@@ -367,25 +375,79 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------------------
-  // 3. Mobile Navigation Drawer
+  // 3. Mobile Navigation Drawer & Credentials Dropdown
   // -------------------------------------------------------------------------
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const closeDrawerBtn = document.getElementById('closeDrawerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
   const drawerLinks = document.querySelectorAll('.drawer-link');
 
-  mobileMenuBtn.addEventListener('click', () => {
+  function openDrawer() {
     mobileDrawer.classList.add('open');
     mobileDrawer.setAttribute('aria-hidden', 'false');
-  });
+    if (mobileDrawerOverlay) {
+      mobileDrawerOverlay.classList.add('open');
+      mobileDrawerOverlay.setAttribute('aria-hidden', 'false');
+    }
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
 
   function closeDrawer() {
     mobileDrawer.classList.remove('open');
     mobileDrawer.setAttribute('aria-hidden', 'true');
+    if (mobileDrawerOverlay) {
+      mobileDrawerOverlay.classList.remove('open');
+      mobileDrawerOverlay.setAttribute('aria-hidden', 'true');
+    }
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
   }
 
-  closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (mobileDrawerOverlay) mobileDrawerOverlay.addEventListener('click', closeDrawer);
   drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+  // Desktop Credentials Dropdown (click + hover + keyboard Escape)
+  const navDropdown = document.getElementById('navDropdown');
+  const navDropdownBtn = document.getElementById('navDropdownBtn');
+  const dropdownItems = document.querySelectorAll('.dropdown-item');
+
+  function setDropdownOpen(isOpen) {
+    if (!navDropdown || !navDropdownBtn) return;
+    navDropdown.classList.toggle('open', isOpen);
+    navDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  if (navDropdown && navDropdownBtn) {
+    navDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdownOpen(!navDropdown.classList.contains('open'));
+    });
+
+    navDropdown.addEventListener('mouseenter', () => setDropdownOpen(true));
+    navDropdown.addEventListener('mouseleave', () => setDropdownOpen(false));
+
+    dropdownItems.forEach(item => {
+      item.addEventListener('click', () => setDropdownOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navDropdown.contains(e.target)) setDropdownOpen(false);
+    });
+  }
+
+  // Global Escape key closes drawer, dropdown, and open modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setDropdownOpen(false);
+      closeDrawer();
+      if (caseStudyModal && caseStudyModal.classList.contains('active')) closeProjectModal();
+      if (hostingGuideModal && hostingGuideModal.classList.contains('active')) closeHostingDialog();
+    }
+  });
 
   // -------------------------------------------------------------------------
   // 4. Animated Typewriter in Hero
@@ -771,29 +833,78 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // -------------------------------------------------------------------------
-  // 12. Active Scrollspy for Navbar
+  // 12. Active Scrollspy, Reading Progress Bar & Back-to-Top
   // -------------------------------------------------------------------------
   const sections = document.querySelectorAll('section[id]');
-  const navLinksList = document.querySelectorAll('.nav-link');
+  const navLinksList = document.querySelectorAll('.nav-link[href]');
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const credentialSections = new Set(['education', 'leadership', 'publications']);
 
-  window.addEventListener('scroll', () => {
-    let scrollY = window.pageYOffset;
+  function handleScrollUI() {
+    const scrollY = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgressBar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+      scrollProgressBar.style.width = `${pct}%`;
+    }
 
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollY > 420);
+    }
+
+    let inCredentialSection = false;
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
+      const sectionTop = current.offsetTop - 130;
       const sectionId = current.getAttribute('id');
 
       if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
         navLinksList.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
-          }
+          link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
         });
+        dropdownItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === `#${sectionId}`);
+        });
+        if (credentialSections.has(sectionId)) {
+          inCredentialSection = true;
+        }
       }
     });
-  });
+
+    if (navDropdownBtn) {
+      navDropdownBtn.classList.toggle('active', inCredentialSection);
+    }
+  }
+
+  window.addEventListener('scroll', handleScrollUI, { passive: true });
+  handleScrollUI();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Calm scroll-reveal for cards and section headers
+  const revealTargets = document.querySelectorAll(
+    '.section-header, .about-card, .references-card, .timeline-item, .project-card, .education-card, .lead-hero-card, .lead-portfolio-card, .pub-card, .skill-category-card, .contact-info-card, .contact-form-card'
+  );
+  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-item');
+      revealObserver.observe(el);
+    });
+  }
 
   // -------------------------------------------------------------------------
   // 13. Work-Experience Video Background Reel & Interactive Scene HUD
