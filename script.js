@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "MyCite Journals",
       "hero.viewProjects": "Explore Systems & IoT",
       "hero.downloadResume": "Download Latest Resume",
+      "hero.lanyardHint": "Drag or hover ID badge to swing",
       "hero.askAi": "Ask Al-Amin AI",
 
       "about.tag": "PROFESSIONAL PROFILE",
@@ -168,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "Jurnal MyCite",
       "hero.viewProjects": "Lihat Sistem & IoT",
       "hero.downloadResume": "Muat Turun Resume Terkini",
+      "hero.lanyardHint": "Tarik atau halakan tetikus untuk hayunkan kad",
       "hero.askAi": "Tanya AI Al-Amin",
 
       "about.tag": "PROFIL PROFESIONAL",
@@ -418,6 +420,109 @@ document.addEventListener('DOMContentLoaded', () => {
   typeEffect();
 
 
+
+  // -------------------------------------------------------------------------
+  // 5. Interactive Lanyard ID Card Swing & 3D Tilt Physics
+  // -------------------------------------------------------------------------
+  const lanyardRig = document.getElementById('lanyardRig');
+  const idBadgeCard = document.getElementById('idBadgeCard');
+  const idCardSheen = document.getElementById('idCardSheen');
+
+  if (lanyardRig && idBadgeCard) {
+    let angle = 0;
+    let velocity = 0.08;
+    let tiltX = 0;
+    let tiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let dragAngle = 0;
+    let time = 0;
+
+    // Gentle damped spring pendulum + 3D perspective animation loop
+    function animateLanyard() {
+      time += 0.022;
+
+      if (isDragging) {
+        angle += (dragAngle - angle) * 0.35;
+        velocity = 0;
+      } else {
+        // Spring force back toward gentle natural idle sway
+        const idleTarget = Math.sin(time) * 1.4;
+        const stiffness = 0.055;
+        const damping = 0.91;
+        const force = (idleTarget - angle) * stiffness;
+        velocity = (velocity + force) * damping;
+        angle += velocity;
+      }
+
+      tiltX += (targetTiltX - tiltX) * 0.14;
+      tiltY += (targetTiltY - tiltY) * 0.14;
+
+      lanyardRig.style.transform = `rotateZ(${angle.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+      requestAnimationFrame(animateLanyard);
+    }
+    requestAnimationFrame(animateLanyard);
+
+    // Mouse hover 3D tilt + specular glare movement
+    idBadgeCard.addEventListener('pointermove', (e) => {
+      if (isDragging) return;
+      const rect = idBadgeCard.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width - 0.5;
+      const normY = (e.clientY - rect.top) / rect.height - 0.5;
+
+      targetTiltY = normX * 14;
+      targetTiltX = -normY * 12;
+
+      if (idCardSheen) {
+        const px = ((normX + 0.5) * 100).toFixed(1);
+        const py = ((normY + 0.5) * 100).toFixed(1);
+        idCardSheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 64%)`;
+        idCardSheen.style.opacity = '0.55';
+      }
+    });
+
+    idBadgeCard.addEventListener('pointerleave', () => {
+      if (!isDragging) {
+        targetTiltX = 0;
+        targetTiltY = 0;
+        if (idCardSheen) idCardSheen.style.opacity = '0.28';
+      }
+    });
+
+    // Grab & drag to swing lanyard with release momentum
+    lanyardRig.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      dragAngle = angle;
+      lanyardRig.classList.add('dragging');
+      lanyardRig.setPointerCapture(e.pointerId);
+    });
+
+    lanyardRig.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      dragAngle = Math.max(-24, Math.min(24, -deltaX * 0.16));
+      targetTiltY = Math.max(-16, Math.min(16, deltaX * 0.08));
+      targetTiltX = 4;
+    });
+
+    function releaseLanyard(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      lanyardRig.classList.remove('dragging');
+      velocity = -dragAngle * 0.12;
+      targetTiltX = 0;
+      targetTiltY = 0;
+      if (e && lanyardRig.hasPointerCapture && lanyardRig.hasPointerCapture(e.pointerId)) {
+        lanyardRig.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    lanyardRig.addEventListener('pointerup', releaseLanyard);
+    lanyardRig.addEventListener('pointercancel', releaseLanyard);
+  }
 
   // -------------------------------------------------------------------------
   // 6. Interactive Case Study Modals
