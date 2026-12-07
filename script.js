@@ -32,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "MyCite Journals",
       "hero.viewProjects": "Explore Systems & IoT",
       "hero.downloadResume": "Download Latest Resume",
-      "hero.lanyardHint": "Drag or hover ID badge to swing",
       "hero.askAi": "Ask Al-Amin AI",
 
       "about.tag": "PROFESSIONAL PROFILE",
@@ -143,7 +142,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "ai.welcomeMsg": "👋 Hello! I am the automated portfolio assistant for Muhammad Noor Al-Amin. Ask me about his work at Simple Advantage, smart agriculture IoT deployments, MBI geospatial dashboards, UiTM degree, or leadership record!",
 
       "hosting.title": "How to Publish This Portfolio for FREE",
-      "hosting.intro": "This portfolio is connected with GitHub (aminakram00/my-portfolio) and can be deployed with 1-click on Netlify:"
+      "hosting.intro": "This portfolio is connected with GitHub (aminakram00/my-portfolio) and can be deployed with 1-click on Netlify:",
+
+      "reel.scene0": "AI-Assisted PoC Prototyping • Simple Advantage",
+      "reel.scene1": "Smart Agriculture IoT Deployment • Simple Advantage",
+      "reel.scene2": "Municipal Geospatial Mapping & Routing • MBI"
     },
 
     bm: {
@@ -169,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "Jurnal MyCite",
       "hero.viewProjects": "Lihat Sistem & IoT",
       "hero.downloadResume": "Muat Turun Resume Terkini",
-      "hero.lanyardHint": "Tarik atau halakan tetikus untuk hayunkan kad",
       "hero.askAi": "Tanya AI Al-Amin",
 
       "about.tag": "PROFIL PROFESIONAL",
@@ -280,7 +282,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "ai.welcomeMsg": "👋 Salam! Saya pembantu portfolio automatik bagi Muhammad Noor Al-Amin. Tanyakan mengenai pengalaman beliau di Simple Advantage, penempatan IoT pertanian pintar, papan pemuka geospatial MBI, atau ijazah UiTM!",
 
       "hosting.title": "Cara Menerbitkan Portfolio Ini Secara PERCUMA",
-      "hosting.intro": "Portfolio ini telah disambungkan ke GitHub (aminakram00/my-portfolio) dan sedia dideploy secara 1-klik di Netlify:"
+      "hosting.intro": "Portfolio ini telah disambungkan ke GitHub (aminakram00/my-portfolio) dan sedia dideploy secara 1-klik di Netlify:",
+
+      "reel.scene0": "Prototaip PoC Berbantukan AI • Simple Advantage",
+      "reel.scene1": "Penempatan IoT Pertanian Pintar • Simple Advantage",
+      "reel.scene2": "Pemetaan Geospatial & Laluan • MBI"
     }
   };
 
@@ -420,109 +426,6 @@ document.addEventListener('DOMContentLoaded', () => {
   typeEffect();
 
 
-
-  // -------------------------------------------------------------------------
-  // 5. Interactive Lanyard ID Card Swing & 3D Tilt Physics
-  // -------------------------------------------------------------------------
-  const lanyardRig = document.getElementById('lanyardRig');
-  const idBadgeCard = document.getElementById('idBadgeCard');
-  const idCardSheen = document.getElementById('idCardSheen');
-
-  if (lanyardRig && idBadgeCard) {
-    let angle = 0;
-    let velocity = 0.08;
-    let tiltX = 0;
-    let tiltY = 0;
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    let isDragging = false;
-    let startX = 0;
-    let dragAngle = 0;
-    let time = 0;
-
-    // Gentle damped spring pendulum + 3D perspective animation loop
-    function animateLanyard() {
-      time += 0.022;
-
-      if (isDragging) {
-        angle += (dragAngle - angle) * 0.35;
-        velocity = 0;
-      } else {
-        // Spring force back toward gentle natural idle sway
-        const idleTarget = Math.sin(time) * 1.4;
-        const stiffness = 0.055;
-        const damping = 0.91;
-        const force = (idleTarget - angle) * stiffness;
-        velocity = (velocity + force) * damping;
-        angle += velocity;
-      }
-
-      tiltX += (targetTiltX - tiltX) * 0.14;
-      tiltY += (targetTiltY - tiltY) * 0.14;
-
-      lanyardRig.style.transform = `rotateZ(${angle.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-      requestAnimationFrame(animateLanyard);
-    }
-    requestAnimationFrame(animateLanyard);
-
-    // Mouse hover 3D tilt + specular glare movement
-    idBadgeCard.addEventListener('pointermove', (e) => {
-      if (isDragging) return;
-      const rect = idBadgeCard.getBoundingClientRect();
-      const normX = (e.clientX - rect.left) / rect.width - 0.5;
-      const normY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      targetTiltY = normX * 14;
-      targetTiltX = -normY * 12;
-
-      if (idCardSheen) {
-        const px = ((normX + 0.5) * 100).toFixed(1);
-        const py = ((normY + 0.5) * 100).toFixed(1);
-        idCardSheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 64%)`;
-        idCardSheen.style.opacity = '0.55';
-      }
-    });
-
-    idBadgeCard.addEventListener('pointerleave', () => {
-      if (!isDragging) {
-        targetTiltX = 0;
-        targetTiltY = 0;
-        if (idCardSheen) idCardSheen.style.opacity = '0.28';
-      }
-    });
-
-    // Grab & drag to swing lanyard with release momentum
-    lanyardRig.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      startX = e.clientX;
-      dragAngle = angle;
-      lanyardRig.classList.add('dragging');
-      lanyardRig.setPointerCapture(e.pointerId);
-    });
-
-    lanyardRig.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const deltaX = e.clientX - startX;
-      dragAngle = Math.max(-24, Math.min(24, -deltaX * 0.16));
-      targetTiltY = Math.max(-16, Math.min(16, deltaX * 0.08));
-      targetTiltX = 4;
-    });
-
-    function releaseLanyard(e) {
-      if (!isDragging) return;
-      isDragging = false;
-      lanyardRig.classList.remove('dragging');
-      velocity = -dragAngle * 0.12;
-      targetTiltX = 0;
-      targetTiltY = 0;
-      if (e && lanyardRig.hasPointerCapture && lanyardRig.hasPointerCapture(e.pointerId)) {
-        lanyardRig.releasePointerCapture(e.pointerId);
-      }
-    }
-
-    lanyardRig.addEventListener('pointerup', releaseLanyard);
-    lanyardRig.addEventListener('pointercancel', releaseLanyard);
-  }
 
   // -------------------------------------------------------------------------
   // 6. Interactive Case Study Modals
@@ -786,4 +689,92 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // -------------------------------------------------------------------------
+  // 13. Work-Experience Video Background Reel & Interactive Scene HUD
+  // -------------------------------------------------------------------------
+  const heroBgVideo = document.getElementById('heroBgVideo');
+  const expBgVideo = document.getElementById('expBgVideo');
+  const bgVideos = [heroBgVideo, expBgVideo].filter(Boolean);
+  const heroVideoHud = document.getElementById('heroVideoHud');
+  const reelSceneLabel = document.getElementById('reelSceneLabel');
+  const reelDots = document.querySelectorAll('.reel-dot');
+  const bgVideoToggleBtn = document.getElementById('bgVideoToggleBtn');
+  const bgVideoToggleIcon = document.getElementById('bgVideoToggleIcon');
+
+  const SCENE_DURATION = 6; // 3 scenes x 6s = 18s seamless loop
+  let activeSceneIdx = 0;
+
+  function updateReelSceneUI(sceneIdx) {
+    activeSceneIdx = sceneIdx;
+    const key = `reel.scene${sceneIdx}`;
+    if (reelSceneLabel) {
+      reelSceneLabel.setAttribute('data-i18n', key);
+      if (translations[currentLang] && translations[currentLang][key]) {
+        reelSceneLabel.textContent = translations[currentLang][key];
+      }
+    }
+    reelDots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === sceneIdx);
+    });
+  }
+
+  function setBgVideosPaused(paused) {
+    bgVideos.forEach(v => {
+      if (paused) {
+        v.pause();
+      } else {
+        v.play().catch(() => {});
+      }
+    });
+    if (heroVideoHud) heroVideoHud.classList.toggle('is-paused', paused);
+    if (bgVideoToggleIcon) {
+      bgVideoToggleIcon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    }
+    if (bgVideoToggleBtn) {
+      bgVideoToggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+    }
+  }
+
+  // Respect OS reduced-motion preference on initial load
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    setBgVideosPaused(true);
+  } else {
+    // Ensure autoplay kicks off smoothly across browsers
+    bgVideos.forEach(v => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
+  }
+
+  if (heroBgVideo) {
+    heroBgVideo.addEventListener('timeupdate', () => {
+      const idx = Math.floor((heroBgVideo.currentTime % (SCENE_DURATION * 3)) / SCENE_DURATION);
+      if (idx !== activeSceneIdx && idx >= 0 && idx < 3) {
+        updateReelSceneUI(idx);
+      }
+    });
+  }
+
+  reelDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const targetScene = parseInt(dot.getAttribute('data-scene'), 10);
+      if (!Number.isNaN(targetScene) && heroBgVideo) {
+        heroBgVideo.currentTime = targetScene * SCENE_DURATION + 0.1;
+        if (expBgVideo) expBgVideo.currentTime = heroBgVideo.currentTime;
+        updateReelSceneUI(targetScene);
+        if (heroBgVideo.paused) setBgVideosPaused(false);
+      }
+    });
+  });
+
+  if (bgVideoToggleBtn && heroBgVideo) {
+    bgVideoToggleBtn.addEventListener('click', () => {
+      setBgVideosPaused(!heroBgVideo.paused);
+    });
+  }
+
+  // Sync initial scene label with current language
+  updateReelSceneUI(0);
 });
