@@ -36,7 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "MyCite Journals",
       "hero.viewProjects": "Explore Systems & IoT",
       "hero.downloadResume": "Download Latest Resume",
-      "hero.lanyardHint": "Drag or hover ID badge to swing",
+      "hero.lanyardHint": "Drag to swing • Click Back to flip 3D",
+      "pass.flipBack": "Back",
+      "pass.flipFront": "Front",
+      "pass.coreStack": "CORE ENGINEERING STACK",
+      "pass.academic": "VERIFIED INSTITUTION",
       "hero.askAi": "Ask Al-Amin AI",
 
       "about.tag": "PROFESSIONAL PROFILE",
@@ -210,7 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.statPublications": "Jurnal MyCite",
       "hero.viewProjects": "Lihat Sistem & IoT",
       "hero.downloadResume": "Muat Turun Resume Terkini",
-      "hero.lanyardHint": "Tarik atau halakan tetikus untuk hayunkan kad",
+      "hero.lanyardHint": "Tarik untuk hayun • Klik Belakang untuk pusing 3D",
+      "pass.flipBack": "Belakang",
+      "pass.flipFront": "Depan",
+      "pass.coreStack": "TERAS TEKNOLOGI KEJURUTERAAN",
+      "pass.academic": "INSTITUSI DISAHKAN",
       "hero.askAi": "Tanya AI Al-Amin",
 
       "about.tag": "PROFIL PROFESIONAL",
@@ -619,8 +627,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Grab & drag to swing lanyard with release momentum
+    // Grab & drag to swing lanyard with release momentum (ignore clicks on flip buttons & links)
     lanyardRig.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
       isDragging = true;
       startX = e.clientX;
       dragAngle = angle;
@@ -650,6 +659,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lanyardRig.addEventListener('pointerup', releaseLanyard);
     lanyardRig.addEventListener('pointercancel', releaseLanyard);
+
+    // 3D Pass Flip Interaction (Front <-> Back)
+    const passFlipper = document.getElementById('passFlipper');
+    const passFlipFrontBtn = document.getElementById('passFlipFrontBtn');
+    const passFlipBackBtn = document.getElementById('passFlipBackBtn');
+
+    function togglePassFlip(e) {
+      if (e) e.stopPropagation();
+      if (!passFlipper) return;
+      passFlipper.classList.toggle('is-flipped');
+      velocity += passFlipper.classList.contains('is-flipped') ? 1.15 : -1.15;
+    }
+
+    if (passFlipFrontBtn) passFlipFrontBtn.addEventListener('click', togglePassFlip);
+    if (passFlipBackBtn) passFlipBackBtn.addEventListener('click', togglePassFlip);
+    idBadgeCard.addEventListener('dblclick', togglePassFlip);
   }
 
   // -------------------------------------------------------------------------
