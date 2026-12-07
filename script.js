@@ -151,7 +151,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
       "reel.scene0": "AI-Assisted PoC Prototyping • Simple Advantage",
       "reel.scene1": "Smart Agriculture IoT Deployment • Simple Advantage",
-      "reel.scene2": "Municipal Geospatial Mapping & Routing • MBI"
+      "reel.scene2": "Municipal Geospatial Mapping & Routing • MBI",
+
+      "nav.lab": "Live Lab",
+      "hero.copyEmail": "Copy Email",
+      "lab.tag": "INTERACTIVE PLAYGROUND",
+      "lab.title": "Experience My Work Live",
+      "lab.subtitle": "Instead of only reading bullet points, click through interactive simulations of the real systems I build — from AI-assisted PoCs to IoT field checks and municipal GIS mapping.",
+      "lab.tabPoc": "AI PoC Studio",
+      "lab.tabIot": "IoT Field Monitor",
+      "lab.tabGis": "Municipal GIS Map",
+      "lab.liveBadge": "Interactive Demo",
+      "lab.pocSelectLabel": "1. Select Agency Requirement Preset:",
+      "lab.presetRegTitle": "Regulatory Compliance PoC",
+      "lab.presetRegSub": "Rapid prototype from agency specs",
+      "lab.presetNetTitle": "Government Network Hardware",
+      "lab.presetNetSub": "Deployment tracker & documentation",
+      "lab.presetAgriTitle": "Smart Agriculture Telemetry",
+      "lab.presetAgriSub": "Hardware-to-cloud monitoring dashboard",
+      "lab.pocPipelineLabel": "2. Live AI-Assisted Delivery Pipeline:",
+      "lab.iotSelectLabel": "Select Field Sensor Node:",
+      "lab.iotPingBtn": "Run Device Communication Check",
+      "lab.gisLayersLabel": "Toggle Multi-Layer Map Controls:",
+      "lab.gisHeatmap": "Heatmap Layer",
+      "lab.gisPins": "Color-Coded Pins",
+      "lab.gisRoute": "Google Maps Route",
+      "lab.gisOpt": "Optimized REST API",
+      "lab.gisLatency": "Dashboard Load Time",
+      "cmd.navigate": "Navigate",
+      "cmd.select": "Select",
+      "cmd.toggle": "Toggle"
     },
 
     bm: {
@@ -296,7 +325,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
       "reel.scene0": "Prototaip PoC Berbantukan AI • Simple Advantage",
       "reel.scene1": "Penempatan IoT Pertanian Pintar • Simple Advantage",
-      "reel.scene2": "Pemetaan Geospatial & Laluan • MBI"
+      "reel.scene2": "Pemetaan Geospatial & Laluan • MBI",
+
+      "nav.lab": "Makmal Interaktif",
+      "hero.copyEmail": "Salin E-mel",
+      "lab.tag": "TAMAN PERMAINAN INTERAKTIF",
+      "lab.title": "Alami Hasil Kerja Saya Secara Langsung",
+      "lab.subtitle": "Selain membaca ringkasan pengalaman, cuba sendiri simulasi interaktif sistem sebenar yang saya bangunkan — daripada prototaip PoC AI hingga semakan peranti IoT dan pemetaan GIS perbandaran.",
+      "lab.tabPoc": "Studio PoC AI",
+      "lab.tabIot": "Pemantau IoT",
+      "lab.tabGis": "Peta GIS MBI",
+      "lab.liveBadge": "Demo Interaktif",
+      "lab.pocSelectLabel": "1. Pilih Keperluan Agensi:",
+      "lab.presetRegTitle": "PoC Pematuhan Kawal Selia",
+      "lab.presetRegSub": "Prototaip pantas daripada spesifikasi",
+      "lab.presetNetTitle": "Perkakasan Rangkaian Kerajaan",
+      "lab.presetNetSub": "Penjejak penempatan & dokumentasi",
+      "lab.presetAgriTitle": "Telemetri Pertanian Pintar",
+      "lab.presetAgriSub": "Papan pemuka perkakasan-ke-awan",
+      "lab.pocPipelineLabel": "2. Aliran Penyampaian Berbantukan AI:",
+      "lab.iotSelectLabel": "Pilih Nod Sensor Lapangan:",
+      "lab.iotPingBtn": "Jalankan Semakan Komunikasi Peranti",
+      "lab.gisLayersLabel": "Kawal Lapisan Peta Berbilang:",
+      "lab.gisHeatmap": "Lapisan Peta Haba",
+      "lab.gisPins": "Pin Berkod Warna",
+      "lab.gisRoute": "Laluan Google Maps",
+      "lab.gisOpt": "REST API Dioptimumkan",
+      "lab.gisLatency": "Masa Muat Papan Pemuka",
+      "cmd.navigate": "Navigasi",
+      "cmd.select": "Pilih",
+      "cmd.toggle": "Buka/Tutup"
     }
   };
 
@@ -991,4 +1049,422 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   updateReelSceneUI(0);
+
+  // -------------------------------------------------------------------------
+  // 14. Floating Wayfinder Rail Sync
+  // -------------------------------------------------------------------------
+  const wayfinderDots = document.querySelectorAll('.wayfinder-dot');
+  function syncWayfinder() {
+    const scrollY = window.pageYOffset;
+    let activeTarget = 'hero';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 160;
+      const height = sec.offsetHeight;
+      if (scrollY >= top && scrollY < top + height) {
+        const id = sec.getAttribute('id');
+        if (id === 'leadership' || id === 'publications') {
+          activeTarget = 'education';
+        } else {
+          activeTarget = id;
+        }
+      }
+    });
+    wayfinderDots.forEach(dot => {
+      dot.classList.toggle('active', dot.getAttribute('data-target') === activeTarget);
+    });
+  }
+  window.addEventListener('scroll', syncWayfinder, { passive: true });
+  syncWayfinder();
+
+  // -------------------------------------------------------------------------
+  // 15. One-Click Copy to Clipboard & Mouse-Tracking Card Spotlight
+  // -------------------------------------------------------------------------
+  function copyTextWithFeedback(text, btnEl) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copied "${text}" to clipboard!`);
+        if (btnEl) {
+          btnEl.classList.add('copied');
+          setTimeout(() => btnEl.classList.remove('copied'), 1800);
+        }
+      }).catch(() => showToast(text));
+    } else {
+      showToast(text);
+    }
+  }
+
+  document.querySelectorAll('.copy-action-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-copy');
+      if (value) copyTextWithFeedback(value, btn);
+    });
+  });
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.classList.add('spotlight-ready');
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16. Interactive Solutions Lab (PoC Studio, IoT Monitor, Municipal GIS)
+  // -------------------------------------------------------------------------
+  const labTabs = document.querySelectorAll('.lab-tab');
+  const labPanels = {
+    poc: document.getElementById('labPanelPoc'),
+    iot: document.getElementById('labPanelIot'),
+    gis: document.getElementById('labPanelGis')
+  };
+
+  function activateLabTab(tabName) {
+    labTabs.forEach(t => {
+      const isMatch = t.getAttribute('data-lab-tab') === tabName;
+      t.classList.toggle('active', isMatch);
+      t.setAttribute('aria-selected', String(isMatch));
+    });
+    Object.entries(labPanels).forEach(([key, panel]) => {
+      if (panel) panel.classList.toggle('active', key === tabName);
+    });
+  }
+
+  labTabs.forEach(tab => {
+    tab.addEventListener('click', () => activateLabTab(tab.getAttribute('data-lab-tab')));
+  });
+
+  // Mode 1: AI PoC Studio Presets
+  const pocPresets = {
+    regulatory: {
+      tag: "Antigravity IDE Workflow",
+      speed: "Prototype Ready",
+      title: "Regulatory Compliance Portal Prototype",
+      desc: "Translates government & regulatory agency requirement specifications into an interactive full-stack prototype with role-based workflows, searchable case records, and stakeholder-ready UI.",
+      stack: ["Antigravity IDE", "React / Next.js", "REST APIs", "PostgreSQL"]
+    },
+    network: {
+      tag: "Project Coordination & Docs",
+      speed: "Stakeholder Aligned",
+      title: "Government Network Hardware Rollout Tracker",
+      desc: "Centralizes requirement gathering, site readiness checklists, hardware inventory status, and stakeholder sign-off documentation for multi-site government network hardware deployments.",
+      stack: ["Requirement Gathering", "Project Documentation", "Node.js", "MySQL"]
+    },
+    agri: {
+      tag: "Hardware + Software Bridge",
+      speed: "Field Verified",
+      title: "Smart Agriculture IoT Monitoring Platform",
+      desc: "Pairs on-site IoT sensor hardware installation and device communication verification with an intuitive web dashboard streaming live moisture, water level, and battery health.",
+      stack: ["Hardware Integration", "IoT Deployment", "Python", "Express.js", "MongoDB"]
+    }
+  };
+
+  const pocPresetBtns = document.querySelectorAll('.poc-preset-btn');
+  const pipeNodes = document.querySelectorAll('#pocPipeline .pipe-node');
+  const pocOutTag = document.getElementById('pocOutTag');
+  const pocOutSpeed = document.getElementById('pocOutSpeed');
+  const pocOutTitle = document.getElementById('pocOutTitle');
+  const pocOutDesc = document.getElementById('pocOutDesc');
+  const pocOutStack = document.getElementById('pocOutStack');
+
+  function runPipelinePulse() {
+    pipeNodes.forEach((node, idx) => {
+      node.classList.remove('pulse-step');
+      setTimeout(() => {
+        node.classList.add('pulse-step');
+        setTimeout(() => node.classList.remove('pulse-step'), 450);
+      }, idx * 140);
+    });
+  }
+
+  pocPresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preset');
+      const data = pocPresets[key];
+      if (!data) return;
+      pocPresetBtns.forEach(b => b.classList.toggle('active', b === btn));
+      runPipelinePulse();
+      if (pocOutTag) pocOutTag.textContent = data.tag;
+      if (pocOutSpeed) pocOutSpeed.textContent = data.speed;
+      if (pocOutTitle) pocOutTitle.textContent = data.title;
+      if (pocOutDesc) pocOutDesc.textContent = data.desc;
+      if (pocOutStack) {
+        pocOutStack.innerHTML = data.stack.map(s => `<span class="tech-tag">${s}</span>`).join('');
+      }
+    });
+  });
+
+  // Mode 2: Smart Agriculture IoT Field Monitor
+  const iotNodes = {
+    north: { name: "Node A-01 (Paddy North)", moisture: 78, water: "14.5 cm", waterPct: 72, signal: "-76 dBm", sigPct: 88, battery: "94%", status: "HEALTHY" },
+    gate:  { name: "Node B-02 (Irrigation Gate)", moisture: 84, water: "18.2 cm", waterPct: 86, signal: "-71 dBm", sigPct: 92, battery: "91%", status: "HEALTHY" },
+    south: { name: "Node C-03 (South Plot Edge)", moisture: 63, water: "10.8 cm", waterPct: 54, signal: "-89 dBm", sigPct: 68, battery: "82%", status: "CHECKING LINK" }
+  };
+
+  let currentIotNode = 'north';
+  const iotNodeBtns = document.querySelectorAll('.iot-node-btn');
+  const iotMoisture = document.getElementById('iotMoisture');
+  const iotMoistureBar = document.getElementById('iotMoistureBar');
+  const iotWater = document.getElementById('iotWater');
+  const iotWaterBar = document.getElementById('iotWaterBar');
+  const iotSignal = document.getElementById('iotSignal');
+  const iotSignalBar = document.getElementById('iotSignalBar');
+  const iotConsole = document.getElementById('iotConsole');
+  const iotPingBtn = document.getElementById('iotPingBtn');
+
+  function appendIotLog(tag, msg) {
+    if (!iotConsole) return;
+    const line = document.createElement('div');
+    line.className = 'iot-console-line';
+    line.innerHTML = `<span class="log-time">[${tag}]</span> ${msg}`;
+    iotConsole.appendChild(line);
+    iotConsole.scrollTop = iotConsole.scrollHeight;
+  }
+
+  iotNodeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-iot-node');
+      const node = iotNodes[key];
+      if (!node) return;
+      currentIotNode = key;
+      iotNodeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      if (iotMoisture) iotMoisture.textContent = `${node.moisture}%`;
+      if (iotMoistureBar) iotMoistureBar.style.width = `${node.moisture}%`;
+      if (iotWater) iotWater.textContent = node.water;
+      if (iotWaterBar) iotWaterBar.style.width = `${node.waterPct}%`;
+      if (iotSignal) iotSignal.textContent = node.signal;
+      if (iotSignalBar) iotSignalBar.style.width = `${node.sigPct}%`;
+      appendIotLog('SELECT', `Switched to ${node.name} • Battery ${node.battery} • ${node.status}`);
+    });
+  });
+
+  if (iotPingBtn) {
+    iotPingBtn.addEventListener('click', () => {
+      const node = iotNodes[currentIotNode];
+      const ms = Math.floor(32 + Math.random() * 26);
+      appendIotLog('PING', `Sending diagnostic handshake to ${node.name}...`);
+      setTimeout(() => {
+        appendIotLog('ACK', `Device communication verified (${ms}ms) • Signal ${node.signal} • Telemetry OK`);
+      }, 360);
+    });
+  }
+
+  // Mode 3: Municipal GIS & Route Explorer (MBI)
+  const toggleGisHeatmap = document.getElementById('toggleGisHeatmap');
+  const toggleGisPins = document.getElementById('toggleGisPins');
+  const toggleGisRoute = document.getElementById('toggleGisRoute');
+  const toggleGisOpt = document.getElementById('toggleGisOpt');
+  const gisLayerHeatmap = document.getElementById('gisLayerHeatmap');
+  const gisLayerPins = document.getElementById('gisLayerPins');
+  const gisLayerRoute = document.getElementById('gisLayerRoute');
+  const gisLatencyVal = document.getElementById('gisLatencyVal');
+  const gisPerfFill = document.getElementById('gisPerfFill');
+  const gisPerfNote = document.getElementById('gisPerfNote');
+  const gisZoneBadge = document.getElementById('gisZoneBadge');
+  const gisZoneInfo = document.getElementById('gisZoneInfo');
+
+  const gisZones = {
+    greentown: { title: "Greentown Commercial Zone", info: "42 active records plotted • High heatmap density • Google Maps Route ETA 9 min" },
+    oldtown:   { title: "Ipoh Old Town Heritage Sector", info: "27 premise records synced via REST API • Dynamic search indexed • ETA 6 min" },
+    canning:   { title: "Canning Garden Residential", info: "19 field monitoring points • Color-coded status active • ETA 12 min" },
+    station:   { title: "MBI Operations Dispatch Hub", info: "Route origin • Connected to internal municipal databases via REST API" }
+  };
+
+  if (toggleGisHeatmap && gisLayerHeatmap) {
+    toggleGisHeatmap.addEventListener('change', () => gisLayerHeatmap.classList.toggle('hidden', !toggleGisHeatmap.checked));
+  }
+  if (toggleGisPins && gisLayerPins) {
+    toggleGisPins.addEventListener('change', () => gisLayerPins.classList.toggle('hidden', !toggleGisPins.checked));
+  }
+  if (toggleGisRoute && gisLayerRoute) {
+    toggleGisRoute.addEventListener('change', () => gisLayerRoute.classList.toggle('hidden', !toggleGisRoute.checked));
+  }
+  if (toggleGisOpt && gisLatencyVal && gisPerfFill && gisPerfNote) {
+    toggleGisOpt.addEventListener('change', () => {
+      const optimized = toggleGisOpt.checked;
+      gisLatencyVal.textContent = optimized ? '260 ms' : '1,420 ms';
+      gisLatencyVal.classList.toggle('slow', !optimized);
+      gisPerfFill.style.width = optimized ? '18%' : '92%';
+      gisPerfFill.classList.toggle('slow', !optimized);
+      gisPerfNote.textContent = optimized
+        ? 'High-volume coordinate batching & optimized REST queries active'
+        : 'Unoptimized full-table coordinate fetch (toggle ON to compare)';
+    });
+  }
+
+  const gisPins = document.querySelectorAll('.gis-pin');
+  gisPins.forEach(pin => {
+    pin.addEventListener('click', () => {
+      const key = pin.getAttribute('data-gis-pin');
+      const data = gisZones[key];
+      if (!data) return;
+      gisPins.forEach(p => p.classList.toggle('active', p === pin));
+      if (gisZoneBadge) gisZoneBadge.textContent = data.title;
+      if (gisZoneInfo) gisZoneInfo.textContent = data.info;
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 17. Instant Skill Finder (#skillSearchInput)
+  // -------------------------------------------------------------------------
+  const skillSearchInput = document.getElementById('skillSearchInput');
+  const skillChips = document.querySelectorAll('#skills .skill-chip');
+  const skillMatchCount = document.getElementById('skillMatchCount');
+
+  if (skillSearchInput && skillChips.length) {
+    if (skillMatchCount) skillMatchCount.textContent = `${skillChips.length} skills`;
+    skillSearchInput.addEventListener('input', () => {
+      const q = skillSearchInput.value.trim().toLowerCase();
+      let matches = 0;
+      skillChips.forEach(chip => {
+        const text = chip.textContent.toLowerCase();
+        const isMatch = !q || text.includes(q);
+        chip.classList.toggle('skill-dimmed', Boolean(q) && !isMatch);
+        chip.classList.toggle('skill-matched', Boolean(q) && isMatch);
+        if (isMatch) matches++;
+      });
+      if (skillMatchCount) {
+        skillMatchCount.textContent = q ? `${matches} match${matches === 1 ? '' : 'es'}` : `${skillChips.length} skills`;
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 18. Quick-Jump Command Palette (⌘K / Ctrl+K)
+  // -------------------------------------------------------------------------
+  const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+  const cmdPaletteModal = document.getElementById('cmdPaletteModal');
+  const cmdSearchInput = document.getElementById('cmdSearchInput');
+  const cmdResults = document.getElementById('cmdResults');
+
+  const cmdActions = [
+    { group: 'Navigate', icon: 'fa-regular fa-user', label: 'About & Profile', hint: '#about', run: () => location.hash = '#about' },
+    { group: 'Navigate', icon: 'fa-solid fa-briefcase', label: 'Work Experience (Simple Advantage & MBI)', hint: '#experience', run: () => location.hash = '#experience' },
+    { group: 'Navigate', icon: 'fa-solid fa-flask', label: 'Interactive Solutions Lab (Live Demos)', hint: '#liveLab', run: () => location.hash = '#liveLab' },
+    { group: 'Navigate', icon: 'fa-solid fa-diagram-project', label: 'Featured Projects & Case Studies', hint: '#projects', run: () => location.hash = '#projects' },
+    { group: 'Navigate', icon: 'fa-solid fa-graduation-cap', label: 'Education (UiTM • CGPA 3.30)', hint: '#education', run: () => location.hash = '#education' },
+    { group: 'Navigate', icon: 'fa-solid fa-crown', label: 'Leadership (YDP • 60+ Programmes)', hint: '#leadership', run: () => location.hash = '#leadership' },
+    { group: 'Navigate', icon: 'fa-solid fa-book-open', label: 'Publications (3 MyCite • 2x Best Paper)', hint: '#publications', run: () => location.hash = '#publications' },
+    { group: 'Navigate', icon: 'fa-solid fa-layer-group', label: 'Technical Skills & Tools', hint: '#skills', run: () => location.hash = '#skills' },
+    { group: 'Navigate', icon: 'fa-regular fa-envelope', label: 'Contact & Direct Inquiry', hint: '#contact', run: () => location.hash = '#contact' },
+    { group: 'Interactive Demos', icon: 'fa-solid fa-wand-magic-sparkles', label: 'Launch AI PoC Studio Demo', hint: 'Live Lab', run: () => { activateLabTab('poc'); location.hash = '#liveLab'; } },
+    { group: 'Interactive Demos', icon: 'fa-solid fa-tower-broadcast', label: 'Launch Smart Agriculture IoT Monitor', hint: 'Live Lab', run: () => { activateLabTab('iot'); location.hash = '#liveLab'; } },
+    { group: 'Interactive Demos', icon: 'fa-solid fa-map-location-dot', label: 'Launch MBI Geospatial Map Explorer', hint: 'Live Lab', run: () => { activateLabTab('gis'); location.hash = '#liveLab'; } },
+    { group: 'Quick Actions', icon: 'fa-solid fa-file-arrow-down', label: 'Download Latest Resume (PDF)', hint: 'PDF', run: () => { const a = document.createElement('a'); a.href = 'assets/resume.pdf'; a.download = 'Muhammad_Noor_Al-Amin_Resume.pdf'; a.click(); } },
+    { group: 'Quick Actions', icon: 'fa-regular fa-copy', label: 'Copy Email (alaminakram21@gmail.com)', hint: 'Clipboard', run: () => copyTextWithFeedback('alaminakram21@gmail.com') },
+    { group: 'Quick Actions', icon: 'fa-brands fa-whatsapp', label: 'Copy Phone (+60 11-2382 4021)', hint: 'Clipboard', run: () => copyTextWithFeedback('+60 11-2382 4021') },
+    { group: 'Quick Actions', icon: 'fa-solid fa-circle-half-stroke', label: 'Toggle Dark / Light Theme', hint: 'Theme', run: () => themeToggleBtn && themeToggleBtn.click() },
+    { group: 'Quick Actions', icon: 'fa-solid fa-language', label: 'Switch Language (English / Bahasa Melayu)', hint: 'EN / BM', run: () => langToggleBtn && langToggleBtn.click() }
+  ];
+
+  let cmdSelectedIdx = 0;
+  let filteredCmds = cmdActions;
+
+  function renderCmdResults(query = '') {
+    if (!cmdResults) return;
+    const q = query.trim().toLowerCase();
+    filteredCmds = q
+      ? cmdActions.filter(item =>
+          item.label.toLowerCase().includes(q) ||
+          item.group.toLowerCase().includes(q) ||
+          item.hint.toLowerCase().includes(q)
+        )
+      : cmdActions;
+
+    cmdSelectedIdx = 0;
+    if (!filteredCmds.length) {
+      cmdResults.innerHTML = `<div class="cmd-empty">No matching section or action found.</div>`;
+      return;
+    }
+
+    let html = '';
+    let lastGroup = '';
+    filteredCmds.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        html += `<div class="cmd-group-label">${item.group}</div>`;
+        lastGroup = item.group;
+      }
+      html += `
+        <button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-cmd-idx="${idx}" role="option">
+          <span class="cmd-item-left">
+            <i class="${item.icon}"></i>
+            <span>${item.label}</span>
+          </span>
+          <span class="cmd-item-hint">${item.hint}</span>
+        </button>
+      `;
+    });
+    cmdResults.innerHTML = html;
+
+    cmdResults.querySelectorAll('.cmd-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+        if (filteredCmds[idx]) {
+          closeCmdPalette();
+          filteredCmds[idx].run();
+        }
+      });
+    });
+  }
+
+  function openCmdPalette() {
+    if (!cmdPaletteModal) return;
+    cmdPaletteModal.classList.add('open');
+    cmdPaletteModal.setAttribute('aria-hidden', 'false');
+    if (cmdSearchInput) {
+      cmdSearchInput.value = '';
+      renderCmdResults('');
+      setTimeout(() => cmdSearchInput.focus(), 40);
+    }
+  }
+
+  function closeCmdPalette() {
+    if (!cmdPaletteModal) return;
+    cmdPaletteModal.classList.remove('open');
+    cmdPaletteModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (cmdPaletteBtn) cmdPaletteBtn.addEventListener('click', openCmdPalette);
+  if (cmdPaletteModal) {
+    cmdPaletteModal.addEventListener('click', (e) => {
+      if (e.target === cmdPaletteModal) closeCmdPalette();
+    });
+  }
+  if (cmdSearchInput) {
+    cmdSearchInput.addEventListener('input', () => renderCmdResults(cmdSearchInput.value));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const isMetaK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+    if (isMetaK) {
+      e.preventDefault();
+      if (cmdPaletteModal && cmdPaletteModal.classList.contains('open')) closeCmdPalette();
+      else openCmdPalette();
+      return;
+    }
+
+    if (cmdPaletteModal && cmdPaletteModal.classList.contains('open')) {
+      const items = cmdResults ? cmdResults.querySelectorAll('.cmd-item') : [];
+      if (e.key === 'Escape') {
+        closeCmdPalette();
+      } else if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelectedIdx));
+        items[cmdSelectedIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelectedIdx));
+        items[cmdSelectedIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && filteredCmds[cmdSelectedIdx]) {
+        e.preventDefault();
+        const chosen = filteredCmds[cmdSelectedIdx];
+        closeCmdPalette();
+        chosen.run();
+      }
+    }
+  });
 });
