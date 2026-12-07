@@ -606,19 +606,22 @@ document.addEventListener('DOMContentLoaded', () => {
       tiltX += (targetTiltX - tiltX) * tiltLerp;
       tiltY += (targetTiltY - tiltY) * tiltLerp;
 
-      // 3. Smooth spring 3D flip physics (0° <-> 180°)
+      // 3. Critically-damped smooth 3D flip (0° <-> 180°, crisp snap when settled)
       const targetFlip = isFlipped ? 180 : 0;
-      const flipStiffness = 0.075;
-      const flipDamping = Math.pow(0.84, dt);
-      flipVelocity = (flipVelocity + (targetFlip - flipAngle) * flipStiffness * dt) * flipDamping;
-      flipAngle += flipVelocity * dt;
-
-      // Subtle natural scale lift mid-flip for fluid 3D feel
-      const flipLift = Math.sin((Math.max(0, Math.min(180, flipAngle)) * Math.PI) / 180) * 0.032;
+      const flipDiff = targetFlip - flipAngle;
+      if (Math.abs(flipDiff) < 0.08 && Math.abs(flipVelocity) < 0.08) {
+        flipAngle = targetFlip;
+        flipVelocity = 0;
+      } else {
+        const flipStiffness = 0.085;
+        const flipDamping = Math.pow(0.78, dt);
+        flipVelocity = (flipVelocity + flipDiff * flipStiffness * dt) * flipDamping;
+        flipAngle += flipVelocity * dt;
+      }
 
       lanyardRig.style.transform = `rotateZ(${angle.toFixed(3)}deg) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg)`;
       if (passFlipper) {
-        passFlipper.style.transform = `rotateY(${flipAngle.toFixed(3)}deg) scale(${(1 + flipLift).toFixed(4)})`;
+        passFlipper.style.transform = `rotateY(${flipAngle.toFixed(3)}deg)`;
       }
 
       requestAnimationFrame(animateLanyard);
