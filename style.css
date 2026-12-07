@@ -2199,35 +2199,11 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding-left: 32px;
-}
-
-.timeline-container::before {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: 24px;
-  bottom: 24px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent-text) 0%, rgba(124, 58, 237, 0.35) 100%);
-  border-radius: var(--radius-full);
 }
 
 .timeline-item {
   padding: 34px;
   position: relative;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: -30px;
-  top: 38px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent-text);
-  border: 3px solid var(--bg-base);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
 }
 
 .timeline-header {
@@ -3599,15 +3575,6 @@ svg {
   .stat-item:nth-of-type(3)::before {
     display: none;
   }
-
-  .timeline-container {
-    padding-left: 0;
-  }
-
-  .timeline-container::before,
-  .timeline-dot {
-    display: none;
-  }
 }
 
 /* Back to Top Floating Button (safe clearance above Netlify badge) */
@@ -4393,77 +4360,6 @@ svg {
   border-color: var(--accent-emerald);
   background: rgba(16, 185, 129, 0.14);
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
-}
-
-/* --------------------------------------------------------------------------
-   Floating Left-Edge Chapter Wayfinder Rail
-   -------------------------------------------------------------------------- */
-.wayfinder-rail {
-  position: fixed;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 900;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 12px 8px;
-  border-radius: var(--radius-full);
-  background: var(--bg-nav-pill);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.wayfinder-dot {
-  position: relative;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--text-dim);
-  opacity: 0.45;
-  transition: all var(--transition-fast);
-  display: block;
-}
-
-.wayfinder-dot:hover,
-.wayfinder-dot.active {
-  opacity: 1;
-  background: var(--accent-text);
-  transform: scale(1.3);
-  box-shadow: 0 0 10px rgba(96, 165, 250, 0.6);
-}
-
-.wf-label {
-  position: absolute;
-  left: 22px;
-  top: 50%;
-  transform: translateY(-50%) translateX(-4px);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-card);
-  color: var(--text-main);
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  box-shadow: var(--shadow-sm);
-  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
-}
-
-.wayfinder-dot:hover .wf-label {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0);
-}
-
-@media (max-width: 1320px) {
-  .wayfinder-rail {
-    display: none;
-  }
 }
 
 /* --------------------------------------------------------------------------

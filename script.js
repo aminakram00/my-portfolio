@@ -1051,33 +1051,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateReelSceneUI(0);
 
   // -------------------------------------------------------------------------
-  // 14. Floating Wayfinder Rail Sync
-  // -------------------------------------------------------------------------
-  const wayfinderDots = document.querySelectorAll('.wayfinder-dot');
-  function syncWayfinder() {
-    const scrollY = window.pageYOffset;
-    let activeTarget = 'hero';
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 160;
-      const height = sec.offsetHeight;
-      if (scrollY >= top && scrollY < top + height) {
-        const id = sec.getAttribute('id');
-        if (id === 'leadership' || id === 'publications') {
-          activeTarget = 'education';
-        } else {
-          activeTarget = id;
-        }
-      }
-    });
-    wayfinderDots.forEach(dot => {
-      dot.classList.toggle('active', dot.getAttribute('data-target') === activeTarget);
-    });
-  }
-  window.addEventListener('scroll', syncWayfinder, { passive: true });
-  syncWayfinder();
-
-  // -------------------------------------------------------------------------
-  // 15. One-Click Copy to Clipboard & Mouse-Tracking Card Spotlight
+  // 14. One-Click Copy to Clipboard & Mouse-Tracking Card Spotlight
   // -------------------------------------------------------------------------
   function copyTextWithFeedback(text, btnEl) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
