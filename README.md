@@ -1,8 +1,8 @@
 # Al-Amin Akram — Professional Portfolio Website
 
-A modern, responsive, high-performance portfolio website for **Al-Amin Akram** (Business Computing Undergraduate at UiTM Shah Alam, CGPA 3.33, YDP Kolej Teratai).
+A modern, responsive, high-performance portfolio website for **Muhammad Noor Al-Amin bin Mohd Akram** — Junior Solutions Engineer | AI-Assisted Software Developer (Bachelor of Information Systems (Hons.) Business Computing, UiTM Shah Alam, Final CGPA 3.30).
 
-Inspired by modern aesthetics (dark/light mode, glassmorphism, responsive grid, micro-interactions, bilingual support BM/EN), tailored specifically for IT solutions, system development, and executive leadership.
+Inspired by modern aesthetics (dark/light mode, glassmorphism, responsive grid, micro-interactions, bilingual support BM/EN), tailored specifically for solutions engineering, AI-assisted software development, IoT hardware integration, geospatial web dashboards, and executive leadership.
 
 ---
 
