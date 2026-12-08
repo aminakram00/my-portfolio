@@ -4649,3 +4649,568 @@ svg {
     font-size: 0.76rem;
   }
 }
+
+/* ==========================================================================
+   20. Low-Text Visual Bento Grid, Experience Switcher & Live Lab Upgrades
+   ========================================================================== */
+
+/* About Symmetrical Bento Grid */
+.about-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.bento-tile {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bento-span-2 {
+  grid-column: span 2;
+}
+
+.bento-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bento-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-text);
+}
+
+.bento-hint-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.bento-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-card-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.pillar-icon.blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
+.pillar-icon.emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+.pillar-icon.cyan { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
+
+.pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+.pillar-cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+/* Live Status & Clock Tile */
+.status-pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.live-dot-sm {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  animation: pulseBlue 2s infinite;
+}
+
+.bento-clock-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bento-city {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.bento-clock {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.bento-sub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.bento-sub-tags span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+
+/* Credentials Snapshot Tile */
+.bento-mini-link {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.bento-uitm-row {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-uitm-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bento-mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.bento-mini-metrics div {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.bento-mini-metrics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.bento-mini-metrics span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Interactive References Switcher Tile */
+.ref-switcher {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.ref-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ref-tab.active {
+  background: var(--grad-button);
+  color: #ffffff;
+}
+
+.ref-active-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.ref-active-card .ref-details {
+  flex: 1;
+  min-width: 180px;
+}
+
+.ref-mail-btn {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Work Experience Interactive Split Role Switcher
+   -------------------------------------------------------------------------- */
+.exp-console {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 24px;
+  padding: 26px;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.exp-role-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-role-btn {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-role-btn:hover {
+  border-color: var(--border-card-hover);
+  transform: translateX(3px);
+}
+
+.exp-role-btn.active {
+  background: var(--accent-blue-subtle);
+  border-color: var(--accent-text);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+}
+
+.exp-role-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exp-company-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.exp-date-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.exp-date-pill.current {
+  color: var(--accent-emerald);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.exp-btn-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.exp-btn-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.exp-panel {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  animation: labFadeIn 0.25s ease;
+}
+
+.exp-panel.active {
+  display: flex;
+}
+
+.exp-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.impact-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.impact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-card-hover);
+}
+
+.impact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 0.96rem;
+}
+
+.impact-icon.blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
+.impact-icon.emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+.impact-icon.violet { background: rgba(139, 92, 246, 0.14); color: #a78bfa; }
+.impact-icon.cyan { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
+.impact-icon.amber { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+
+.impact-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.impact-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.exp-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.exp-skills-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Live Lab Visual Upgrades (PoC Wireframe, IoT Sparkline, GIS Before/After)
+   -------------------------------------------------------------------------- */
+.poc-wireframe-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px;
+  margin: 12px 0 16px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 11, 20, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .poc-wireframe-preview {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.wf-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.wf-kpi {
+  padding: 10px 6px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.wf-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.wf-kpi span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.wf-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 58px;
+  padding: 4px 8px;
+}
+
+.wf-bars span {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* IoT Live Telemetry Sparkline */
+.iot-spark-box {
+  padding: 12px 14px 8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+.iot-spark-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.iot-spark-status {
+  color: var(--accent-emerald);
+}
+
+.iot-spark-svg {
+  width: 100%;
+  height: 62px;
+  display: block;
+}
+
+/* GIS Before/After Range Slider */
+.gis-compare-range {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: ew-resize;
+  margin: 6px 0 4px;
+}
+
+.gis-compare-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 960px) {
+  .about-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-span-2 {
+    grid-column: span 1;
+  }
+
+  .bento-pillars,
+  .exp-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-console {
+    grid-template-columns: 1fr;
+  }
+
+  .poc-wireframe-preview {
+    grid-template-columns: 1fr;
+  }
+}

@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.status": "Junior Solutions Engineer • AI-Assisted Software Developer",
       "hero.greeting": "Hello, I'm",
       "hero.rolePrefix": "Specialized in",
-      "hero.bio": "Enthusiastic junior tech professional with a passion for problem-solving and continuous learning. Experienced in bridging hardware and software, using AI tools to build working prototypes, and delivering practical solutions in a collaborative team.",
+      "hero.bio": "Bridging hardware & software — building AI-assisted prototypes, field IoT systems, and fast geospatial web apps.",
       "hero.statCgpa": "UiTM Degree CGPA",
       "hero.statAwards": "ISDev Best Paper",
       "hero.statPrograms": "Programmes Led (YDP)",
@@ -41,24 +41,21 @@ document.addEventListener('DOMContentLoaded', () => {
       "pass.academic": "VERIFIED INSTITUTION",
       "hero.askAi": "Ask Al-Amin AI",
 
-      "about.tag": "PROFESSIONAL PROFILE",
-      "about.title": "Bridging Hardware, Software & AI-Assisted Development",
-      "about.subtitle": "An enthusiastic Junior Solutions Engineer and AI-Assisted Software Developer turning technical requirements into practical prototypes and field-ready systems.",
-      "about.bioTitle": "Professional Background",
-      "about.bioP1": "I am a Junior Solutions Engineer and AI-Assisted Software Developer holding a Bachelor of Information Systems (Hons.) in Business Computing from UiTM Shah Alam (Final CGPA 3.30, July 2022 – Dec 2025). With a strong passion for problem-solving and continuous learning, I bridge hardware and software to deliver practical, collaborative solutions.",
-      "about.bioP2": "At Simple Advantage Sdn. Bhd., I build Proof-of-Concept (PoC) system prototypes for government and regulatory agencies using AI-assisted coding workflows (Antigravity IDE), handle on-site IoT hardware deployments for an in-house smart agriculture monitoring system, and support network hardware deployment coordination. Previously at Majlis Bandaraya Ipoh, I designed and built three full-cycle interactive web dashboards and multi-layer geospatial mapping applications powered by REST APIs and Google Maps routing.",
-      "about.v1Title": "AI-Assisted Rapid Prototyping",
-      "about.v1Desc": "Building working Proof-of-Concept (PoC) system prototypes from government and regulatory agency requirements using Antigravity IDE and modern web frameworks.",
-      "about.v2Title": "Hardware & IoT Integration",
-      "about.v2Desc": "Handling IoT hardware deployment, on-site field installation, device communication checks, and government network hardware project coordination.",
-      "about.v3Title": "Geospatial Web & REST API Solutions",
-      "about.v3Desc": "Designing full-cycle interactive dashboards with color-coded spatial plotting, heatmaps, dynamic search, Google Maps routing, and optimized database queries.",
-      "about.refTitle": "Key Institutional References",
-      "about.refSubtitle": "Endorsed by faculty leaders and university principals for technical rigor, execution speed, and executive discipline:",
-      "about.ref1Role": "Faculty Dean | Faculty of Computer & Mathematical Sciences (FSKM)",
-      "about.ref2Role": "Principal (Pengetua) | Kolej Kediaman Teratai",
-      "about.verifyNote": "Based in Ipoh, Perak • Available for on-site & hybrid engagements.",
-      "about.contactAction": "Contact Al-Amin",
+      "about.tag": "AT A GLANCE",
+      "about.title": "Hardware, Software & AI Prototyping",
+      "about.focusLabel": "Core Focus",
+      "about.focusHint": "Hover to explore",
+      "about.locLabel": "Base & Status",
+      "about.availBadge": "Open",
+      "about.snapLabel": "Credentials",
+      "about.v1Title": "AI Prototyping",
+      "about.v1Desc": "Agency specs → working PoC in Antigravity IDE",
+      "about.v2Title": "IoT & Field Hardware",
+      "about.v2Desc": "On-site sensor install & live device checks",
+      "about.v3Title": "Geospatial Web",
+      "about.v3Desc": "Heatmaps, Google Maps routes & fast REST APIs",
+      "about.refTitle": "Endorsed By",
+      "about.contactAction": "Let's Talk →",
 
       "edu.tag": "ACADEMIC FOUNDATION",
       "edu.title": "Education & Relevant Coursework",
@@ -66,43 +63,43 @@ document.addEventListener('DOMContentLoaded', () => {
       "edu.courseworkTitle": "Relevant Courses:",
 
       "exp.tag": "INDUSTRY RECORD",
-      "exp.title": "Work & Engineering Experience",
-      "exp.simpleAdvSummary": "Bridging hardware and software through AI-assisted Proof-of-Concept prototyping, smart agriculture IoT deployments, and government network hardware coordination.",
-      "exp.sa1": "Built Proof-of-Concept (PoC) system prototypes based on project requirements provided by government and regulatory agencies using AI-assisted coding workflows (Antigravity IDE).",
-      "exp.sa2": "Handled IoT hardware deployment, on-site field installation, and device communication checks for an in-house smart agriculture monitoring system.",
-      "exp.sa3": "Assisted in project coordination and requirement gathering for a network hardware deployment with a government agency, supporting stakeholder communication and project documentation.",
-      "exp.mbiSummary": "Designed and developed full-cycle interactive municipal web dashboards, multi-layer geospatial mapping applications, and optimized REST API integrations.",
-      "exp.m1": "Designed and developed three full-cycle interactive web dashboards and mapping applications for municipal departments, taking projects from wireframing to final stakeholder presentation.",
-      "exp.m2": "Built multi-layer geospatial visualizations featuring color-coded spatial plotting, heatmaps, dynamic record search, and Google Maps routing to support field operations and data monitoring.",
-      "exp.m3": "Connected front-end interfaces to internal databases via REST APIs, optimizing query requests and high-volume coordinate rendering to substantially reduce dashboard load times.",
+      "exp.title": "Work Experience",
+      "exp.saCard1Title": "Agency PoC Prototypes",
+      "exp.saCard1Desc": "Government & regulatory prototypes built via Antigravity IDE.",
+      "exp.saCard2Title": "Smart Agri IoT Fieldwork",
+      "exp.saCard2Desc": "Hardware deployment, on-site install & device link checks.",
+      "exp.saCard3Title": "Network Hardware Rollout",
+      "exp.saCard3Desc": "Agency coordination, requirements & project docs.",
+      "exp.mbiCard1Title": "3 Full-Cycle Web Apps",
+      "exp.mbiCard1Desc": "Municipal dashboards from wireframes to stakeholder demo.",
+      "exp.mbiCard2Title": "Multi-Layer GIS Maps",
+      "exp.mbiCard2Desc": "Heatmaps, color-coded pins, dynamic search & routing.",
+      "exp.mbiCard3Title": "Optimized REST APIs",
+      "exp.mbiCard3Desc": "Faster DB queries & high-volume coordinate rendering.",
+      "exp.tryDemo": "Try Live Demo",
+      "exp.tryGisDemo": "Try GIS Map Demo",
 
-      "proj.tag": "ENGINEERING PORTFOLIO",
-      "proj.title": "Featured Systems & Technical Innovations",
-      "proj.subtitle": "From in-house smart agriculture IoT deployments and AI-assisted PoC prototypes to municipal geospatial mapping dashboards and web applications.",
-      "proj.tabAll": "All Systems",
-      "proj.tabIot": "IoT & Agriculture",
-      "proj.tabDashboards": "Dashboards & Analytics",
-      "proj.tabWeb": "Web Applications",
-      "proj.tabCommunity": "Community Initiatives",
+      "proj.tag": "SELECTED WORK",
+      "proj.title": "Featured Systems",
       "proj.viewDetails": "View Case Study",
-      "proj.exploreArchitecture": "Explore IoT & PoC Scope",
-      "proj.exploreMbi": "Explore Municipal Analytics",
-      "proj.exploreImpact": "Explore Community Impact",
-      "proj.esawahTitle": "Smart Agriculture IoT Monitoring & PoC Prototyping",
-      "proj.esawahDesc": "Handled IoT hardware deployment, on-site field installation, and device communication checks for an in-house smart agriculture monitoring system, alongside AI-assisted PoC system prototyping for government and regulatory agencies.",
-      "proj.mbiTitle": "MBI Interactive Web Dashboards & Geospatial Mapping Suite",
-      "proj.mbiDesc": "Designed and developed three full-cycle interactive web dashboards and mapping applications for Majlis Bandaraya Ipoh departments—featuring color-coded spatial plotting, heatmaps, dynamic record search, Google Maps routing, and optimized REST APIs.",
-      "proj.mikerTitle": "Miker Signature Employee Performance Assessment System",
-      "proj.mikerDesc": "A full-featured web application engineered for Miker Signature. Streamlines performance appraisals via self-evaluations, supervisor scoring, weighted metrics, real-time KPI dashboards, and administrative auditing.",
-      "proj.wargaTitle": "Warga Emas Celik Digital (SULAM x JPKK)",
-      "proj.wargaDesc": "Served as Program Director in collaboration with JPKK Kg. Budiman. Directed hands-on digital literacy modules for senior citizens, training them on Shopee e-commerce, TikTok digital safety, and Google Calendar scheduling.",
+      "proj.exploreArchitecture": "Open Case Study",
+      "proj.exploreMbi": "Open Case Study",
+      "proj.exploreImpact": "Open Case Study",
+      "proj.esawahTitle": "Smart Agriculture IoT & Agency PoCs",
+      "proj.esawahDesc": "On-site IoT sensor deployment paired with rapid Antigravity IDE prototypes.",
+      "proj.mbiTitle": "MBI Geospatial Dashboards & Routing",
+      "proj.mbiDesc": "Three municipal web dashboards with heatmaps, Google Maps routing & fast REST APIs.",
+      "proj.mikerTitle": "Miker Signature KPI Appraisal System",
+      "proj.mikerDesc": "Role-based staff appraisal web app with automated scoring and KPI charts.",
+      "proj.wargaTitle": "Warga Emas Celik Digital (SULAM)",
+      "proj.wargaDesc": "Senior digital literacy program covering e-commerce, scam safety & scheduling.",
 
       "lead.tag": "EXECUTIVE LEADERSHIP",
-      "lead.title": "Proven High-Impact Governance & Student Leadership",
-      "lead.subtitle": "Demonstrated track record of orchestrating 60+ university initiatives and representing UiTM across four countries.",
+      "lead.title": "Student Governance & Leadership",
+      "lead.subtitle": "60+ university programmes led and 4 countries represented for UiTM.",
       "lead.ydpBadge": "PRESIDENT • 2024–2025",
       "lead.ydpTitle": "President, College Representative Committee",
-      "lead.ydpDesc": "Spearheaded the executive governance of Kolej Kediaman Teratai, leading the committee to successfully accomplish over 60 high-impact programmes. Managed institutional budgets, residential student welfare, crisis protocols, and inter-university collaborations.",
+      "lead.ydpDesc": "Led Kolej Kediaman Teratai's student committee to execute 60+ programmes, managing budgets, welfare, and inter-university partnerships.",
       "lead.programsCompleted": "Programs Executed",
       "lead.countriesEngaged": "Countries Engaged",
       "lead.auditCompliance": "Audit Governance",
@@ -159,27 +156,26 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.copyEmail": "Copy Email",
       "lab.tag": "INTERACTIVE PLAYGROUND",
       "lab.title": "Experience My Work Live",
-      "lab.subtitle": "Instead of only reading bullet points, click through interactive simulations of the real systems I build — from AI-assisted PoCs to IoT field checks and municipal GIS mapping.",
+      "lab.subtitle": "Click, drag, and ping live simulations of what I build.",
       "lab.tabPoc": "AI PoC Studio",
       "lab.tabIot": "IoT Field Monitor",
       "lab.tabGis": "Municipal GIS Map",
-      "lab.liveBadge": "Interactive Demo",
-      "lab.pocSelectLabel": "1. Select Agency Requirement Preset:",
+      "lab.liveBadge": "Interactive",
+      "lab.pocSelectLabel": "1. Pick a Blueprint:",
       "lab.presetRegTitle": "Regulatory Compliance PoC",
-      "lab.presetRegSub": "Rapid prototype from agency specs",
-      "lab.presetNetTitle": "Government Network Hardware",
-      "lab.presetNetSub": "Deployment tracker & documentation",
-      "lab.presetAgriTitle": "Smart Agriculture Telemetry",
-      "lab.presetAgriSub": "Hardware-to-cloud monitoring dashboard",
-      "lab.pocPipelineLabel": "2. Live AI-Assisted Delivery Pipeline:",
+      "lab.presetRegSub": "Agency specs → Portal UI",
+      "lab.presetNetTitle": "Network Hardware Rollout",
+      "lab.presetNetSub": "Site readiness & docs",
+      "lab.presetAgriTitle": "Smart Agri Telemetry",
+      "lab.presetAgriSub": "Sensors → Live dashboard",
+      "lab.pocPipelineLabel": "2. Live Build Pipeline & Preview:",
       "lab.iotSelectLabel": "Select Field Sensor Node:",
-      "lab.iotPingBtn": "Run Device Communication Check",
-      "lab.gisLayersLabel": "Toggle Multi-Layer Map Controls:",
-      "lab.gisHeatmap": "Heatmap Layer",
-      "lab.gisPins": "Color-Coded Pins",
-      "lab.gisRoute": "Google Maps Route",
-      "lab.gisOpt": "Optimized REST API",
-      "lab.gisLatency": "Dashboard Load Time",
+      "lab.iotPingBtn": "Ping Field Sensor",
+      "lab.gisLayersLabel": "Map Layers & Speed:",
+      "lab.gisHeatmap": "Heatmap",
+      "lab.gisPins": "Spatial Pins",
+      "lab.gisRoute": "Google Route",
+      "lab.gisCompare": "Before / After Reveal",
       "cmd.navigate": "Navigate",
       "cmd.select": "Select",
       "cmd.toggle": "Toggle"
@@ -205,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.status": "Jurutera Penyelesaian Muda • Pembangun Perisian Berbantukan AI",
       "hero.greeting": "Salam Sejahtera, Saya",
       "hero.rolePrefix": "Pengkhususan dalam",
-      "hero.bio": "Profesional teknologi muda yang bersemangat dalam penyelesaian masalah dan pembelajaran berterusan. Berpengalaman menghubungkan perkakasan dan perisian, menggunakan alatan AI untuk membina prototaip berfungsi, serta menyampaikan penyelesaian praktikal dalam pasukan kolaboratif.",
+      "hero.bio": "Menghubungkan perkakasan & perisian — membina prototaip berbantukan AI, sistem IoT lapangan, dan aplikasi geospatial pantas.",
       "hero.statCgpa": "CGPA Ijazah UiTM",
       "hero.statAwards": "Kertas Terbaik ISDev",
       "hero.statPrograms": "Program Diterajui (YDP)",
@@ -217,24 +213,21 @@ document.addEventListener('DOMContentLoaded', () => {
       "pass.academic": "INSTITUSI DISAHKAN",
       "hero.askAi": "Tanya AI Al-Amin",
 
-      "about.tag": "PROFIL PROFESIONAL",
-      "about.title": "Menghubungkan Perkakasan, Perisian & Pembangunan Berbantukan AI",
-      "about.subtitle": "Jurutera Penyelesaian Muda dan Pembangun Perisian Berbantukan AI yang menterjemah keperluan teknikal kepada prototaip berfungsi dan sistem sedia lapangan.",
-      "about.bioTitle": "Latar Belakang Profesional",
-      "about.bioP1": "Saya merupakan Jurutera Penyelesaian Muda dan Pembangun Perisian Berbantukan AI berkelulusan Ijazah Sarjana Muda Sistem Maklumat (Kepujian) Pengkomputeran Perniagaan dari UiTM Shah Alam (CGPA Akhir 3.30, Julai 2022 – Dis 2025). Dengan minat mendalam terhadap penyelesaian masalah dan pembelajaran berterusan, saya menghubungkan perkakasan dan perisian untuk menyampaikan penyelesaian praktikal.",
-      "about.bioP2": "Di Simple Advantage Sdn. Bhd., saya membina prototaip sistem Bukti Konsep (PoC) untuk agensi kerajaan dan badan kawal selia menggunakan aliran kerja pengaturcaraan berbantukan AI (Antigravity IDE), mengendalikan penempatan perkakasan IoT di lapangan bagi sistem pemantauan pertanian pintar dalaman, serta membantu penyelarasan projek perkakasan rangkaian. Sebelum ini di Majlis Bandaraya Ipoh, saya mereka bentuk dan membangunkan tiga papan pemuka web interaktif kitaran penuh serta aplikasi pemetaan geospatial berbilang lapisan berasaskan REST API dan laluan Google Maps.",
-      "about.v1Title": "Prototaip Pantas Berbantukan AI",
-      "about.v1Desc": "Membina prototaip sistem Bukti Konsep (PoC) berdasarkan keperluan agensi kerajaan dan kawal selia menggunakan Antigravity IDE serta rangka kerja web moden.",
-      "about.v2Title": "Integrasi Perkakasan & IoT",
-      "about.v2Desc": "Mengendalikan penempatan perkakasan IoT, pemasangan di lapangan, semakan komunikasi peranti, dan penyelarasan projek perkakasan rangkaian kerajaan.",
-      "about.v3Title": "Web Geospatial & Penyelesaian REST API",
-      "about.v3Desc": "Mereka bentuk papan pemuka interaktif kitaran penuh dengan pemetaan berkod warna, peta haba, carian dinamik, laluan Google Maps, dan pengoptimuman pangkalan data.",
-      "about.refTitle": "Rujukan Institusi Utama",
-      "about.refSubtitle": "Disokong oleh barisan kepimpinan fakulti dan pengetua universiti atas ketelitian teknikal dan disiplin pelaksanaan:",
-      "about.ref1Role": "Dekan Fakulti | Fakulti Sains Komputer dan Matematik (FSKM)",
-      "about.ref2Role": "Pengetua | Kolej Kediaman Teratai",
-      "about.verifyNote": "Berpangkalan di Ipoh, Perak • Terbuka untuk penempatan hibrid dan di lokasi.",
-      "about.contactAction": "Hubungi Al-Amin",
+      "about.tag": "SEKILAS PANDANG",
+      "about.title": "Perkakasan, Perisian & Prototaip AI",
+      "about.focusLabel": "Fokus Utama",
+      "about.focusHint": "Klik untuk cuba",
+      "about.locLabel": "Lokasi & Status",
+      "about.availBadge": "Terbuka",
+      "about.snapLabel": "Kelayakan",
+      "about.v1Title": "Prototaip AI",
+      "about.v1Desc": "Spesifikasi agensi → PoC berfungsi di Antigravity IDE",
+      "about.v2Title": "IoT & Perkakasan",
+      "about.v2Desc": "Pemasangan sensor lapangan & semakan peranti",
+      "about.v3Title": "Web Geospatial",
+      "about.v3Desc": "Peta haba, laluan Google Maps & REST API pantas",
+      "about.refTitle": "Disokong Oleh",
+      "about.contactAction": "Hubungi Saya →",
 
       "edu.tag": "ASAS AKADEMIK",
       "edu.title": "Pendidikan & Kursus Berkaitan",
@@ -242,43 +235,43 @@ document.addEventListener('DOMContentLoaded', () => {
       "edu.courseworkTitle": "Kursus Berkaitan:",
 
       "exp.tag": "REKOD INDUSTRI",
-      "exp.title": "Pengalaman Kerja & Kejuruteraan",
-      "exp.simpleAdvSummary": "Menghubungkan perkakasan dan perisian melalui prototaip Bukti Konsep (PoC) berbantukan AI, penempatan IoT pertanian pintar, dan penyelarasan perkakasan rangkaian kerajaan.",
-      "exp.sa1": "Membina prototaip sistem Bukti Konsep (PoC) berdasarkan keperluan projek agensi kerajaan dan kawal selia menggunakan aliran kerja pengaturcaraan berbantukan AI (Antigravity IDE).",
-      "exp.sa2": "Mengendalikan penempatan perkakasan IoT, pemasangan di lapangan, dan semakan komunikasi peranti bagi sistem pemantauan pertanian pintar dalaman.",
-      "exp.sa3": "Membantu penyelarasan projek dan pengumpulan keperluan bagi penempatan perkakasan rangkaian bersama agensi kerajaan, menyokong komunikasi pihak berkepentingan dan dokumentasi projek.",
-      "exp.mbiSummary": "Mereka bentuk dan membangunkan papan pemuka web perbandaran interaktif kitaran penuh, aplikasi pemetaan geospatial berbilang lapisan, dan integrasi REST API yang dioptimumkan.",
-      "exp.m1": "Mereka bentuk dan membangunkan tiga papan pemuka web interaktif dan aplikasi pemetaan kitaran penuh untuk jabatan perbandaran, dari lakaran rangka (wireframing) hingga pembentangan akhir kepada pihak berkepentingan.",
-      "exp.m2": "Membina visualisasi geospatial berbilang lapisan yang menampilkan pemetaan ruang berkod warna, peta haba (heatmaps), carian rekod dinamik, dan laluan Google Maps bagi menyokong operasi lapangan dan pemantauan data.",
-      "exp.m3": "Menghubungkan antara muka hadapan ke pangkalan data dalaman melalui REST API, mengoptimumkan permintaan kueri dan pemaparan koordinat bervolum tinggi untuk mengurangkan masa muat papan pemuka dengan ketara.",
+      "exp.title": "Pengalaman Kerja",
+      "exp.saCard1Title": "Prototaip PoC Agensi",
+      "exp.saCard1Desc": "Prototaip kerajaan & kawal selia melalui Antigravity IDE.",
+      "exp.saCard2Title": "IoT Pertanian Pintar",
+      "exp.saCard2Desc": "Pemasangan perkakasan di lapangan & semakan komunikasi.",
+      "exp.saCard3Title": "Perkakasan Rangkaian",
+      "exp.saCard3Desc": "Penyelarasan agensi, keperluan & dokumentasi projek.",
+      "exp.mbiCard1Title": "3 Aplikasi Web Penuh",
+      "exp.mbiCard1Desc": "Papan pemuka perbandaran dari rangka hingga pembentangan.",
+      "exp.mbiCard2Title": "Peta GIS Berbilang Lapisan",
+      "exp.mbiCard2Desc": "Peta haba, pin berkod warna, carian dinamik & laluan.",
+      "exp.mbiCard3Title": "REST API Dioptimumkan",
+      "exp.mbiCard3Desc": "Kueri pangkalan data & paparan koordinat jauh lebih pantas.",
+      "exp.tryDemo": "Cuba Demo Langsung",
+      "exp.tryGisDemo": "Cuba Demo Peta GIS",
 
-      "proj.tag": "PORTFOLIO KEJURUTERAAN",
-      "proj.title": "Sistem Pilihan & Inovasi Teknikal",
-      "proj.subtitle": "Dari penempatan IoT pertanian pintar dalaman dan prototaip PoC berbantukan AI hingga papan pemuka pemetaan geospatial perbandaran serta aplikasi web.",
-      "proj.tabAll": "Semua Sistem",
-      "proj.tabIot": "IoT & Pertanian",
-      "proj.tabDashboards": "Papan Pemuka & Analitik",
-      "proj.tabWeb": "Aplikasi Web",
-      "proj.tabCommunity": "Inisiatif Komuniti",
+      "proj.tag": "HASIL PILIHAN",
+      "proj.title": "Sistem Utama",
       "proj.viewDetails": "Lihat Kajian Kes",
-      "proj.exploreArchitecture": "Terokai Skop IoT & PoC",
-      "proj.exploreMbi": "Terokai Analitik Perbandaran",
-      "proj.exploreImpact": "Lihat Impak Komuniti",
-      "proj.esawahTitle": "Sistem Pemantauan IoT Pertanian Pintar & Prototaip PoC",
-      "proj.esawahDesc": "Mengendalikan penempatan perkakasan IoT, pemasangan di lapangan, dan semakan komunikasi peranti bagi sistem pemantauan pertanian pintar dalaman, di samping pembinaan prototaip PoC berbantukan AI untuk agensi kerajaan dan kawal selia.",
-      "proj.mbiTitle": "Papan Pemuka Web Interaktif & Pemetaan Geospatial MBI",
-      "proj.mbiDesc": "Mereka bentuk dan membangunkan tiga papan pemuka web interaktif dan aplikasi pemetaan kitaran penuh untuk jabatan Majlis Bandaraya Ipoh—merangkumi pemetaan berkod warna, peta haba, carian rekod dinamik, laluan Google Maps, dan REST API yang dioptimumkan.",
-      "proj.mikerTitle": "Sistem Penilaian Prestasi Pekerja Miker Signature",
-      "proj.mikerDesc": "Aplikasi web perusahaan yang dibangunkan untuk Miker Signature. Menyelaraskan penilaian kendiri, penskoran penyelia, papan pemuka analitik KPI masa nyata, dan laporan pengauditan pentadbir.",
-      "proj.wargaTitle": "Warga Emas Celik Digital (SULAM x JPKK)",
-      "proj.wargaDesc": "Pengarah Program dengan kerjasama JPKK Kg. Budiman. Menerajui modul celik digital praktikal untuk warga emas meliputi transaksi Shopee yang selamat, panduan keselamatan TikTok, dan penjadualan Google Calendar.",
+      "proj.exploreArchitecture": "Buka Kajian Kes",
+      "proj.exploreMbi": "Buka Kajian Kes",
+      "proj.exploreImpact": "Buka Kajian Kes",
+      "proj.esawahTitle": "IoT Pertanian Pintar & PoC Agensi",
+      "proj.esawahDesc": "Pemasangan sensor IoT lapangan digabungkan dengan prototaip Antigravity IDE.",
+      "proj.mbiTitle": "Papan Pemuka Geospatial & Laluan MBI",
+      "proj.mbiDesc": "Tiga papan pemuka perbandaran dengan peta haba, laluan Google Maps & REST API pantas.",
+      "proj.mikerTitle": "Sistem Penilaian KPI Miker Signature",
+      "proj.mikerDesc": "Aplikasi web penilaian pekerja berasaskan peranan dengan carta KPI automatik.",
+      "proj.wargaTitle": "Warga Emas Celik Digital (SULAM)",
+      "proj.wargaDesc": "Program literasi digital warga emas meliputi e-dagang & keselamatan siber.",
 
       "lead.tag": "TADBIR URUS EKSEKUTIF",
-      "lead.title": "Kepimpinan Mahasiswa Berimpak Tinggi",
-      "lead.subtitle": "Rekod kepimpinan yang terbukti dengan kejayaan menganjurkan 60+ program universiti dan mewakili UiTM merentasi empat negara.",
+      "lead.title": "Kepimpinan Mahasiswa",
+      "lead.subtitle": "60+ program universiti diterajui dan 4 negara diwakili untuk UiTM.",
       "lead.ydpBadge": "PRESIDEN • 2024–2025",
       "lead.ydpTitle": "Presiden, Jawatankuasa Perwakilan Kolej",
-      "lead.ydpDesc": "Menerajui kepimpinan tertinggi Kolej Kediaman Teratai, memimpin jawatankuasa menjayakan lebih 60 program kokurikulum berimpak tinggi. Mengurus belanjawan universiti, kebajikan ribuan mahasiswa, protokol keselamatan, dan kerjasama agensi luar.",
+      "lead.ydpDesc": "Memimpin jawatankuasa Kolej Kediaman Teratai menjayakan 60+ program, mengurus belanjawan, kebajikan, dan kerjasama antara universiti.",
       "lead.programsCompleted": "Program Dijayakan",
       "lead.countriesEngaged": "Negara Dihubungkan",
       "lead.auditCompliance": "Tadbir Urus Audit",
@@ -335,27 +328,26 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.copyEmail": "Salin E-mel",
       "lab.tag": "TAMAN PERMAINAN INTERAKTIF",
       "lab.title": "Alami Hasil Kerja Saya Secara Langsung",
-      "lab.subtitle": "Selain membaca ringkasan pengalaman, cuba sendiri simulasi interaktif sistem sebenar yang saya bangunkan — daripada prototaip PoC AI hingga semakan peranti IoT dan pemetaan GIS perbandaran.",
+      "lab.subtitle": "Klik, seret, dan uji simulasi sistem sebenar yang saya bina.",
       "lab.tabPoc": "Studio PoC AI",
       "lab.tabIot": "Pemantau IoT",
       "lab.tabGis": "Peta GIS MBI",
-      "lab.liveBadge": "Demo Interaktif",
-      "lab.pocSelectLabel": "1. Pilih Keperluan Agensi:",
+      "lab.liveBadge": "Interaktif",
+      "lab.pocSelectLabel": "1. Pilih Pelan:",
       "lab.presetRegTitle": "PoC Pematuhan Kawal Selia",
-      "lab.presetRegSub": "Prototaip pantas daripada spesifikasi",
-      "lab.presetNetTitle": "Perkakasan Rangkaian Kerajaan",
-      "lab.presetNetSub": "Penjejak penempatan & dokumentasi",
+      "lab.presetRegSub": "Spesifikasi → Portal UI",
+      "lab.presetNetTitle": "Perkakasan Rangkaian",
+      "lab.presetNetSub": "Kesediaan tapak & dokumen",
       "lab.presetAgriTitle": "Telemetri Pertanian Pintar",
-      "lab.presetAgriSub": "Papan pemuka perkakasan-ke-awan",
-      "lab.pocPipelineLabel": "2. Aliran Penyampaian Berbantukan AI:",
+      "lab.presetAgriSub": "Sensor → Papan pemuka",
+      "lab.pocPipelineLabel": "2. Aliran Bina & Pratonton:",
       "lab.iotSelectLabel": "Pilih Nod Sensor Lapangan:",
-      "lab.iotPingBtn": "Jalankan Semakan Komunikasi Peranti",
-      "lab.gisLayersLabel": "Kawal Lapisan Peta Berbilang:",
-      "lab.gisHeatmap": "Lapisan Peta Haba",
-      "lab.gisPins": "Pin Berkod Warna",
-      "lab.gisRoute": "Laluan Google Maps",
-      "lab.gisOpt": "REST API Dioptimumkan",
-      "lab.gisLatency": "Masa Muat Papan Pemuka",
+      "lab.iotPingBtn": "Ping Sensor Lapangan",
+      "lab.gisLayersLabel": "Lapisan Peta & Kelajuan:",
+      "lab.gisHeatmap": "Peta Haba",
+      "lab.gisPins": "Pin Ruang",
+      "lab.gisRoute": "Laluan Google",
+      "lab.gisCompare": "Perbandingan Sebelum / Selepas",
       "cmd.navigate": "Navigasi",
       "cmd.select": "Pilih",
       "cmd.toggle": "Buka/Tutup"
@@ -1138,7 +1130,92 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------------------
-  // 16. Interactive Solutions Lab (PoC Studio, IoT Monitor, Municipal GIS)
+  // 15B. About Bento: Live Malaysia Clock, Reference Switcher & Experience Switcher
+  // -------------------------------------------------------------------------
+  const liveMytClock = document.getElementById('liveMytClock');
+  if (liveMytClock) {
+    function tickMalaysiaTime() {
+      try {
+        const str = new Intl.DateTimeFormat('en-MY', {
+          timeZone: 'Asia/Kuala_Lumpur',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).format(new Date());
+        liveMytClock.textContent = `${str} MYT`;
+      } catch {
+        liveMytClock.textContent = 'GMT+8 MYT';
+      }
+    }
+    tickMalaysiaTime();
+    setInterval(tickMalaysiaTime, 1000);
+  }
+
+  // Compact References Switcher
+  const refData = {
+    dean: {
+      icon: 'fa-solid fa-user-graduate',
+      name: 'Associate Prof. Dr. Norjansalika Janom',
+      role: 'Faculty Dean • FSKM, UiTM Shah Alam',
+      email: 'norjan@fskm.uitm.edu.my'
+    },
+    principal: {
+      icon: 'fa-solid fa-building-columns',
+      name: 'Hj. Izuan Izzaidi Azmi',
+      role: 'Principal (Pengetua) • Kolej Kediaman Teratai, UiTM',
+      email: 'izuan124@uitm.edu.my'
+    }
+  };
+  const refTabs = document.querySelectorAll('.ref-tab');
+  const refActiveIcon = document.getElementById('refActiveIcon');
+  const refActiveName = document.getElementById('refActiveName');
+  const refActiveRole = document.getElementById('refActiveRole');
+  const refActiveEmail = document.getElementById('refActiveEmail');
+
+  refTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-ref');
+      const d = refData[key];
+      if (!d) return;
+      refTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      if (refActiveIcon) refActiveIcon.innerHTML = `<i class="${d.icon}"></i>`;
+      if (refActiveName) refActiveName.textContent = d.name;
+      if (refActiveRole) refActiveRole.textContent = d.role;
+      if (refActiveEmail) {
+        refActiveEmail.href = `mailto:${d.email}`;
+        const span = refActiveEmail.querySelector('span');
+        if (span) span.textContent = d.email;
+      }
+    });
+  });
+
+  // Experience Interactive Role Switcher
+  const expRoleBtns = document.querySelectorAll('.exp-role-btn');
+  const expPanels = {
+    sa: document.getElementById('expPanelSa'),
+    mbi: document.getElementById('expPanelMbi')
+  };
+  expRoleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const role = btn.getAttribute('data-exp-role');
+      expRoleBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      Object.entries(expPanels).forEach(([k, p]) => {
+        if (p) p.classList.toggle('active', k === role);
+      });
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 16. Interactive Solutions Lab (Visual PoC Preview, IoT Sparkline, GIS Slider)
   // -------------------------------------------------------------------------
   const labTabs = document.querySelectorAll('.lab-tab');
   const labPanels = {
@@ -1162,28 +1239,39 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.addEventListener('click', () => activateLabTab(tab.getAttribute('data-lab-tab')));
   });
 
-  // Mode 1: AI PoC Studio Presets
+  // Jump-to-Lab links from Bento Pillars & Experience Switcher
+  document.querySelectorAll('[data-jump-lab]').forEach(el => {
+    el.addEventListener('click', () => {
+      const targetTab = el.getAttribute('data-jump-lab');
+      if (targetTab) activateLabTab(targetTab);
+    });
+  });
+
+  // Mode 1: AI PoC Studio Presets + Live Visual Wireframe Morphing
   const pocPresets = {
     regulatory: {
-      tag: "Antigravity IDE Workflow",
-      speed: "Prototype Ready",
-      title: "Regulatory Compliance Portal Prototype",
-      desc: "Translates government & regulatory agency requirement specifications into an interactive full-stack prototype with role-based workflows, searchable case records, and stakeholder-ready UI.",
+      tag: "Antigravity IDE",
+      speed: "● Prototype Live",
+      title: "Regulatory Compliance Portal",
+      kpis: [["128", "Cases"], ["98.4%", "SLA"], ["12", "Agencies"]],
+      bars: [55, 82, 68, 94, 76, 88],
       stack: ["Antigravity IDE", "React / Next.js", "REST APIs", "PostgreSQL"]
     },
     network: {
-      tag: "Project Coordination & Docs",
-      speed: "Stakeholder Aligned",
-      title: "Government Network Hardware Rollout Tracker",
-      desc: "Centralizes requirement gathering, site readiness checklists, hardware inventory status, and stakeholder sign-off documentation for multi-site government network hardware deployments.",
-      stack: ["Requirement Gathering", "Project Documentation", "Node.js", "MySQL"]
+      tag: "Hardware Rollout",
+      speed: "● Docs Synced",
+      title: "Government Network Deployment Tracker",
+      kpis: [["46", "Nodes"], ["100%", "Audit"], ["8", "Sites"]],
+      bars: [70, 62, 85, 78, 96, 90],
+      stack: ["Requirements", "Stakeholder Docs", "Node.js", "MySQL"]
     },
     agri: {
-      tag: "Hardware + Software Bridge",
-      speed: "Field Verified",
-      title: "Smart Agriculture IoT Monitoring Platform",
-      desc: "Pairs on-site IoT sensor hardware installation and device communication verification with an intuitive web dashboard streaming live moisture, water level, and battery health.",
-      stack: ["Hardware Integration", "IoT Deployment", "Python", "Express.js", "MongoDB"]
+      tag: "Hardware + Cloud",
+      speed: "● Telemetry OK",
+      title: "Smart Agriculture IoT Platform",
+      kpis: [["78%", "Moisture"], ["14.5cm", "Water"], ["94%", "Battery"]],
+      bars: [64, 74, 80, 72, 86, 92],
+      stack: ["IoT Hardware", "Field Install", "Python", "Express.js", "MongoDB"]
     }
   };
 
@@ -1192,16 +1280,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const pocOutTag = document.getElementById('pocOutTag');
   const pocOutSpeed = document.getElementById('pocOutSpeed');
   const pocOutTitle = document.getElementById('pocOutTitle');
-  const pocOutDesc = document.getElementById('pocOutDesc');
   const pocOutStack = document.getElementById('pocOutStack');
+  const wfBars = document.getElementById('wfBars');
 
   function runPipelinePulse() {
     pipeNodes.forEach((node, idx) => {
       node.classList.remove('pulse-step');
       setTimeout(() => {
         node.classList.add('pulse-step');
-        setTimeout(() => node.classList.remove('pulse-step'), 450);
-      }, idx * 140);
+        setTimeout(() => node.classList.remove('pulse-step'), 420);
+      }, idx * 120);
     });
   }
 
@@ -1215,18 +1303,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (pocOutTag) pocOutTag.textContent = data.tag;
       if (pocOutSpeed) pocOutSpeed.textContent = data.speed;
       if (pocOutTitle) pocOutTitle.textContent = data.title;
-      if (pocOutDesc) pocOutDesc.textContent = data.desc;
+      data.kpis.forEach(([val, lbl], i) => {
+        const s = document.getElementById(`wfStat${i + 1}`);
+        const l = document.getElementById(`wfLbl${i + 1}`);
+        if (s) s.textContent = val;
+        if (l) l.textContent = lbl;
+      });
+      if (wfBars) {
+        const spans = wfBars.querySelectorAll('span');
+        data.bars.forEach((h, i) => {
+          if (spans[i]) spans[i].style.height = `${h}%`;
+        });
+      }
       if (pocOutStack) {
         pocOutStack.innerHTML = data.stack.map(s => `<span class="tech-tag">${s}</span>`).join('');
       }
     });
   });
 
-  // Mode 2: Smart Agriculture IoT Field Monitor
+  // Mode 2: Smart Agriculture IoT Field Monitor + Live Sparkline
   const iotNodes = {
-    north: { name: "Node A-01 (Paddy North)", moisture: 78, water: "14.5 cm", waterPct: 72, signal: "-76 dBm", sigPct: 88, battery: "94%", status: "HEALTHY" },
-    gate:  { name: "Node B-02 (Irrigation Gate)", moisture: 84, water: "18.2 cm", waterPct: 86, signal: "-71 dBm", sigPct: 92, battery: "91%", status: "HEALTHY" },
-    south: { name: "Node C-03 (South Plot Edge)", moisture: 63, water: "10.8 cm", waterPct: 54, signal: "-89 dBm", sigPct: 68, battery: "82%", status: "CHECKING LINK" }
+    north: { name: "Node A-01 (Paddy North)", moisture: 78, water: "14.5 cm", waterPct: 72, signal: "-76 dBm", sigPct: 88, battery: "94%", pts: [45, 38, 42, 26, 31, 20, 28, 18] },
+    gate:  { name: "Node B-02 (Irrigation Gate)", moisture: 84, water: "18.2 cm", waterPct: 86, signal: "-71 dBm", sigPct: 92, battery: "91%", pts: [36, 30, 24, 28, 18, 22, 16, 14] },
+    south: { name: "Node C-03 (South Plot)", moisture: 63, water: "10.8 cm", waterPct: 54, signal: "-89 dBm", sigPct: 68, battery: "82%", pts: [56, 50, 58, 44, 48, 39, 46, 35] }
   };
 
   let currentIotNode = 'north';
@@ -1239,6 +1338,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const iotSignalBar = document.getElementById('iotSignalBar');
   const iotConsole = document.getElementById('iotConsole');
   const iotPingBtn = document.getElementById('iotPingBtn');
+  const iotSparkLine = document.getElementById('iotSparkLine');
+  const iotSparkArea = document.getElementById('iotSparkArea');
+  const iotSparkStatus = document.getElementById('iotSparkStatus');
+
+  function updateSparkline(pts) {
+    if (!iotSparkLine || !iotSparkArea) return;
+    const step = 460 / (pts.length - 1);
+    const lineD = pts.map((y, i) => `${i === 0 ? 'M' : 'L'}${(i * step).toFixed(0)},${y}`).join(' ');
+    iotSparkLine.setAttribute('d', lineD);
+    iotSparkArea.setAttribute('d', `${lineD} L460,72 L0,72 Z`);
+  }
 
   function appendIotLog(tag, msg) {
     if (!iotConsole) return;
@@ -1262,40 +1372,45 @@ document.addEventListener('DOMContentLoaded', () => {
       if (iotWaterBar) iotWaterBar.style.width = `${node.waterPct}%`;
       if (iotSignal) iotSignal.textContent = node.signal;
       if (iotSignalBar) iotSignalBar.style.width = `${node.sigPct}%`;
-      appendIotLog('SELECT', `Switched to ${node.name} • Battery ${node.battery} • ${node.status}`);
+      updateSparkline(node.pts);
+      appendIotLog('NODE', `${node.name} • Battery ${node.battery}`);
     });
   });
 
   if (iotPingBtn) {
     iotPingBtn.addEventListener('click', () => {
       const node = iotNodes[currentIotNode];
-      const ms = Math.floor(32 + Math.random() * 26);
-      appendIotLog('PING', `Sending diagnostic handshake to ${node.name}...`);
+      const ms = Math.floor(29 + Math.random() * 24);
+      if (iotSparkStatus) iotSparkStatus.textContent = '● Pinging...';
       setTimeout(() => {
-        appendIotLog('ACK', `Device communication verified (${ms}ms) • Signal ${node.signal} • Telemetry OK`);
-      }, 360);
+        const nextY = Math.max(12, Math.min(58, node.pts[node.pts.length - 1] + Math.floor(Math.random() * 14 - 7)));
+        node.pts = [...node.pts.slice(1), nextY];
+        updateSparkline(node.pts);
+        if (iotSparkStatus) iotSparkStatus.textContent = `● ${ms}ms ACK`;
+        appendIotLog('ACK', `${node.name} verified (${ms}ms) • ${node.signal}`);
+      }, 280);
     });
   }
 
-  // Mode 3: Municipal GIS & Route Explorer (MBI)
+  // Mode 3: Municipal GIS Map + Before/After Drag Comparison Slider
   const toggleGisHeatmap = document.getElementById('toggleGisHeatmap');
   const toggleGisPins = document.getElementById('toggleGisPins');
   const toggleGisRoute = document.getElementById('toggleGisRoute');
-  const toggleGisOpt = document.getElementById('toggleGisOpt');
+  const gisCompareRange = document.getElementById('gisCompareRange');
+  const gisClipRect = document.getElementById('gisClipRect');
+  const gisDividerLine = document.getElementById('gisDividerLine');
   const gisLayerHeatmap = document.getElementById('gisLayerHeatmap');
   const gisLayerPins = document.getElementById('gisLayerPins');
   const gisLayerRoute = document.getElementById('gisLayerRoute');
   const gisLatencyVal = document.getElementById('gisLatencyVal');
-  const gisPerfFill = document.getElementById('gisPerfFill');
-  const gisPerfNote = document.getElementById('gisPerfNote');
   const gisZoneBadge = document.getElementById('gisZoneBadge');
   const gisZoneInfo = document.getElementById('gisZoneInfo');
 
   const gisZones = {
-    greentown: { title: "Greentown Commercial Zone", info: "42 active records plotted • High heatmap density • Google Maps Route ETA 9 min" },
-    oldtown:   { title: "Ipoh Old Town Heritage Sector", info: "27 premise records synced via REST API • Dynamic search indexed • ETA 6 min" },
-    canning:   { title: "Canning Garden Residential", info: "19 field monitoring points • Color-coded status active • ETA 12 min" },
-    station:   { title: "MBI Operations Dispatch Hub", info: "Route origin • Connected to internal municipal databases via REST API" }
+    greentown: { title: "Greentown Zone", info: "42 records • High density • Route ETA 9 min" },
+    oldtown:   { title: "Ipoh Old Town", info: "27 premise records • REST API synced • ETA 6 min" },
+    canning:   { title: "Canning Garden", info: "19 field monitoring points • ETA 12 min" },
+    station:   { title: "MBI Dispatch Hub", info: "Route origin • Internal DB connected via REST API" }
   };
 
   if (toggleGisHeatmap && gisLayerHeatmap) {
@@ -1307,16 +1422,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toggleGisRoute && gisLayerRoute) {
     toggleGisRoute.addEventListener('change', () => gisLayerRoute.classList.toggle('hidden', !toggleGisRoute.checked));
   }
-  if (toggleGisOpt && gisLatencyVal && gisPerfFill && gisPerfNote) {
-    toggleGisOpt.addEventListener('change', () => {
-      const optimized = toggleGisOpt.checked;
-      gisLatencyVal.textContent = optimized ? '260 ms' : '1,420 ms';
-      gisLatencyVal.classList.toggle('slow', !optimized);
-      gisPerfFill.style.width = optimized ? '18%' : '92%';
-      gisPerfFill.classList.toggle('slow', !optimized);
-      gisPerfNote.textContent = optimized
-        ? 'High-volume coordinate batching & optimized REST queries active'
-        : 'Unoptimized full-table coordinate fetch (toggle ON to compare)';
+  if (gisCompareRange && gisClipRect && gisDividerLine) {
+    gisCompareRange.addEventListener('input', () => {
+      const pct = Number(gisCompareRange.value);
+      const x = Math.round((pct / 100) * 560);
+      gisClipRect.setAttribute('width', String(x));
+      gisDividerLine.setAttribute('x1', String(x));
+      gisDividerLine.setAttribute('x2', String(x));
+      if (gisLatencyVal) {
+        if (pct < 25) {
+          gisLatencyVal.textContent = '1,420 ms (Raw)';
+          gisLatencyVal.classList.add('slow');
+        } else {
+          gisLatencyVal.textContent = '260 ms (-82%)';
+          gisLatencyVal.classList.remove('slow');
+        }
+      }
     });
   }
 

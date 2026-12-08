@@ -215,9 +215,7 @@
           </div>
 
           <p class="hero-bio" data-i18n="hero.bio">
-            Enthusiastic junior tech professional with a passion for problem-solving and continuous learning.
-            Experienced in bridging hardware and software, using AI tools to build working prototypes, and delivering
-            practical solutions in a collaborative team.
+            Bridging hardware &amp; software — building AI-assisted prototypes, field IoT systems, and fast geospatial web apps.
           </p>
 
           <!-- Key Metrics Counter Strip -->
@@ -463,116 +461,103 @@
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT SECTION — Visual Bento Grid (Zero Walls of Text) -->
     <section class="section about-section" id="about">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag" data-i18n="about.tag">PROFESSIONAL PROFILE</span>
-          <h2 class="section-title" data-i18n="about.title">Bridging Hardware, Software & AI-Assisted Development</h2>
+          <span class="section-tag" data-i18n="about.tag">AT A GLANCE</span>
+          <h2 class="section-title" data-i18n="about.title">Hardware, Software &amp; AI Prototyping</h2>
           <div class="section-divider"></div>
-          <p class="section-desc" data-i18n="about.subtitle">
-            An enthusiastic Junior Solutions Engineer and AI-Assisted Software Developer turning technical requirements
-            into practical prototypes and field-ready systems.
-          </p>
         </div>
 
-        <div class="about-grid">
-          <!-- Story & Philosophy -->
-          <div class="about-card glass-card">
-            <h3 class="card-title">
-              <i class="fa-solid fa-code text-accent"></i>
-              <span data-i18n="about.bioTitle">Professional Background</span>
-            </h3>
-            <p class="about-text" data-i18n="about.bioP1">
-              I am a Junior Solutions Engineer and AI-Assisted Software Developer holding a Bachelor of Information
-              Systems (Hons.) in Business Computing from UiTM Shah Alam (Final CGPA 3.30, July 2022 – Dec 2025). With a
-              strong passion for problem-solving and continuous learning, I bridge hardware and software to deliver
-              practical, collaborative solutions.
-            </p>
-            <p class="about-text" data-i18n="about.bioP2">
-              At Simple Advantage Sdn. Bhd., I build Proof-of-Concept (PoC) system prototypes for government and
-              regulatory agencies using AI-assisted coding workflows (Antigravity IDE), handle on-site IoT hardware
-              deployments for an in-house smart agriculture monitoring system, and support network hardware deployment
-              coordination. Previously at Majlis Bandaraya Ipoh, I designed and built three full-cycle interactive web
-              dashboards and multi-layer geospatial mapping applications powered by REST APIs and Google Maps routing.
-            </p>
-
-            <div class="core-values-list">
-              <div class="value-item">
-                <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
-                <div>
-                  <h4 data-i18n="about.v1Title">AI-Assisted Rapid Prototyping</h4>
-                  <p data-i18n="about.v1Desc">Building working Proof-of-Concept (PoC) system prototypes from government
-                    and regulatory agency requirements using Antigravity IDE and modern web frameworks.</p>
-                </div>
-              </div>
-              <div class="value-item">
-                <div class="value-icon"><i class="fa-solid fa-microchip"></i></div>
-                <div>
-                  <h4 data-i18n="about.v2Title">Hardware & IoT Integration</h4>
-                  <p data-i18n="about.v2Desc">Handling IoT hardware deployment, on-site field installation, device
-                    communication checks, and government network hardware project coordination.</p>
-                </div>
-              </div>
-              <div class="value-item">
-                <div class="value-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-                <div>
-                  <h4 data-i18n="about.v3Title">Geospatial Web & REST API Solutions</h4>
-                  <p data-i18n="about.v3Desc">Designing full-cycle interactive dashboards with color-coded spatial
-                    plotting, heatmaps, dynamic search, Google Maps routing, and optimized database queries.</p>
-                </div>
-              </div>
+        <div class="about-bento-grid">
+          <!-- Bento Tile 1 (Span 2): 3 Interactive Focus Pillars -->
+          <div class="bento-tile bento-span-2 glass-card">
+            <div class="bento-tile-head">
+              <span class="bento-kicker"><i class="fa-solid fa-layer-group"></i> <span data-i18n="about.focusLabel">Core Focus</span></span>
+              <span class="bento-hint-chip" data-i18n="about.focusHint">Hover to explore</span>
+            </div>
+            <div class="bento-pillars">
+              <a href="#liveLab" class="pillar-card" data-jump-lab="poc">
+                <div class="pillar-icon blue"><i class="fa-solid fa-bolt"></i></div>
+                <h3 data-i18n="about.v1Title">AI Prototyping</h3>
+                <p data-i18n="about.v1Desc">Agency specs → working PoC in Antigravity IDE</p>
+                <span class="pillar-cta">Try PoC Lab →</span>
+              </a>
+              <a href="#liveLab" class="pillar-card" data-jump-lab="iot">
+                <div class="pillar-icon emerald"><i class="fa-solid fa-microchip"></i></div>
+                <h3 data-i18n="about.v2Title">IoT &amp; Field Hardware</h3>
+                <p data-i18n="about.v2Desc">On-site sensor install &amp; live device checks</p>
+                <span class="pillar-cta">Ping Sensor →</span>
+              </a>
+              <a href="#liveLab" class="pillar-card" data-jump-lab="gis">
+                <div class="pillar-icon cyan"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3 data-i18n="about.v3Title">Geospatial Web</h3>
+                <p data-i18n="about.v3Desc">Heatmaps, Google Maps routes &amp; fast REST APIs</p>
+                <span class="pillar-cta">Explore GIS →</span>
+              </a>
             </div>
           </div>
 
-          <!-- Academic References & Credentials Card -->
-          <div class="references-card glass-card">
-            <h3 class="card-title">
-              <i class="fa-solid fa-shield-halved text-accent"></i>
-              <span data-i18n="about.refTitle">Key Institutional References</span>
-            </h3>
-            <p class="references-intro" data-i18n="about.refSubtitle">
-              Endorsed by faculty leaders and university principals for technical rigor, execution speed, and executive
-              discipline:
-            </p>
-
-            <div class="reference-item">
-              <div class="ref-avatar"><i class="fa-solid fa-user-graduate"></i></div>
-              <div class="ref-details">
-                <h4>Associate Prof. Dr. Norjansalika Janom</h4>
-                <p class="ref-role" data-i18n="about.ref1Role">Faculty Dean | Faculty of Computer & Mathematical
-                  Sciences (FSKM)</p>
-                <p class="ref-org">Universiti Teknologi MARA (UiTM) Shah Alam</p>
-                <a href="mailto:norjan@fskm.uitm.edu.my" class="ref-email">
-                  <i class="fa-regular fa-envelope"></i> norjan@fskm.uitm.edu.my
-                </a>
+          <!-- Bento Tile 2: Live Location, Malaysia Time & Availability -->
+          <div class="bento-tile bento-status-tile glass-card">
+            <div class="bento-tile-head">
+              <span class="bento-kicker"><i class="fa-solid fa-location-dot"></i> <span data-i18n="about.locLabel">Base &amp; Status</span></span>
+              <span class="status-pill-live"><span class="live-dot-sm"></span> <span data-i18n="about.availBadge">Open</span></span>
+            </div>
+            <div class="bento-clock-wrap">
+              <div class="bento-city">Ipoh, Perak</div>
+              <div class="bento-clock" id="liveMytClock">--:--:-- MYT</div>
+              <div class="bento-sub-tags">
+                <span>On-site</span>
+                <span>Hybrid</span>
+                <span>Malaysia</span>
               </div>
             </div>
+            <a href="#contact" class="btn btn-outline btn-sm w-full" data-i18n="about.contactAction">Let's Talk →</a>
+          </div>
 
-            <div class="reference-item">
-              <div class="ref-avatar"><i class="fa-solid fa-building-columns"></i></div>
-              <div class="ref-details">
-                <h4>Hj. Izuan Izzaidi Azmi</h4>
-                <p class="ref-role" data-i18n="about.ref2Role">Principal (Pengetua) | Kolej Kediaman Teratai</p>
-                <p class="ref-org">Universiti Teknologi MARA (UiTM) Shah Alam</p>
-                <a href="mailto:izuan124@uitm.edu.my" class="ref-email">
-                  <i class="fa-regular fa-envelope"></i> izuan124@uitm.edu.my
-                </a>
+          <!-- Bento Tile 3: Academic & Recognition Snapshot -->
+          <div class="bento-tile bento-edu-tile glass-card">
+            <div class="bento-tile-head">
+              <span class="bento-kicker"><i class="fa-solid fa-award"></i> <span data-i18n="about.snapLabel">Credentials</span></span>
+              <a href="#education" class="bento-mini-link">View →</a>
+            </div>
+            <div class="bento-uitm-row">
+              <img src="assets/uitm_logo.png" alt="UiTM Logo" class="bento-uitm-img">
+            </div>
+            <div class="bento-mini-metrics">
+              <div><strong>3.30</strong><span>CGPA</span></div>
+              <div><strong>60+</strong><span>YDP Events</span></div>
+              <div><strong>4</strong><span>Countries</span></div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 4 (Span 2): Interactive Reference Switcher (Zero Dead Space!) -->
+          <div class="bento-tile bento-span-2 bento-ref-tile glass-card">
+            <div class="bento-tile-head">
+              <span class="bento-kicker"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="about.refTitle">Endorsed By</span></span>
+              <div class="ref-switcher" role="tablist" aria-label="Institutional references">
+                <button type="button" class="ref-tab active" data-ref="dean" role="tab" aria-selected="true">Assoc. Prof. Dr. Norjansalika</button>
+                <button type="button" class="ref-tab" data-ref="principal" role="tab" aria-selected="false">Hj. Izuan Izzaidi</button>
               </div>
             </div>
-
-            <!-- Quick Action to Connect -->
-            <div class="ref-action-box">
-              <span data-i18n="about.verifyNote">Based in Ipoh, Perak • Available for on-site & hybrid
-                engagements.</span>
-              <a href="#contact" class="btn btn-outline btn-sm" data-i18n="about.contactAction">Contact Al-Amin</a>
+            <div class="ref-active-card" id="refActiveCard">
+              <div class="ref-avatar" id="refActiveIcon"><i class="fa-solid fa-user-graduate"></i></div>
+              <div class="ref-details">
+                <h4 id="refActiveName">Associate Prof. Dr. Norjansalika Janom</h4>
+                <p class="ref-role" id="refActiveRole">Faculty Dean • FSKM, UiTM Shah Alam</p>
+              </div>
+              <a href="mailto:norjan@fskm.uitm.edu.my" class="btn btn-sm btn-secondary ref-mail-btn" id="refActiveEmail">
+                <i class="fa-regular fa-envelope"></i> <span>norjan@fskm.uitm.edu.my</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROFESSIONAL EXPERIENCE (Updated with Latest Industry Roles) -->
+    <!-- WORK EXPERIENCE — Interactive Split Role Switcher -->
     <section class="section experience-section" id="experience">
       <!-- Ambient Work-Experience Video Backdrop -->
       <div class="video-bg-wrapper exp-video-bg" aria-hidden="true">
@@ -586,108 +571,103 @@
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag" data-i18n="exp.tag">INDUSTRY RECORD</span>
-          <h2 class="section-title" data-i18n="exp.title">Work & Engineering Experience</h2>
+          <h2 class="section-title" data-i18n="exp.title">Work Experience</h2>
           <div class="section-divider"></div>
         </div>
 
-        <div class="timeline-container">
-
-          <!-- Role 1: Simple Advantage Sdn. Bhd. -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="role-title">Junior Solutions Engineer | AI-Assisted Software Developer</h3>
-                <p class="company-name">Simple Advantage Sdn. Bhd.</p>
+        <div class="exp-console glass-card">
+          <!-- Left Role Selector Rail -->
+          <div class="exp-role-tabs" role="tablist" aria-label="Select work experience role">
+            <button type="button" class="exp-role-btn active" data-exp-role="sa" role="tab" aria-selected="true">
+              <div class="exp-role-top">
+                <span class="exp-company-tag">Simple Advantage Sdn. Bhd.</span>
+                <span class="exp-date-pill current">Aug 2026 – Present</span>
               </div>
-              <span class="timeline-badge current-badge">Aug 2026 – Present</span>
-            </div>
+              <h3 class="exp-btn-title">Junior Solutions Engineer</h3>
+              <span class="exp-btn-sub">AI-Assisted Software Developer</span>
+            </button>
 
-            <p class="exp-summary" data-i18n="exp.simpleAdvSummary">
-              Bridging hardware and software through AI-assisted Proof-of-Concept prototyping, smart agriculture IoT
-              deployments, and government network hardware coordination.
-            </p>
-
-            <ul class="exp-bullet-list">
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.sa1">Built Proof-of-Concept (PoC) system prototypes based on project requirements
-                  provided by government and regulatory agencies using AI-assisted coding workflows (Antigravity
-                  IDE).</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.sa2">Handled IoT hardware deployment, on-site field installation, and device
-                  communication checks for an in-house smart agriculture monitoring system.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.sa3">Assisted in project coordination and requirement gathering for a network
-                  hardware deployment with a government agency, supporting stakeholder communication and project
-                  documentation.</span>
-              </li>
-            </ul>
-
-            <div class="exp-skills">
-              <span class="skill-mini-pill">Antigravity IDE</span>
-              <span class="skill-mini-pill">PoC Prototyping</span>
-              <span class="skill-mini-pill">IoT Hardware Deployment</span>
-              <span class="skill-mini-pill">Smart Agriculture</span>
-              <span class="skill-mini-pill">Project Coordination</span>
-              <span class="skill-mini-pill">Stakeholder Documentation</span>
-            </div>
+            <button type="button" class="exp-role-btn" data-exp-role="mbi" role="tab" aria-selected="false">
+              <div class="exp-role-top">
+                <span class="exp-company-tag">Majlis Bandaraya Ipoh</span>
+                <span class="exp-date-pill">Sep – Dec 2025</span>
+              </div>
+              <h3 class="exp-btn-title">Software Developer Intern</h3>
+              <span class="exp-btn-sub">Municipal Web &amp; GIS Dashboards</span>
+            </button>
           </div>
 
-          <!-- Role 2: Majlis Bandaraya Ipoh -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="role-title">Software Developer Intern</h3>
-                <p class="company-name">Majlis Bandaraya Ipoh</p>
+          <!-- Right Visual Impact Cards -->
+          <div class="exp-stage" id="expStage">
+            <!-- Panel A: Simple Advantage -->
+            <div class="exp-panel active" id="expPanelSa" role="tabpanel">
+              <div class="exp-impact-grid">
+                <div class="impact-card">
+                  <div class="impact-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                  <h4 data-i18n="exp.saCard1Title">Agency PoC Prototypes</h4>
+                  <p data-i18n="exp.saCard1Desc">Government &amp; regulatory prototypes built via Antigravity IDE.</p>
+                </div>
+                <div class="impact-card">
+                  <div class="impact-icon emerald"><i class="fa-solid fa-tower-broadcast"></i></div>
+                  <h4 data-i18n="exp.saCard2Title">Smart Agri IoT Fieldwork</h4>
+                  <p data-i18n="exp.saCard2Desc">Hardware deployment, on-site install &amp; device link checks.</p>
+                </div>
+                <div class="impact-card">
+                  <div class="impact-icon violet"><i class="fa-solid fa-network-wired"></i></div>
+                  <h4 data-i18n="exp.saCard3Title">Network Hardware Rollout</h4>
+                  <p data-i18n="exp.saCard3Desc">Agency coordination, requirements &amp; project docs.</p>
+                </div>
               </div>
-              <span class="timeline-badge">Sep 2025 – Dec 2025</span>
+              <div class="exp-panel-footer">
+                <div class="exp-skills-inline">
+                  <span class="skill-mini-pill">Antigravity IDE</span>
+                  <span class="skill-mini-pill">PoC Prototyping</span>
+                  <span class="skill-mini-pill">IoT Deployment</span>
+                  <span class="skill-mini-pill">Project Coordination</span>
+                </div>
+                <a href="#liveLab" class="btn btn-sm btn-primary" data-jump-lab="poc">
+                  <i class="fa-solid fa-play"></i> <span data-i18n="exp.tryDemo">Try Live Demo</span>
+                </a>
+              </div>
             </div>
 
-            <p class="exp-summary" data-i18n="exp.mbiSummary">
-              Designed and developed full-cycle interactive municipal web dashboards, multi-layer geospatial mapping
-              applications, and optimized REST API integrations.
-            </p>
-
-            <ul class="exp-bullet-list">
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.m1">Designed and developed three full-cycle interactive web dashboards and mapping
-                  applications for municipal departments, taking projects from wireframing to final stakeholder
-                  presentation.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.m2">Built multi-layer geospatial visualizations featuring color-coded spatial
-                  plotting, heatmaps, dynamic record search, and Google Maps routing to support field operations and
-                  data monitoring.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check text-accent"></i>
-                <span data-i18n="exp.m3">Connected front-end interfaces to internal databases via REST APIs, optimizing
-                  query requests and high-volume coordinate rendering to substantially reduce dashboard load
-                  times.</span>
-              </li>
-            </ul>
-
-            <div class="exp-skills">
-              <span class="skill-mini-pill">REST APIs</span>
-              <span class="skill-mini-pill">Google Maps API</span>
-              <span class="skill-mini-pill">Geospatial Heatmaps</span>
-              <span class="skill-mini-pill">Spatial Plotting</span>
-              <span class="skill-mini-pill">Full-Cycle Web Apps</span>
-              <span class="skill-mini-pill">Query Optimization</span>
+            <!-- Panel B: Majlis Bandaraya Ipoh -->
+            <div class="exp-panel" id="expPanelMbi" role="tabpanel">
+              <div class="exp-impact-grid">
+                <div class="impact-card">
+                  <div class="impact-icon cyan"><i class="fa-solid fa-table-columns"></i></div>
+                  <h4 data-i18n="exp.mbiCard1Title">3 Full-Cycle Web Apps</h4>
+                  <p data-i18n="exp.mbiCard1Desc">Municipal dashboards from wireframes to stakeholder demo.</p>
+                </div>
+                <div class="impact-card">
+                  <div class="impact-icon amber"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                  <h4 data-i18n="exp.mbiCard2Title">Multi-Layer GIS Maps</h4>
+                  <p data-i18n="exp.mbiCard2Desc">Heatmaps, color-coded pins, dynamic search &amp; routing.</p>
+                </div>
+                <div class="impact-card">
+                  <div class="impact-icon emerald"><i class="fa-solid fa-gauge-high"></i></div>
+                  <h4 data-i18n="exp.mbiCard3Title">Optimized REST APIs</h4>
+                  <p data-i18n="exp.mbiCard3Desc">Faster DB queries &amp; high-volume coordinate rendering.</p>
+                </div>
+              </div>
+              <div class="exp-panel-footer">
+                <div class="exp-skills-inline">
+                  <span class="skill-mini-pill">REST APIs</span>
+                  <span class="skill-mini-pill">Google Maps API</span>
+                  <span class="skill-mini-pill">Heatmaps</span>
+                  <span class="skill-mini-pill">Query Optimization</span>
+                </div>
+                <a href="#liveLab" class="btn btn-sm btn-primary" data-jump-lab="gis">
+                  <i class="fa-solid fa-play"></i> <span data-i18n="exp.tryGisDemo">Try GIS Map Demo</span>
+                </a>
+              </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE SOLUTIONS LAB (Hands-On Experience Explorer) -->
+    <!-- INTERACTIVE SOLUTIONS LAB (Visual-First Hands-On Playground) -->
     <section class="section live-lab-section" id="liveLab">
       <div class="container">
         <div class="section-header text-center">
@@ -695,7 +675,7 @@
           <h2 class="section-title" data-i18n="lab.title">Experience My Work Live</h2>
           <div class="section-divider"></div>
           <p class="section-desc" data-i18n="lab.subtitle">
-            Instead of only reading bullet points, click through interactive simulations of the real systems I build — from AI-assisted PoCs to IoT field checks and municipal GIS mapping.
+            Click, drag, and ping live simulations of what I build.
           </p>
         </div>
 
@@ -725,7 +705,7 @@
 
             <div class="lab-status-pill">
               <span class="lab-pulse"></span>
-              <span data-i18n="lab.liveBadge">Interactive Demo</span>
+              <span data-i18n="lab.liveBadge">Interactive</span>
             </div>
           </div>
 
@@ -733,34 +713,34 @@
           <div class="lab-panel active" id="labPanelPoc" role="tabpanel">
             <div class="lab-poc-grid">
               <div class="lab-poc-controls">
-                <p class="lab-micro-heading" data-i18n="lab.pocSelectLabel">1. Select Agency Requirement Preset:</p>
+                <p class="lab-micro-heading" data-i18n="lab.pocSelectLabel">1. Pick a Blueprint:</p>
                 <div class="poc-preset-list">
                   <button type="button" class="poc-preset-btn active" data-preset="regulatory">
                     <i class="fa-solid fa-shield-halved"></i>
                     <div>
                       <strong data-i18n="lab.presetRegTitle">Regulatory Compliance PoC</strong>
-                      <small data-i18n="lab.presetRegSub">Rapid prototype from agency specs</small>
+                      <small data-i18n="lab.presetRegSub">Agency specs → Portal UI</small>
                     </div>
                   </button>
                   <button type="button" class="poc-preset-btn" data-preset="network">
                     <i class="fa-solid fa-network-wired"></i>
                     <div>
-                      <strong data-i18n="lab.presetNetTitle">Government Network Hardware</strong>
-                      <small data-i18n="lab.presetNetSub">Deployment tracker &amp; documentation</small>
+                      <strong data-i18n="lab.presetNetTitle">Network Hardware Rollout</strong>
+                      <small data-i18n="lab.presetNetSub">Site readiness &amp; docs</small>
                     </div>
                   </button>
                   <button type="button" class="poc-preset-btn" data-preset="agri">
                     <i class="fa-solid fa-seedling"></i>
                     <div>
-                      <strong data-i18n="lab.presetAgriTitle">Smart Agriculture Telemetry</strong>
-                      <small data-i18n="lab.presetAgriSub">Hardware-to-cloud monitoring dashboard</small>
+                      <strong data-i18n="lab.presetAgriTitle">Smart Agri Telemetry</strong>
+                      <small data-i18n="lab.presetAgriSub">Sensors → Live dashboard</small>
                     </div>
                   </button>
                 </div>
               </div>
 
               <div class="lab-poc-stage">
-                <p class="lab-micro-heading" data-i18n="lab.pocPipelineLabel">2. Live AI-Assisted Delivery Pipeline:</p>
+                <p class="lab-micro-heading" data-i18n="lab.pocPipelineLabel">2. Live Build Pipeline &amp; Preview:</p>
                 <div class="poc-pipeline" id="pocPipeline">
                   <div class="pipe-node active" data-step="0">
                     <i class="fa-solid fa-clipboard-list"></i>
@@ -769,7 +749,7 @@
                   <div class="pipe-connector"><span class="pipe-signal"></span></div>
                   <div class="pipe-node active" data-step="1">
                     <i class="fa-solid fa-bolt"></i>
-                    <span>Antigravity IDE</span>
+                    <span>Antigravity</span>
                   </div>
                   <div class="pipe-connector"><span class="pipe-signal"></span></div>
                   <div class="pipe-node active" data-step="2">
@@ -779,17 +759,27 @@
                   <div class="pipe-connector"><span class="pipe-signal"></span></div>
                   <div class="pipe-node active" data-step="3">
                     <i class="fa-solid fa-desktop"></i>
-                    <span>Working PoC</span>
+                    <span>Live PoC</span>
                   </div>
                 </div>
 
+                <!-- Visual Mini UI Mockup Preview (Show, Don't Tell!) -->
                 <div class="poc-output-card" id="pocOutputCard">
                   <div class="poc-output-head">
-                    <span class="poc-out-badge" id="pocOutTag">Antigravity IDE Workflow</span>
-                    <span class="poc-out-metric" id="pocOutSpeed">Prototype Ready</span>
+                    <span class="poc-out-badge" id="pocOutTag">Antigravity IDE</span>
+                    <span class="poc-out-metric" id="pocOutSpeed">● Prototype Live</span>
                   </div>
-                  <h4 id="pocOutTitle">Regulatory Compliance Portal Prototype</h4>
-                  <p id="pocOutDesc">Translates government &amp; regulatory agency requirement specifications into an interactive full-stack prototype with role-based workflows, searchable case records, and stakeholder-ready UI.</p>
+                  <h4 id="pocOutTitle">Regulatory Compliance Portal</h4>
+                  <div class="poc-wireframe-preview" id="pocWireframePreview">
+                    <div class="wf-kpi-strip">
+                      <div class="wf-kpi"><strong id="wfStat1">128</strong><span id="wfLbl1">Cases</span></div>
+                      <div class="wf-kpi"><strong id="wfStat2">98.4%</strong><span id="wfLbl2">SLA</span></div>
+                      <div class="wf-kpi"><strong id="wfStat3">12</strong><span id="wfLbl3">Agencies</span></div>
+                    </div>
+                    <div class="wf-bars" id="wfBars">
+                      <span style="height: 55%;"></span><span style="height: 82%;"></span><span style="height: 68%;"></span><span style="height: 94%;"></span><span style="height: 76%;"></span><span style="height: 88%;"></span>
+                    </div>
+                  </div>
                   <div class="poc-out-stack" id="pocOutStack">
                     <span class="tech-tag">Antigravity IDE</span>
                     <span class="tech-tag">React / Next.js</span>
@@ -811,28 +801,28 @@
                     <span class="iot-dot online"></span>
                     <div>
                       <strong>Node A-01 • Paddy North</strong>
-                      <small>Solar Unit • Active Telemetry</small>
+                      <small>Solar Unit • Online</small>
                     </div>
                   </button>
                   <button type="button" class="iot-node-btn" data-iot-node="gate">
                     <span class="iot-dot online"></span>
                     <div>
                       <strong>Node B-02 • Irrigation Gate</strong>
-                      <small>Water Level &amp; Valve Check</small>
+                      <small>Water Level • Online</small>
                     </div>
                   </button>
                   <button type="button" class="iot-node-btn" data-iot-node="south">
                     <span class="iot-dot warn"></span>
                     <div>
-                      <strong>Node C-03 • South Plot Edge</strong>
-                      <small>Field Signal Verification</small>
+                      <strong>Node C-03 • South Plot</strong>
+                      <small>Field Link Check</small>
                     </div>
                   </button>
                 </div>
 
                 <button type="button" class="btn btn-primary w-full iot-ping-btn" id="iotPingBtn">
                   <i class="fa-solid fa-satellite-dish"></i>
-                  <span data-i18n="lab.iotPingBtn">Run Device Communication Check</span>
+                  <span data-i18n="lab.iotPingBtn">Ping Field Sensor</span>
                 </button>
               </div>
 
@@ -849,77 +839,103 @@
                     <div class="iot-bar"><div class="iot-bar-fill cyan" id="iotWaterBar" style="width: 72%;"></div></div>
                   </div>
                   <div class="iot-metric-box">
-                    <span class="iot-metric-label">Signal / Battery</span>
+                    <span class="iot-metric-label">Signal RSSI</span>
                     <span class="iot-metric-val" id="iotSignal">-76 dBm</span>
                     <div class="iot-bar"><div class="iot-bar-fill violet" id="iotSignalBar" style="width: 88%;"></div></div>
                   </div>
                 </div>
 
+                <!-- Live Animated Telemetry Sparkline -->
+                <div class="iot-spark-box">
+                  <div class="iot-spark-head">
+                    <span>LIVE TELEMETRY STREAM</span>
+                    <span class="iot-spark-status" id="iotSparkStatus">● 42ms ACK</span>
+                  </div>
+                  <svg class="iot-spark-svg" viewBox="0 0 460 72" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path id="iotSparkArea" d="M0,45 L65,38 L130,42 L195,26 L260,31 L325,20 L390,28 L460,18 L460,72 L0,72 Z" fill="url(#sparkFill)"/>
+                    <path id="iotSparkLine" d="M0,45 L65,38 L130,42 L195,26 L260,31 L325,20 L390,28 L460,18" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
                 <div class="iot-console" id="iotConsole" aria-live="polite">
-                  <div class="iot-console-line"><span class="log-time">[FIELD]</span> Connected to Node A-01 (Paddy North) — On-site hardware verified.</div>
-                  <div class="iot-console-line"><span class="log-time">[SYNC]</span> Sensor telemetry packet received • Battery 94% • Status: HEALTHY</div>
+                  <div class="iot-console-line"><span class="log-time">[FIELD]</span> Node A-01 verified • Battery 94% • HEALTHY</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- PANEL 3: MUNICIPAL GIS & ROUTE EXPLORER (MBI) -->
+          <!-- PANEL 3: MUNICIPAL GIS MAP WITH BEFORE / AFTER DRAG SLIDER -->
           <div class="lab-panel" id="labPanelGis" role="tabpanel">
             <div class="lab-gis-grid">
               <div class="gis-controls-col">
-                <p class="lab-micro-heading" data-i18n="lab.gisLayersLabel">Toggle Multi-Layer Map Controls:</p>
+                <p class="lab-micro-heading" data-i18n="lab.gisLayersLabel">Map Layers &amp; Speed:</p>
                 <div class="gis-toggle-list">
                   <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-fire text-amber"></i> <span data-i18n="lab.gisHeatmap">Heatmap Layer</span></span>
+                    <span><i class="fa-solid fa-fire text-amber"></i> <span data-i18n="lab.gisHeatmap">Heatmap</span></span>
                     <input type="checkbox" id="toggleGisHeatmap" checked>
                     <span class="gis-slider"></span>
                   </label>
                   <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-location-dot text-accent"></i> <span data-i18n="lab.gisPins">Color-Coded Pins</span></span>
+                    <span><i class="fa-solid fa-location-dot text-accent"></i> <span data-i18n="lab.gisPins">Spatial Pins</span></span>
                     <input type="checkbox" id="toggleGisPins" checked>
                     <span class="gis-slider"></span>
                   </label>
                   <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-route text-mint"></i> <span data-i18n="lab.gisRoute">Google Maps Route</span></span>
+                    <span><i class="fa-solid fa-route text-mint"></i> <span data-i18n="lab.gisRoute">Google Route</span></span>
                     <input type="checkbox" id="toggleGisRoute" checked>
-                    <span class="gis-slider"></span>
-                  </label>
-                  <label class="gis-switch-row highlight-row">
-                    <span><i class="fa-solid fa-gauge-high text-violet"></i> <span data-i18n="lab.gisOpt">Optimized REST API</span></span>
-                    <input type="checkbox" id="toggleGisOpt" checked>
                     <span class="gis-slider"></span>
                   </label>
                 </div>
 
+                <!-- Interactive Before / After Reveal Control -->
                 <div class="gis-perf-box">
                   <div class="gis-perf-row">
-                    <span data-i18n="lab.gisLatency">Dashboard Load Time</span>
-                    <strong class="gis-latency-val" id="gisLatencyVal">260 ms</strong>
+                    <span data-i18n="lab.gisCompare">Before / After Reveal</span>
+                    <strong class="gis-latency-val" id="gisLatencyVal">260 ms (-82%)</strong>
                   </div>
-                  <div class="gis-perf-bar"><div class="gis-perf-fill" id="gisPerfFill" style="width: 18%;"></div></div>
-                  <small id="gisPerfNote">High-volume coordinate batching &amp; optimized REST queries active</small>
+                  <input type="range" id="gisCompareRange" class="gis-compare-range" min="0" max="100" value="72" aria-label="Drag to compare raw map vs optimized GIS layers">
+                  <div class="gis-compare-labels">
+                    <span>Raw Data (1.4s)</span>
+                    <span>Optimized GIS (260ms)</span>
+                  </div>
                 </div>
               </div>
 
               <div class="gis-map-stage">
-                <svg class="gis-svg-map" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Ipoh municipal geospatial dashboard preview">
-                  <!-- Stylized City Grid -->
-                  <rect width="560" height="300" rx="14" fill="rgba(7,11,20,0.65)"/>
-                  <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
-                    <line x1="0" y1="60" x2="560" y2="60"/><line x1="0" y1="120" x2="560" y2="120"/>
-                    <line x1="0" y1="180" x2="560" y2="180"/><line x1="0" y1="240" x2="560" y2="240"/>
-                    <line x1="90" y1="0" x2="90" y2="300"/><line x1="180" y1="0" x2="180" y2="300"/>
-                    <line x1="270" y1="0" x2="270" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/>
-                    <line x1="450" y1="0" x2="450" y2="300"/>
-                  </g>
-                  <!-- River / Main Arterial Roads -->
-                  <path d="M 150 0 C 175 85, 130 165, 165 300" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
-                  <path d="M 20 220 L 185 160 L 340 175 L 540 95" stroke="rgba(148,163,184,0.24)" stroke-width="3"/>
-                  <path d="M 70 40 L 245 120 L 420 245" stroke="rgba(148,163,184,0.2)" stroke-width="2.5"/>
+                <div class="gis-compare-frame" id="gisCompareFrame">
+                  <!-- Base Raw Unoptimized Layer (Left of Slider) -->
+                  <svg class="gis-svg-map" viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Ipoh municipal geospatial dashboard preview">
+                    <rect width="560" height="280" rx="14" fill="rgba(7,11,20,0.72)"/>
+                    <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                      <line x1="0" y1="56" x2="560" y2="56"/><line x1="0" y1="112" x2="560" y2="112"/>
+                      <line x1="0" y1="168" x2="560" y2="168"/><line x1="0" y1="224" x2="560" y2="224"/>
+                      <line x1="90" y1="0" x2="90" y2="280"/><line x1="180" y1="0" x2="180" y2="280"/>
+                      <line x1="270" y1="0" x2="270" y2="280"/><line x1="360" y1="0" x2="360" y2="280"/>
+                      <line x1="450" y1="0" x2="450" y2="280"/>
+                    </g>
+                    <!-- River & Roads -->
+                    <path d="M 150 0 C 175 80, 130 155, 165 280" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M 20 210 L 185 150 L 340 165 L 540 88" stroke="rgba(148,163,184,0.22)" stroke-width="3"/>
+                    <path d="M 70 35 L 245 112 L 420 230" stroke="rgba(148,163,184,0.18)" stroke-width="2.5"/>
 
-                  <!-- Heatmap Layer -->
-                  <g id="gisLayerHeatmap" class="gis-layer">
+                    <!-- Raw grey unclustered dots (visible where slider hides optimized layer) -->
+                    <g fill="rgba(148,163,184,0.38)">
+                      <circle cx="195" cy="110" r="3"/><circle cx="204" cy="118" r="3"/><circle cx="188" cy="122" r="3"/>
+                      <circle cx="330" cy="160" r="3"/><circle cx="342" cy="168" r="3"/><circle cx="326" cy="174" r="3"/>
+                      <circle cx="428" cy="112" r="3"/><circle cx="436" cy="122" r="3"/><circle cx="110" cy="195" r="3"/>
+                    </g>
+
+                    <!-- Optimized Multi-Layer Group (Clipped dynamically by Before/After slider!) -->
                     <defs>
+                      <clipPath id="gisOptClip">
+                        <rect id="gisClipRect" x="0" y="0" width="403" height="280"/>
+                      </clipPath>
                       <radialGradient id="heatHot" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.72"/>
                         <stop offset="55%" stop-color="#ef4444" stop-opacity="0.28"/>
@@ -931,40 +947,46 @@
                         <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
                       </radialGradient>
                     </defs>
-                    <circle cx="335" cy="170" r="68" fill="url(#heatHot)"/>
-                    <circle cx="195" cy="115" r="54" fill="url(#heatCool)"/>
-                    <circle cx="430" cy="120" r="46" fill="url(#heatHot)"/>
-                  </g>
 
-                  <!-- Google Maps Routing Layer -->
-                  <g id="gisLayerRoute" class="gis-layer">
-                    <path d="M 110 205 L 195 115 L 335 170 L 430 120" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" class="gis-route-anim"/>
-                  </g>
+                    <g clip-path="url(#gisOptClip)">
+                      <g id="gisLayerHeatmap" class="gis-layer">
+                        <circle cx="335" cy="162" r="66" fill="url(#heatHot)"/>
+                        <circle cx="195" cy="110" r="52" fill="url(#heatCool)"/>
+                        <circle cx="430" cy="114" r="46" fill="url(#heatHot)"/>
+                      </g>
 
-                  <!-- Interactive Color-Coded Spatial Pins -->
-                  <g id="gisLayerPins" class="gis-layer">
-                    <g class="gis-pin active" data-gis-pin="greentown" transform="translate(335,170)">
-                      <circle r="14" fill="rgba(245,158,11,0.25)"/>
-                      <circle r="6.5" fill="#f59e0b" stroke="#070b14" stroke-width="2"/>
+                      <g id="gisLayerRoute" class="gis-layer">
+                        <path d="M 110 195 L 195 110 L 335 162 L 430 114" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" class="gis-route-anim"/>
+                      </g>
+
+                      <g id="gisLayerPins" class="gis-layer">
+                        <g class="gis-pin active" data-gis-pin="greentown" transform="translate(335,162)">
+                          <circle r="14" fill="rgba(245,158,11,0.25)"/>
+                          <circle r="6.5" fill="#f59e0b" stroke="#070b14" stroke-width="2"/>
+                        </g>
+                        <g class="gis-pin" data-gis-pin="oldtown" transform="translate(195,110)">
+                          <circle r="13" fill="rgba(56,189,248,0.25)"/>
+                          <circle r="6.5" fill="#38bdf8" stroke="#070b14" stroke-width="2"/>
+                        </g>
+                        <g class="gis-pin" data-gis-pin="canning" transform="translate(430,114)">
+                          <circle r="13" fill="rgba(16,185,129,0.25)"/>
+                          <circle r="6.5" fill="#10b981" stroke="#070b14" stroke-width="2"/>
+                        </g>
+                        <g class="gis-pin" data-gis-pin="station" transform="translate(110,195)">
+                          <circle r="13" fill="rgba(139,92,246,0.25)"/>
+                          <circle r="6.5" fill="#8b5cf6" stroke="#070b14" stroke-width="2"/>
+                        </g>
+                      </g>
                     </g>
-                    <g class="gis-pin" data-gis-pin="oldtown" transform="translate(195,115)">
-                      <circle r="13" fill="rgba(56,189,248,0.25)"/>
-                      <circle r="6.5" fill="#38bdf8" stroke="#070b14" stroke-width="2"/>
-                    </g>
-                    <g class="gis-pin" data-gis-pin="canning" transform="translate(430,120)">
-                      <circle r="13" fill="rgba(16,185,129,0.25)"/>
-                      <circle r="6.5" fill="#10b981" stroke="#070b14" stroke-width="2"/>
-                    </g>
-                    <g class="gis-pin" data-gis-pin="station" transform="translate(110,205)">
-                      <circle r="13" fill="rgba(139,92,246,0.25)"/>
-                      <circle r="6.5" fill="#8b5cf6" stroke="#070b14" stroke-width="2"/>
-                    </g>
-                  </g>
-                </svg>
+
+                    <!-- Divider Line -->
+                    <line id="gisDividerLine" x1="403" y1="0" x2="403" y2="280" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+                  </svg>
+                </div>
 
                 <div class="gis-inspector-bar" id="gisInspectorBar">
-                  <span class="gis-zone-badge" id="gisZoneBadge">Greentown Commercial Zone</span>
-                  <span class="gis-zone-info" id="gisZoneInfo">Click any map pin to inspect records • 42 active records plotted • Route ETA 9 min</span>
+                  <span class="gis-zone-badge" id="gisZoneBadge">Greentown Zone</span>
+                  <span class="gis-zone-info" id="gisZoneInfo">42 records • Route ETA 9 min • Drag slider or click pins</span>
                 </div>
               </div>
             </div>
@@ -973,25 +995,19 @@
       </div>
     </section>
 
-    <!-- PROJECTS & SYSTEMS SHOWCASE -->
+    <!-- PROJECTS & SYSTEMS SHOWCASE (Punchy Visual Cards, Deep Details in Modal) -->
     <section class="section projects-section" id="projects">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag" data-i18n="proj.tag">ENGINEERING PORTFOLIO</span>
-          <h2 class="section-title" data-i18n="proj.title">Featured Systems & Technical Innovations</h2>
+          <span class="section-tag" data-i18n="proj.tag">SELECTED WORK</span>
+          <h2 class="section-title" data-i18n="proj.title">Featured Systems</h2>
           <div class="section-divider"></div>
-          <p class="section-desc" data-i18n="proj.subtitle">
-            From in-house smart agriculture IoT deployments and AI-assisted PoC prototypes to municipal geospatial
-            mapping dashboards and web applications.
-          </p>
         </div>
-
-
 
         <!-- Projects Grid -->
         <div class="projects-grid" id="projectsGrid">
 
-          <!-- Project 1: Smart Agriculture IoT Monitoring System -->
+          <!-- Project 1: Smart Agriculture IoT -->
           <div class="project-card glass-card" data-category="iot">
             <div class="project-media">
               <img src="assets/project_esawah.jpg" alt="Smart Agriculture IoT Monitoring System" class="project-img">
@@ -1003,24 +1019,18 @@
               <span class="project-type-badge"><i class="fa-solid fa-wifi"></i> Simple Advantage • IoT</span>
             </div>
             <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.esawahTitle">Smart Agriculture IoT Monitoring & PoC Prototyping
-              </h3>
+              <h3 class="project-title" data-i18n="proj.esawahTitle">Smart Agriculture IoT &amp; Agency PoCs</h3>
               <p class="project-description" data-i18n="proj.esawahDesc">
-                Handled IoT hardware deployment, on-site field installation, and device communication checks for an
-                in-house smart agriculture monitoring system, alongside AI-assisted PoC system prototyping for
-                government and regulatory agencies.
+                On-site IoT sensor deployment paired with rapid Antigravity IDE prototypes.
               </p>
               <div class="project-tech-stack">
                 <span class="tech-tag">IoT Hardware</span>
-                <span class="tech-tag">Field Installation</span>
-                <span class="tech-tag">Hardware Integration</span>
-                <span class="tech-tag">PoC Prototyping</span>
+                <span class="tech-tag">Field Install</span>
                 <span class="tech-tag">Antigravity IDE</span>
               </div>
               <div class="project-footer">
                 <button class="btn-text view-project-btn" data-project="esawah">
-                  <span data-i18n="proj.exploreArchitecture">Explore IoT & PoC Scope</span> <i
-                    class="fa-solid fa-arrow-right"></i>
+                  <span data-i18n="proj.exploreArchitecture">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -1036,28 +1046,21 @@
                   <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
                 </button>
               </div>
-              <span class="project-type-badge intl-badge"><i class="fa-solid fa-map-location-dot"></i> Municipal
-                GIS</span>
+              <span class="project-type-badge intl-badge"><i class="fa-solid fa-map-location-dot"></i> Municipal GIS</span>
             </div>
             <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.mbiTitle">MBI Interactive Web Dashboards & Geospatial Mapping
-                Suite</h3>
+              <h3 class="project-title" data-i18n="proj.mbiTitle">MBI Geospatial Dashboards &amp; Routing</h3>
               <p class="project-description" data-i18n="proj.mbiDesc">
-                Designed and developed three full-cycle interactive web dashboards and mapping applications for Majlis
-                Bandaraya Ipoh departments—featuring color-coded spatial plotting, heatmaps, dynamic record search,
-                Google Maps routing, and optimized REST APIs.
+                Three municipal web dashboards with heatmaps, Google Maps routing &amp; fast REST APIs.
               </p>
               <div class="project-tech-stack">
                 <span class="tech-tag">REST APIs</span>
-                <span class="tech-tag">Google Maps API</span>
-                <span class="tech-tag">Heatmaps & Plotting</span>
-                <span class="tech-tag">Figma</span>
-                <span class="tech-tag">Query Optimization</span>
+                <span class="tech-tag">Google Maps</span>
+                <span class="tech-tag">Heatmaps</span>
               </div>
               <div class="project-footer">
                 <button class="btn-text view-project-btn" data-project="mbi">
-                  <span data-i18n="proj.exploreMbi">Explore Municipal Analytics</span> <i
-                    class="fa-solid fa-arrow-right"></i>
+                  <span data-i18n="proj.exploreMbi">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -1076,24 +1079,18 @@
               <span class="project-type-badge"><i class="fa-solid fa-laptop-code"></i> FYP Capstone</span>
             </div>
             <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.mikerTitle">Miker Signature Employee Performance Assessment
-                System</h3>
+              <h3 class="project-title" data-i18n="proj.mikerTitle">Miker Signature KPI Appraisal System</h3>
               <p class="project-description" data-i18n="proj.mikerDesc">
-                A full-featured web application engineered for Miker Signature. Streamlines performance appraisals via
-                self-evaluations, supervisor scoring, weighted metrics, real-time KPI dashboards, and administrative
-                auditing.
+                Role-based staff appraisal web app with automated scoring and KPI charts.
               </p>
               <div class="project-tech-stack">
                 <span class="tech-tag">PHP</span>
                 <span class="tech-tag">MySQL</span>
                 <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">HTML5/CSS3</span>
-                <span class="tech-tag">XAMPP</span>
               </div>
               <div class="project-footer">
                 <button class="btn-text view-project-btn" data-project="miker">
-                  <span data-i18n="proj.exploreArchitecture">Explore Architecture & Metrics</span> <i
-                    class="fa-solid fa-arrow-right"></i>
+                  <span data-i18n="proj.exploreArchitecture">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -1108,26 +1105,21 @@
                   <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
                 </button>
               </div>
-              <span class="project-type-badge community-badge"><i class="fa-solid fa-hands-holding-circle"></i> SULAM
-                Community</span>
+              <span class="project-type-badge community-badge"><i class="fa-solid fa-hands-holding-circle"></i> SULAM Community</span>
             </div>
             <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.wargaTitle">Warga Emas Celik Digital (SULAM x JPKK)</h3>
+              <h3 class="project-title" data-i18n="proj.wargaTitle">Warga Emas Celik Digital (SULAM)</h3>
               <p class="project-description" data-i18n="proj.wargaDesc">
-                Served as Program Director in collaboration with JPKK Kg. Budiman. Directed hands-on digital literacy
-                modules for senior citizens, training them on Shopee e-commerce, TikTok digital safety, and Google
-                Calendar scheduling.
+                Senior digital literacy program covering e-commerce, scam safety &amp; scheduling.
               </p>
               <div class="project-tech-stack">
-                <span class="tech-tag">Digital Transformation</span>
-                <span class="tech-tag">TikTok & Shopee</span>
-                <span class="tech-tag">Google Calendar</span>
-                <span class="tech-tag">Cyber Scam Prevention</span>
+                <span class="tech-tag">Program Director</span>
+                <span class="tech-tag">Digital Safety</span>
+                <span class="tech-tag">Community</span>
               </div>
               <div class="project-footer">
                 <button class="btn-text view-project-btn" data-project="wargaemas">
-                  <span data-i18n="proj.exploreImpact">Explore Community Impact</span> <i
-                    class="fa-solid fa-arrow-right"></i>
+                  <span data-i18n="proj.exploreImpact">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
