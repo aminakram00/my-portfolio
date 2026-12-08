@@ -103,8 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "lead.programsCompleted": "Programs Executed",
       "lead.countriesEngaged": "Countries Engaged",
       "lead.auditCompliance": "Audit Governance",
-      "lead.directorRoles": "Key Strategic Directorships:",
-      "lead.intlRoles": "International Diplomatic Missions:",
+      "lead.directorRoles": "Strategic Directorships",
+      "lead.intlRoles": "International Missions",
 
       "pub.tag": "ACADEMIC RIGOR",
       "pub.title": "Published Research & Academic Papers",
@@ -121,18 +121,18 @@ document.addEventListener('DOMContentLoaded', () => {
       "skills.fluentEng": "Fluent (Professional)",
 
       "contact.tag": "GET IN TOUCH",
-      "contact.title": "Let's Connect & Build Impact Together",
-      "contact.subtitle": "Open for solutions engineering, AI-assisted software development, IoT integration, and full-stack web dashboard collaborations.",
+      "contact.title": "Let's Connect",
+      "contact.subtitle": "Open for solutions engineering, AI-assisted development, IoT & web collaborations.",
       "contact.infoHeading": "Contact Information",
-      "contact.infoSub": "Feel free to reach out directly via WhatsApp, email, or LinkedIn. I typically respond within 24 hours.",
-      "contact.cvBoxTitle": "Latest Resume (PDF)",
-      "contact.cvBoxSub": "Updated with Simple Advantage, MBI geospatial dashboards, technical stack, and UiTM degree.",
+      "contact.infoSub": "Replies typically within 24 hours via email or WhatsApp.",
+      "contact.cvBoxTitle": "Latest Resume",
+      "contact.cvBoxSub": "Updated 2026 PDF",
       "contact.formHeading": "Send a Direct Inquiry",
       "contact.nameLabel": "Your Name / Organization",
       "contact.emailLabel": "Your Email Address",
       "contact.subjectLabel": "Subject",
       "contact.messageLabel": "Your Message",
-      "contact.sendBtn": "Send Message via Email / WhatsApp",
+      "contact.sendBtn": "Send Message",
 
       "footer.quote": "\"Engineering Intelligent Systems, IoT Architectures, and Purposeful Leadership.\"",
 
@@ -275,8 +275,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "lead.programsCompleted": "Program Dijayakan",
       "lead.countriesEngaged": "Negara Dihubungkan",
       "lead.auditCompliance": "Tadbir Urus Audit",
-      "lead.directorRoles": "Peneraju Strategik Utama:",
-      "lead.intlRoles": "Misi Diplomasi Antarabangsa:",
+      "lead.directorRoles": "Peneraju Strategik",
+      "lead.intlRoles": "Misi Antarabangsa",
 
       "pub.tag": "PENYELIDIKAN AKADEMIK",
       "pub.title": "Kertas Penyelidikan & Penerbitan Ilmiah",
@@ -293,18 +293,18 @@ document.addEventListener('DOMContentLoaded', () => {
       "skills.fluentEng": "Kefasihan Profesional",
 
       "contact.tag": "HUBUNGI SAYA",
-      "contact.title": "Mari Berhubung & Cipta Impak Bersama",
-      "contact.subtitle": "Terbuka untuk peranan kejuruteraan penyelesaian, pembangunan perisian berbantukan AI, integrasi IoT, dan kolaborasi papan pemuka web.",
+      "contact.title": "Mari Berhubung",
+      "contact.subtitle": "Terbuka untuk kejuruteraan penyelesaian, pembangunan AI, IoT & kolaborasi web.",
       "contact.infoHeading": "Maklumat Perhubungan",
-      "contact.infoSub": "Sila hubungi saya terus melalui WhatsApp, e-mel, atau LinkedIn. Saya biasanya membalas dalam tempoh 24 jam.",
-      "contact.cvBoxTitle": "Resume Terkini (PDF)",
-      "contact.cvBoxSub": "Dikemas kini dengan pengalaman Simple Advantage, papan pemuka geospatial MBI, kemahiran teknikal, dan ijazah UiTM.",
+      "contact.infoSub": "Biasanya membalas dalam 24 jam melalui e-mel atau WhatsApp.",
+      "contact.cvBoxTitle": "Resume Terkini",
+      "contact.cvBoxSub": "PDF Dikemas Kini 2026",
       "contact.formHeading": "Hantar Pertanyaan Terus",
       "contact.nameLabel": "Nama / Organisasi Anda",
       "contact.emailLabel": "Alamat E-mel Anda",
       "contact.subjectLabel": "Subjek",
       "contact.messageLabel": "Mesej Anda",
-      "contact.sendBtn": "Hantar Mesej melalui E-mel / WhatsApp",
+      "contact.sendBtn": "Hantar Mesej",
 
       "footer.quote": "\"Membangunkan Sistem Pintar, Seni Bina IoT, dan Kepimpinan Berwawasan.\"",
 
@@ -1141,6 +1141,26 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       Object.entries(expPanels).forEach(([k, p]) => {
         if (p) p.classList.toggle('active', k === role);
+      });
+    });
+  });
+
+  // Leadership Interactive Tab Switcher (Strategic Directorships / International Missions)
+  const leadTabs = document.querySelectorAll('.lead-tab');
+  const leadPanels = {
+    directorships: document.getElementById('leadPanelDirectorships'),
+    international: document.getElementById('leadPanelInternational')
+  };
+  leadTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-lead-tab');
+      leadTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      Object.entries(leadPanels).forEach(([k, p]) => {
+        if (p) p.classList.toggle('active', k === key);
       });
     });
   });
