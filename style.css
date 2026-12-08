@@ -1755,37 +1755,38 @@ svg {
   display: block;
 }
 
-/* Iridescent Holographic Prism Seal */
+/* Iridescent Holographic Prism Seal with Custom AA Personal Logo */
 .pass-holo-seal {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: conic-gradient(from 45deg, #38bdf8, #818cf8, #c084fc, #34d399, #fbbf24, #38bdf8);
   padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28), 0 0 12px rgba(56, 189, 248, 0.22);
 }
 
-.holo-ring {
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #0f172a, #1e293b);
-}
-
-.holo-txt {
+.holo-logo-frame {
   position: relative;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 800;
-  line-height: 1.05;
-  text-align: center;
-  color: #e0f2fe;
-  letter-spacing: 0.04em;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0b1120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pass-holo-logo {
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
 }
 
 .pass-portrait-wrap {
