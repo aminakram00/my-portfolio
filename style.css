@@ -5462,3 +5462,32 @@ svg {
     font-size: 0.78rem;
   }
 }
+
+/* Official Tech Brand Logos inside Skill Chips */
+.skill-logo {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.skill-logo-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skill-logo-pair .skill-logo {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme="dark"] .logo-invert-dark {
+  filter: invert(1) brightness(1.15);
+}
+
+.skill-chip .skill-ico.emerald { color: #34d399; }
+.skill-chip .skill-ico.blue { color: #60a5fa; }
+.skill-chip .skill-ico.violet { color: #a78bfa; }
+.skill-chip .skill-ico.amber { color: #fbbf24; }
