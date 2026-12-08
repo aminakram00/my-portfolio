@@ -103,10 +103,9 @@
 
       <!-- Action Utilities: Quick Jump ⌘K, Lang switch, Dark/Light mode, Resume -->
       <div class="nav-actions">
-        <!-- Command Palette Trigger -->
-        <button id="cmdPaletteBtn" class="action-btn cmd-trigger-btn" aria-label="Quick Jump Menu (Command+K)" title="Quick Jump &amp; Actions (⌘K)">
+        <!-- Quick Search Trigger -->
+        <button id="cmdPaletteBtn" class="action-btn icon-btn" aria-label="Quick Search" title="Quick Search">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <kbd class="kbd-hint">⌘K</kbd>
         </button>
 
         <!-- Language Switcher -->
@@ -429,34 +428,7 @@
                 </div>
               </div>
             </div>
-
-            <div class="lanyard-hint">
-              <i class="fa-solid fa-hand-pointer"></i>
-              <span data-i18n="hero.lanyardHint">Click card to flip • Drag to swing</span>
-            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Interactive Work-Experience Video Reel HUD -->
-      <div class="container hero-video-hud-row">
-        <div class="video-reel-hud glass-card" id="heroVideoHud" role="region"
-          aria-label="Background experience reel controls">
-          <span class="reel-live-dot" id="reelLiveDot"></span>
-          <span class="reel-scene-label" id="reelSceneLabel" data-i18n="reel.scene0">AI-Assisted PoC Prototyping •
-            Simple Advantage</span>
-          <div class="reel-chapters" role="tablist" aria-label="Experience video scenes">
-            <button type="button" class="reel-dot active" data-scene="0" title="AI-Assisted PoC Prototyping"
-              aria-label="Jump to AI-Assisted PoC Prototyping scene"></button>
-            <button type="button" class="reel-dot" data-scene="1" title="Smart Agriculture IoT Deployment"
-              aria-label="Jump to Smart Agriculture IoT scene"></button>
-            <button type="button" class="reel-dot" data-scene="2" title="Municipal Geospatial Mapping & Routing"
-              aria-label="Jump to MBI Geospatial Mapping scene"></button>
-          </div>
-          <button type="button" class="reel-toggle-btn" id="bgVideoToggleBtn" aria-label="Pause background video"
-            title="Pause / Play Background Video">
-            <i class="fa-solid fa-pause" id="bgVideoToggleIcon"></i>
-          </button>
         </div>
       </div>
     </section>

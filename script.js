@@ -1009,90 +1009,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------------------
-  // 13. Work-Experience Video Background Reel & Interactive Scene HUD
+  // 13. Work-Experience Video Background Autoplay & Reduced-Motion Support
   // -------------------------------------------------------------------------
   const heroBgVideo = document.getElementById('heroBgVideo');
   const expBgVideo = document.getElementById('expBgVideo');
   const bgVideos = [heroBgVideo, expBgVideo].filter(Boolean);
-  const heroVideoHud = document.getElementById('heroVideoHud');
-  const reelSceneLabel = document.getElementById('reelSceneLabel');
-  const reelDots = document.querySelectorAll('.reel-dot');
-  const bgVideoToggleBtn = document.getElementById('bgVideoToggleBtn');
-  const bgVideoToggleIcon = document.getElementById('bgVideoToggleIcon');
 
-  const SCENE_DURATION = 6; // 3 scenes x 6s = 18s seamless loop
-  let activeSceneIdx = 0;
-
-  function updateReelSceneUI(sceneIdx) {
-    activeSceneIdx = sceneIdx;
-    const key = `reel.scene${sceneIdx}`;
-    if (reelSceneLabel) {
-      reelSceneLabel.setAttribute('data-i18n', key);
-      if (translations[currentLang] && translations[currentLang][key]) {
-        reelSceneLabel.textContent = translations[currentLang][key];
-      }
-    }
-    reelDots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === sceneIdx);
-    });
-  }
-
-  function setBgVideosPaused(paused) {
-    bgVideos.forEach(v => {
-      if (paused) {
-        v.pause();
-      } else {
-        v.play().catch(() => {});
-      }
-    });
-    if (heroVideoHud) heroVideoHud.classList.toggle('is-paused', paused);
-    if (bgVideoToggleIcon) {
-      bgVideoToggleIcon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
-    }
-    if (bgVideoToggleBtn) {
-      bgVideoToggleBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-    }
-  }
-
-  // Respect OS reduced-motion preference on initial load
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    setBgVideosPaused(true);
-  } else {
-    bgVideos.forEach(v => {
-      v.muted = true;
+  bgVideos.forEach(v => {
+    v.muted = true;
+    if (prefersReducedMotion) {
+      v.pause();
+    } else {
       v.play().catch(() => {});
-    });
-  }
-
-  if (heroBgVideo) {
-    heroBgVideo.addEventListener('timeupdate', () => {
-      const idx = Math.floor((heroBgVideo.currentTime % (SCENE_DURATION * 3)) / SCENE_DURATION);
-      if (idx !== activeSceneIdx && idx >= 0 && idx < 3) {
-        updateReelSceneUI(idx);
-      }
-    });
-  }
-
-  reelDots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const targetScene = parseInt(dot.getAttribute('data-scene'), 10);
-      if (!Number.isNaN(targetScene) && heroBgVideo) {
-        heroBgVideo.currentTime = targetScene * SCENE_DURATION + 0.1;
-        if (expBgVideo) expBgVideo.currentTime = heroBgVideo.currentTime;
-        updateReelSceneUI(targetScene);
-        if (heroBgVideo.paused) setBgVideosPaused(false);
-      }
-    });
+    }
   });
-
-  if (bgVideoToggleBtn && heroBgVideo) {
-    bgVideoToggleBtn.addEventListener('click', () => {
-      setBgVideosPaused(!heroBgVideo.paused);
-    });
-  }
-
-  updateReelSceneUI(0);
 
   // -------------------------------------------------------------------------
   // 14. One-Click Copy to Clipboard & Mouse-Tracking Card Spotlight
