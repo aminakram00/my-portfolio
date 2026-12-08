@@ -948,12 +948,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const sections = document.querySelectorAll('section[id]');
   const navLinksList = document.querySelectorAll('.nav-link[href]');
+  const headerEl = document.getElementById('header');
   const scrollProgressBar = document.getElementById('scrollProgressBar');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const credentialSections = new Set(['education', 'leadership', 'publications']);
 
   function handleScrollUI() {
     const scrollY = window.pageYOffset;
+    if (headerEl) {
+      headerEl.classList.toggle('scrolled', scrollY > 36);
+    }
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (scrollProgressBar && docHeight > 0) {
       const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
