@@ -20,33 +20,13 @@ http://localhost:3000
 
 ---
 
-## 🌐 Options to Publish on a FREE Domain
+## 🌐 Live Portfolio (GitHub Pages)
 
-Here are the best free hosting & free subdomain options:
+- **Live URL:** `https://aminakram00.github.io/my-portfolio/`
+- **Hosting:** GitHub Pages (`main` branch, `/ (root)` folder, `.nojekyll` enabled for instant static delivery with free HTTPS/SSL and zero build credit limits).
 
-### 1. Netlify (Recommended — Same as reference site `*.netlify.app`)
-- **URL you get:** `alamin-akram.netlify.app`
-- **Steps:**
-  1. Go to [Netlify Drop](https://app.netlify.com/drop) and log in or create a free account.
-  2. Drag and drop this entire `My Portfolio` folder right into the browser.
-  3. Your site is instantly live with free HTTPS/SSL!
-  4. Go to **Site Settings > Change site name** and set it to `alaminakram` (or your choice).
-
-### 2. Vercel (`*.vercel.app`)
-- **URL you get:** `alaminakram.vercel.app`
-- **Steps:**
-  1. Push this folder to a GitHub repository (e.g. `github.com/your-username/my-portfolio`).
-  2. Go to [Vercel](https://vercel.com) and log in with GitHub.
-  3. Click **"Add New Project"**, select your repository, and click **"Deploy"**.
-  4. Instant deployment with worldwide edge CDN.
-
-### 3. GitHub Pages (`*.github.io`)
-- **URL you get:** `[your-username].github.io/portfolio`
-- **Steps:**
-  1. Create a GitHub repo named `portfolio` (or `[username].github.io`).
-  2. Push the files into the `main` branch.
-  3. In repository **Settings > Pages**, choose `Deploy from a branch` -> `main` -> `/ (root)` -> Click **Save**.
-  4. Your site will be published within 1-2 minutes.
+### Redeploy / Update Steps
+Every `git push origin main` automatically updates `https://aminakram00.github.io/my-portfolio/` within ~30–60 seconds.
 
 ### 4. Custom Domain (Optional Upgrade)
 If you ever want a custom personal domain like `alaminakram.com` or `alaminakram.my`:
