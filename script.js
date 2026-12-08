@@ -955,27 +955,29 @@ document.addEventListener('DOMContentLoaded', () => {
       backToTopBtn.classList.toggle('visible', scrollY > 420);
     }
 
-    let inCredentialSection = false;
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 130;
-      const sectionId = current.getAttribute('id');
+    let activeSectionId = '';
+    if (docHeight > 0 && scrollY >= docHeight - 40) {
+      activeSectionId = 'contact';
+    } else {
+      sections.forEach(current => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 140;
+        const sectionId = current.getAttribute('id');
 
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-        navLinksList.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
-        });
-        dropdownItems.forEach(item => {
-          item.classList.toggle('active', item.getAttribute('href') === `#${sectionId}`);
-        });
-        if (credentialSections.has(sectionId)) {
-          inCredentialSection = true;
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          activeSectionId = sectionId;
         }
-      }
-    });
+      });
+    }
 
+    navLinksList.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeSectionId}`);
+    });
+    dropdownItems.forEach(item => {
+      item.classList.toggle('active', item.getAttribute('href') === `#${activeSectionId}`);
+    });
     if (navDropdownBtn) {
-      navDropdownBtn.classList.toggle('active', inCredentialSection);
+      navDropdownBtn.classList.toggle('active', credentialSections.has(activeSectionId));
     }
   }
 

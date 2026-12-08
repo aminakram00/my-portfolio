@@ -577,11 +577,11 @@ svg {
 }
 
 .nav-link {
-  font-size: 0.87rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
   position: relative;
-  padding: 7px 15px;
+  padding: 7px 13px;
   border-radius: var(--radius-full);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid transparent;
@@ -622,7 +622,7 @@ svg {
 
 .nav-dropdown-menu {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%) translateY(6px) scale(0.98);
   min-width: 260px;
@@ -641,6 +641,16 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* Invisible hover bridge so moving from Credentials button to dropdown never drops hover */
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
 }
 
 .nav-dropdown.open .nav-dropdown-menu {
@@ -3723,6 +3733,7 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .reel-live-dot,
   .lab-pulse,
   .pipe-signal,
@@ -3752,29 +3763,25 @@ svg {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(96, 165, 250, 0.11),
-    transparent 65%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(96, 165, 250, 0.11),
+      transparent 65%);
   opacity: 0;
   transition: opacity 0.25s ease;
   z-index: 0;
 }
 
 [data-theme="light"] .glass-card.spotlight-ready::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(37, 99, 235, 0.07),
-    transparent 65%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(37, 99, 235, 0.07),
+      transparent 65%);
 }
 
 .glass-card.spotlight-ready:hover::before {
   opacity: 1;
 }
 
-.glass-card.spotlight-ready > * {
+.glass-card.spotlight-ready>* {
   position: relative;
   z-index: 1;
 }
@@ -3842,9 +3849,18 @@ svg {
   height: 11px;
   border-radius: 50%;
 }
-.win-dot.red { background: #ef4444; }
-.win-dot.amber { background: #f59e0b; }
-.win-dot.green { background: #10b981; }
+
+.win-dot.red {
+  background: #ef4444;
+}
+
+.win-dot.amber {
+  background: #f59e0b;
+}
+
+.win-dot.green {
+  background: #10b981;
+}
 
 .lab-mode-tabs {
   display: inline-flex;
@@ -3914,8 +3930,15 @@ svg {
 }
 
 @keyframes labFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .lab-micro-heading {
@@ -4061,7 +4084,9 @@ svg {
 }
 
 @keyframes pipeFlow {
-  to { left: 110%; }
+  to {
+    left: 110%;
+  }
 }
 
 .poc-output-card {
@@ -4130,8 +4155,16 @@ svg {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.iot-dot.online { background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald); }
-.iot-dot.warn { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+.iot-dot.online {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+.iot-dot.warn {
+  background: var(--accent-amber);
+  box-shadow: 0 0 8px var(--accent-amber);
+}
 
 .iot-ping-btn {
   margin-top: 14px;
@@ -4181,8 +4214,14 @@ svg {
   background: var(--accent-emerald);
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.iot-bar-fill.cyan { background: var(--accent-cyan); }
-.iot-bar-fill.violet { background: var(--accent-violet-light); }
+
+.iot-bar-fill.cyan {
+  background: var(--accent-cyan);
+}
+
+.iot-bar-fill.violet {
+  background: var(--accent-violet-light);
+}
 
 .iot-console {
   background: #060a14;
@@ -4275,11 +4314,11 @@ svg {
   transition: transform var(--transition-fast);
 }
 
-.gis-switch-row input:checked + .gis-slider {
+.gis-switch-row input:checked+.gis-slider {
   background: var(--accent-blue);
 }
 
-.gis-switch-row input:checked + .gis-slider::after {
+.gis-switch-row input:checked+.gis-slider::after {
   transform: translateX(18px);
 }
 
@@ -4354,7 +4393,9 @@ svg {
 }
 
 @keyframes routeDash {
-  to { stroke-dashoffset: -28; }
+  to {
+    stroke-dashoffset: -28;
+  }
 }
 
 .gis-pin {
@@ -4623,6 +4664,7 @@ svg {
 }
 
 @media (max-width: 960px) {
+
   .lab-poc-grid,
   .lab-iot-grid,
   .lab-gis-grid {
@@ -4745,9 +4787,20 @@ svg {
   margin-bottom: 12px;
 }
 
-.pillar-icon.blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
-.pillar-icon.emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-.pillar-icon.cyan { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
+.pillar-icon.blue {
+  background: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+}
+
+.pillar-icon.emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.pillar-icon.cyan {
+  background: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+}
 
 .pillar-card h3 {
   font-family: var(--font-display);
@@ -5058,11 +5111,30 @@ svg {
   font-size: 0.96rem;
 }
 
-.impact-icon.blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
-.impact-icon.emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-.impact-icon.violet { background: rgba(139, 92, 246, 0.14); color: #a78bfa; }
-.impact-icon.cyan { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
-.impact-icon.amber { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+.impact-icon.blue {
+  background: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+}
+
+.impact-icon.emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.impact-icon.violet {
+  background: rgba(139, 92, 246, 0.14);
+  color: #a78bfa;
+}
+
+.impact-icon.cyan {
+  background: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+}
+
+.impact-icon.amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
 
 .impact-card h4 {
   font-family: var(--font-display);
@@ -5449,6 +5521,7 @@ svg {
 }
 
 @media (max-width: 768px) {
+
   .lead-cards-grid,
   .contact-quick-strip,
   .form-row-2 {
@@ -5497,7 +5570,58 @@ svg {
   filter: invert(1) brightness(1.15);
 }
 
-.skill-chip .skill-ico.emerald { color: #34d399; }
-.skill-chip .skill-ico.blue { color: #60a5fa; }
-.skill-chip .skill-ico.violet { color: #a78bfa; }
-.skill-chip .skill-ico.amber { color: #fbbf24; }
+.skill-chip .skill-ico.emerald {
+  color: #34d399;
+}
+
+.skill-chip .skill-ico.blue {
+  color: #60a5fa;
+}
+
+.skill-chip .skill-ico.violet {
+  color: #a78bfa;
+}
+
+.skill-chip .skill-ico.amber {
+  color: #fbbf24;
+}
+
+/* Official Tech Brand Logos inside Skill Chips */
+.skill-logo {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.skill-logo-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skill-logo-pair .skill-logo {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme="dark"] .logo-invert-dark {
+  filter: invert(1) brightness(1.15);
+}
+
+.skill-chip .skill-ico.emerald {
+  color: #34d399;
+}
+
+.skill-chip .skill-ico.blue {
+  color: #60a5fa;
+}
+
+.skill-chip .skill-ico.violet {
+  color: #a78bfa;
+}
+
+.skill-chip .skill-ico.amber {
+  color: #fbbf24;
+}
