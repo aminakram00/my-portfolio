@@ -3080,27 +3080,35 @@ svg {
 .site-footer {
   background: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
-  padding: 50px 0 30px;
+  padding: 40px 0 28px;
   margin-top: 60px;
 }
 
 .footer-content {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 22px;
+}
+
+.footer-top {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: space-between;
   gap: 24px;
+  flex-wrap: wrap;
 }
 
 .footer-brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .footer-brand h4 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -3119,7 +3127,7 @@ svg {
 
 .footer-links a,
 .footer-btn-link {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   font-weight: 500;
   background: none;
@@ -3136,12 +3144,14 @@ svg {
 
 .footer-copy {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
   font-size: 0.8rem;
   color: var(--text-dim);
   border-top: 1px solid var(--border-subtle);
-  padding-top: 20px;
+  padding-top: 18px;
   width: 100%;
 }
 
