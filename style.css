@@ -1490,11 +1490,11 @@ svg {
   background: transparent;
 }
 
-/* Outer Transparent 3D Flip Container (no Z=0 plane to intersect rotated faces) */
+/* Outer Transparent 3D Flip Container (Zero Z-Plane Clipping) */
 .id-badge-shell {
   position: relative;
-  width: 326px;
-  height: 484px;
+  width: 332px;
+  height: 492px;
   transform-style: preserve-3d;
   perspective: 1200px;
 }
@@ -1504,16 +1504,16 @@ svg {
   top: 7px;
   left: 50%;
   transform: translateX(-50%);
-  width: 54px;
+  width: 56px;
   height: 8px;
   border-radius: 999px;
-  background: #04070f;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
-  z-index: 6;
+  background: #03060c;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95);
+  z-index: 8;
 }
 
-/* 3D Flippable Inner Smartcard (Spring-Physics Driven via JS rAF) */
+/* 3D Flippable Smartcard (Spring-Physics Driven via JS rAF) */
 .pass-flipper {
   position: relative;
   width: 100%;
@@ -1523,19 +1523,22 @@ svg {
   cursor: pointer;
 }
 
-/* Full Bezel Carried on Each Face -> Zero Mid-Card Z-Clipping */
+/* Machined Brushed-Titanium Chassis Frame on Both Faces */
 .pass-face {
   position: absolute;
   inset: 0;
-  padding: 9px;
-  padding-top: 20px;
+  padding: 10px;
+  padding-top: 22px;
   border-radius: 26px;
-  background: linear-gradient(155deg, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0.98) 28%, rgba(7, 11, 20, 0.99) 72%, rgba(139, 92, 246, 0.25) 100%);
-  border: 1.5px solid rgba(148, 163, 184, 0.26);
+  background:
+    repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #334155 0%, #1e293b 24%, #0f172a 62%, #1e293b 100%);
+  border: 1.5px solid rgba(203, 213, 225, 0.28);
   box-shadow:
-    0 30px 64px -14px rgba(0, 0, 0, 0.72),
-    0 10px 24px rgba(37, 99, 235, 0.16),
-    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    0 34px 72px -14px rgba(0, 0, 0, 0.78),
+    0 12px 28px rgba(37, 99, 235, 0.16),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.65);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -1544,10 +1547,25 @@ svg {
 
 [data-theme="light"] .pass-face {
   box-shadow:
-    0 28px 58px -16px rgba(15, 23, 42, 0.42),
-    0 10px 24px rgba(37, 99, 235, 0.14),
-    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    0 30px 60px -16px rgba(15, 23, 42, 0.44),
+    0 10px 26px rgba(37, 99, 235, 0.14),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.42);
 }
+
+/* Precision Machined Micro-Rivets */
+.pass-rivet {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e2e8f0, #475569 75%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.7);
+  z-index: 8;
+}
+.pass-rivet.tl { top: 10px; left: 12px; }
+.pass-rivet.tr { top: 10px; right: 12px; }
+.pass-rivet.bl { bottom: 8px; left: 12px; }
+.pass-rivet.br { bottom: 8px; right: 12px; }
 
 .pass-front {
   transform: rotateY(0deg) translateZ(1px);
@@ -1565,13 +1583,20 @@ svg {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(168deg, #0f172a 0%, #090e1c 56%, #0b1328 100%);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pass-inner-front {
+  background: #0b1120;
   color: #f8fafc;
 }
 
 .pass-inner-back {
-  background: linear-gradient(168deg, #0b1224 0%, #070b15 62%, #0f172a 100%);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 5px),
+    linear-gradient(165deg, #0c1324 0%, #070b15 58%, #0f172a 100%);
+  color: #f8fafc;
+  flex-direction: row;
 }
 
 .pass-flipper:not(.is-flipped) .pass-back,
@@ -1579,263 +1604,175 @@ svg {
   pointer-events: none;
 }
 
-/* Dynamic Holographic Sheen */
+/* Dynamic Prismatic Holographic Foil Sheen */
 .id-card-sheen {
   position: absolute;
   inset: 0;
-  z-index: 10;
+  z-index: 12;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 25%, rgba(147, 197, 253, 0.32) 0%, rgba(167, 139, 250, 0.12) 32%, rgba(255, 255, 255, 0) 64%);
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.34) 0%, rgba(125, 211, 252, 0.16) 28%, rgba(167, 139, 250, 0.10) 48%, rgba(255, 255, 255, 0) 70%);
   opacity: 0.36;
-  mix-blend-mode: screen;
+  mix-blend-mode: overlay;
   transition: opacity 0.25s ease;
 }
 
-/* Official UiTM Institutional Top Bar (Clean Pearl-White for Authentic Crest & Jawi Colors) */
-.pass-inst-bar {
+/* ==================== FRONT FACE: PLATINUM TOPOGRAPHIC STUDIO ==================== */
+.pass-platinum-top {
   position: relative;
-  z-index: 3;
+  height: 256px;
+  background:
+    radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.16) 0%, transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f1f5f9 62%, #dbe4f0 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pass-topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pass-top-meta {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 9px 13px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 2px solid #5b2d8e;
+  padding: 11px 13px 0;
 }
 
 .pass-uitm-logo {
-  height: 31px;
+  height: 34px;
   width: auto;
   max-width: 158px;
   object-fit: contain;
   display: block;
 }
 
-.pass-alumni-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(91, 45, 142, 0.1);
-  border: 1px solid rgba(91, 45, 142, 0.24);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #4c1d95;
-  white-space: nowrap;
-}
-
-.pass-alumni-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
-}
-
-/* Illuminated Arched Portrait Chamber */
-.pass-portrait-stage {
+/* Iridescent Holographic Prism Seal */
+.pass-holo-seal {
   position: relative;
-  height: 196px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: conic-gradient(from 45deg, #38bdf8, #818cf8, #c084fc, #34d399, #fbbf24, #38bdf8);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.holo-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+}
+
+.holo-txt {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  color: #e0f2fe;
+  letter-spacing: 0.04em;
+}
+
+.pass-portrait-wrap {
+  position: relative;
+  z-index: 3;
+  flex: 1;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.34) 0%, rgba(124, 58, 237, 0.14) 44%, transparent 72%),
-    linear-gradient(180deg, #0e1830 0%, #091022 100%);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.pass-arch-glow {
-  position: absolute;
-  bottom: -24px;
-  width: 210px;
-  height: 196px;
-  border-radius: 120px 120px 0 0;
-  border: 1px solid rgba(96, 165, 250, 0.26);
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(37, 99, 235, 0.04) 100%);
-  box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.16);
-  z-index: 1;
-}
-
-.pass-circuit-lines {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-  background-size: 16px 16px;
-  opacity: 0.45;
-  z-index: 0;
-}
-
-/* Hardware Smart-Card EMV Gold Chip */
-.pass-emv-chip {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 34px;
-  height: 26px;
-  z-index: 4;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
-}
-
-/* NFC Wireless Indicator */
-.pass-nfc-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(7, 11, 20, 0.65);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #7dd3fc;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.pass-nfc-badge i {
-  font-size: 0.65rem;
-  transform: rotate(90deg);
+  margin-top: -4px;
 }
 
 .pass-portrait-img {
-  position: relative;
-  z-index: 3;
-  height: 94%;
+  height: 100%;
+  max-height: 214px;
   width: auto;
   max-width: 92%;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 10px 20px rgba(4, 8, 18, 0.6));
+  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.34));
   pointer-events: none;
 }
 
-/* Obsidian Identity Block */
-.pass-identity {
-  padding: 13px 15px 10px;
+/* ==================== FRONT FACE: DIAGONAL MACHINED CARBON DECK ==================== */
+.pass-carbon-deck {
+  position: relative;
   flex: 1;
+  margin-top: -18px;
+  padding: 24px 15px 12px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    linear-gradient(168deg, #0f172a 0%, #070b15 100%);
+  clip-path: polygon(0 16px, 100% 0, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
+  z-index: 5;
 }
 
-.pass-clearance-row {
+.pass-laser-seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+  clip-path: polygon(0 16px, 100% 0, 100% 2.5px, 0 18px);
+  pointer-events: none;
+}
+
+.pass-deck-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.pass-clearance-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(96, 165, 250, 0.32);
-  color: #93c5fd;
+.pass-eyebrow {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.16em;
+  color: #94a3b8;
+  margin-bottom: 2px;
 }
 
-.pass-year-code {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.06em;
-}
-
-.pass-holder-name {
+.pass-name-display {
   font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: #ffffff;
-  line-height: 1.2;
-  margin-bottom: 3px;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 60%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
 }
 
-.pass-holder-role {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #38bdf8;
-  margin-bottom: 11px;
-}
-
-.pass-meta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: auto;
-}
-
-.pass-meta-cell {
-  padding: 7px 9px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.pass-meta-k {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #64748b;
-}
-
-.pass-meta-v {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #e2e8f0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Bottom Bar (Shared Front & Back) */
-.pass-bottom-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 14px;
-  background: rgba(4, 7, 15, 0.75);
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.pass-serial {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.08em;
-}
-
-.pass-live-badge {
+.pass-role-line {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #34d399;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7dd3fc;
 }
 
 .pass-live-dot {
@@ -1844,32 +1781,126 @@ svg {
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+  flex-shrink: 0;
 }
 
-/* ==================== BACK FACE STYLING ==================== */
-.pass-magstripe {
-  margin-top: 14px;
-  padding: 10px 14px;
-  background: linear-gradient(90deg, #04070f 0%, #1e293b 50%, #04070f 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  text-align: center;
+/* Precision Etched Gold EMV Smart Chip */
+.pass-emv-chip {
+  width: 38px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
 }
 
-.pass-magstripe span {
+/* 3-Column Etched Spec Strip */
+.pass-spec-strip {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 0.8fr;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  margin-bottom: auto;
+}
+
+.spec-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.spec-col:not(:first-child) {
+  padding-left: 8px;
+  border-left: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.spec-col span {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #64748b;
+}
+
+.spec-col strong {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Vector Barcode Footer */
+.pass-code-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.pass-serial {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.09em;
+}
+
+.pass-barcode {
+  width: 82px;
+  height: 15px;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+/* ==================== BACK FACE: HOLOGRAPHIC SPINE & HARDWARE PLATE ==================== */
+.pass-holo-spine {
+  width: 8px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #38bdf8 0%, #818cf8 30%, #c084fc 55%, #34d399 80%, #fbbf24 100%);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.pass-back-content {
+  flex: 1;
+  padding: 15px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pass-back-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.pass-back-kicker {
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: #94a3b8;
 }
 
-.pass-back-body {
-  padding: 16px 15px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.pass-nfc-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.pass-nfc-mini i {
+  transform: rotate(90deg);
 }
 
 .pass-back-section {
@@ -1880,36 +1911,56 @@ svg {
 
 .pass-back-label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #64748b;
 }
 
-.pass-back-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.pass-stack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
 }
 
-.pass-back-chips span {
+.p-stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.7rem;
   font-weight: 600;
   color: #e2e8f0;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.24);
-  padding: 4px 9px;
-  border-radius: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+.p-stack-item .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.p-stack-item .dot.blue { background: #60a5fa; }
+.p-stack-item .dot.emerald { background: #34d399; }
+.p-stack-item .dot.cyan { background: #38bdf8; }
+.p-stack-item .dot.violet { background: #a78bfa; }
+.p-stack-item .dot.amber { background: #fbbf24; }
+.p-stack-item .dot.rose { background: #fb7185; }
 
 .pass-back-uitm-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 11px 12px;
+  padding: 12px 13px;
   border-radius: 12px;
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   color: #0f172a;
+  box-shadow: inset 0 1px 0 #ffffff;
 }
 
 .pass-back-uitm-logo {
@@ -1934,21 +1985,30 @@ svg {
   margin-top: 2px;
 }
 
-.pass-back-actions {
+.pass-back-bottom {
   margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.pass-back-actions {
+  flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 7px;
 }
 
 .pass-back-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  font-size: 0.74rem;
+  gap: 5px;
+  padding: 9px 8px;
+  border-radius: 9px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #e2e8f0;
   background: rgba(255, 255, 255, 0.06);
@@ -1965,6 +2025,13 @@ svg {
   background: var(--grad-button);
   border-color: transparent;
   color: #ffffff;
+}
+
+.pass-datamatrix {
+  width: 34px;
+  height: 34px;
+  color: rgba(226, 232, 240, 0.75);
+  flex-shrink: 0;
 }
 
 /* Official UiTM Logo Pill in Education Section */
@@ -3654,12 +3721,26 @@ svg {
   }
 
   .id-badge-shell {
-    width: 304px;
-    height: 468px;
+    width: 306px;
+    height: 472px;
   }
 
-  .pass-portrait-stage {
-    height: 184px;
+  .pass-platinum-top {
+    height: 238px;
+  }
+
+  .pass-portrait-img {
+    max-height: 196px;
+  }
+
+  .pass-name-display {
+    font-size: 1.42rem;
+  }
+
+  .p-stack-item {
+    font-size: 0.66rem;
+    padding: 5px 7px;
+    gap: 5px;
   }
 
   .hero-video-hud-row {

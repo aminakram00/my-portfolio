@@ -550,7 +550,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const lanyardRig = document.getElementById('lanyardRig');
   const idBadgeCard = document.getElementById('idBadgeCard');
-  const idCardSheen = document.getElementById('idCardSheen');
+  const idCardSheens = document.querySelectorAll('.id-card-sheen');
+  const passHoloSeal = document.querySelector('.pass-holo-seal');
   const passFlipper = document.getElementById('passFlipper');
 
   if (lanyardRig && idBadgeCard) {
@@ -620,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     requestAnimationFrame(animateLanyard);
 
-    // Mouse hover 3D tilt + holographic specular glare
+    // Mouse hover 3D tilt + prismatic holographic foil glare
     idBadgeCard.addEventListener('pointermove', (e) => {
       if (isDragging) return;
       const rect = idBadgeCard.getBoundingClientRect();
@@ -630,11 +631,17 @@ document.addEventListener('DOMContentLoaded', () => {
       targetTiltY = normX * 13;
       targetTiltX = -normY * 11;
 
-      if (idCardSheen) {
-        const px = ((normX + 0.5) * 100).toFixed(1);
-        const py = ((normY + 0.5) * 100).toFixed(1);
-        idCardSheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(147, 197, 253, 0.45) 0%, rgba(167, 139, 250, 0.16) 34%, rgba(255, 255, 255, 0) 66%)`;
-        idCardSheen.style.opacity = '0.58';
+      const px = ((normX + 0.5) * 100).toFixed(1);
+      const py = ((normY + 0.5) * 100).toFixed(1);
+      const foilBg = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.52) 0%, rgba(125, 211, 252, 0.24) 24%, rgba(192, 132, 252, 0.14) 44%, rgba(52, 211, 153, 0.08) 58%, rgba(255, 255, 255, 0) 74%)`;
+      idCardSheens.forEach(sheen => {
+        sheen.style.background = foilBg;
+        sheen.style.opacity = '0.66';
+      });
+
+      if (passHoloSeal) {
+        const hueAngle = (45 + normX * 140 + normY * 90).toFixed(1);
+        passHoloSeal.style.background = `conic-gradient(from ${hueAngle}deg, #38bdf8, #818cf8, #c084fc, #34d399, #fbbf24, #38bdf8)`;
       }
     });
 
@@ -642,7 +649,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isDragging) {
         targetTiltX = 0;
         targetTiltY = 0;
-        if (idCardSheen) idCardSheen.style.opacity = '0.32';
+        idCardSheens.forEach(sheen => {
+          sheen.style.opacity = '0.32';
+        });
       }
     });
 
