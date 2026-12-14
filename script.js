@@ -1,7 +1,7 @@
 /**
  * AL-AMIN AKRAM PORTFOLIO INTERACTION ENGINE
  * Multilingual (EN/BM), Theme Switcher, Modals
- * Updated with Latest Resume: Junior Solutions Engineer | AI-Assisted Software Developer
+ * Updated with Latest ATS Resume: Junior Systems Engineer | Software Developer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -26,10 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.home": "Home",
       "nav.hostingGuide": "Free Domain Guide",
 
-      "hero.status": "Junior Solutions Engineer • AI-Assisted Software Developer",
+      "hero.status": "Junior Systems Engineer • Software Developer",
       "hero.greeting": "Hello, I'm",
       "hero.rolePrefix": "Specialized in",
-      "hero.bio": "Bridging hardware & software — building AI-assisted prototypes, field IoT systems, and fast geospatial web apps.",
+      "hero.bio": "Connecting IoT hardware, networks, and modern web apps — pairing AI-assisted workflows with React, REST APIs, and 2D/3D GIS.",
       "hero.statCgpa": "UiTM Degree CGPA",
       "hero.statAwards": "ISDev Best Paper",
       "hero.statPrograms": "Programmes Led (YDP)",
@@ -52,8 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "about.v1Desc": "Agency specs → working PoC in Antigravity IDE",
       "about.v2Title": "IoT & Field Hardware",
       "about.v2Desc": "On-site sensor install & live device checks",
-      "about.v3Title": "Geospatial Web",
-      "about.v3Desc": "Heatmaps, Google Maps routes & fast REST APIs",
+      "about.v3Title": "2D & 3D GIS Web",
+      "about.v3Desc": "Leaflet, Three.js, PostGIS & Google Maps APIs",
       "about.refTitle": "Endorsed By",
       "about.contactAction": "Let's Talk →",
 
@@ -67,9 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "exp.saCard1Title": "Agency PoC Prototypes",
       "exp.saCard1Desc": "Government & regulatory prototypes built via Antigravity IDE.",
       "exp.saCard2Title": "Smart Agri IoT Fieldwork",
-      "exp.saCard2Desc": "Hardware deployment, on-site install & device link checks.",
-      "exp.saCard3Title": "Network Hardware Rollout",
-      "exp.saCard3Desc": "Agency coordination, requirements & project docs.",
+      "exp.saCard2Desc": "IoT sensors, on-site field hardware & device-to-device links.",
+      "exp.saCard3Title": "Multi-Site Network Rollout",
+      "exp.saCard3Desc": "Requirements, stakeholder updates & technical docs for agencies.",
       "exp.mbiCard1Title": "3 Full-Cycle Web Apps",
       "exp.mbiCard1Desc": "Municipal dashboards from wireframes to stakeholder demo.",
       "exp.mbiCard2Title": "Multi-Layer GIS Maps",
@@ -85,10 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.exploreArchitecture": "Open Case Study",
       "proj.exploreMbi": "Open Case Study",
       "proj.exploreImpact": "Open Case Study",
+      "proj.eprojekTitle": "eProjek360 — Integrated Project Management",
+      "proj.eprojekDesc": "14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D GIS, 5-tier RBAC & EVM tracking.",
+      "proj.lautTitle": "LAUT — Maritime Vessel & Licensing System",
+      "proj.lautDesc": "8-phase maritime platform with live Leaflet vessel tracking, geofencing alerts, QR LNAV passes & FPX payments.",
+      "proj.spinTitle": "SPIN 2.0 — Narcotics Intelligence Portal",
+      "proj.spinDesc": "25-module intelligence prototype with Leaflet radar views, syndicate link-analysis graphs, RBAC & ChatSPIN AI.",
       "proj.esawahTitle": "Smart Agriculture IoT & Agency PoCs",
       "proj.esawahDesc": "On-site IoT sensor deployment paired with rapid Antigravity IDE prototypes.",
       "proj.mbiTitle": "MBI Geospatial Dashboards & Routing",
-      "proj.mbiDesc": "Three municipal web dashboards with heatmaps, Google Maps routing & fast REST APIs.",
+      "proj.mbiDesc": "Three municipal web dashboards with color-coded pins, heatmaps, Google Maps routing & optimized REST APIs.",
       "proj.mikerTitle": "Miker Signature KPI Appraisal System",
       "proj.mikerDesc": "Role-based staff appraisal web app with automated scoring and KPI charts.",
       "proj.wargaTitle": "Warga Emas Celik Digital (SULAM)",
@@ -116,13 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "skills.catLangDb": "Languages & Databases",
       "skills.catFrameworks": "Frameworks & Libraries",
       "skills.catTools": "Tools & APIs",
-      "skills.catOther": "Other Skills & Spoken Languages",
+      "skills.catOther": "Core Competencies & Spoken Languages",
       "skills.fluentMalay": "Fluent / Native",
       "skills.fluentEng": "Fluent (Professional)",
 
       "contact.tag": "GET IN TOUCH",
       "contact.title": "Let's Connect",
-      "contact.subtitle": "Open for solutions engineering, AI-assisted development, IoT & web collaborations.",
+      "contact.subtitle": "Open for systems engineering, software development, IoT & GIS collaborations.",
       "contact.infoHeading": "Contact Information",
       "contact.infoSub": "Replies typically within 24 hours via email or WhatsApp.",
       "contact.cvBoxTitle": "Latest Resume",
@@ -198,10 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.home": "Utama",
       "nav.hostingGuide": "Panduan Domain Percuma",
 
-      "hero.status": "Jurutera Penyelesaian Muda • Pembangun Perisian Berbantukan AI",
+      "hero.status": "Jurutera Sistem Muda • Pembangun Perisian",
       "hero.greeting": "Salam Sejahtera, Saya",
       "hero.rolePrefix": "Pengkhususan dalam",
-      "hero.bio": "Menghubungkan perkakasan & perisian — membina prototaip berbantukan AI, sistem IoT lapangan, dan aplikasi geospatial pantas.",
+      "hero.bio": "Menghubungkan perkakasan IoT, rangkaian, dan aplikasi web moden — menggabungkan aliran kerja AI dengan React, REST API, dan GIS 2D/3D.",
       "hero.statCgpa": "CGPA Ijazah UiTM",
       "hero.statAwards": "Kertas Terbaik ISDev",
       "hero.statPrograms": "Program Diterajui (YDP)",
@@ -224,8 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "about.v1Desc": "Spesifikasi agensi → PoC berfungsi di Antigravity IDE",
       "about.v2Title": "IoT & Perkakasan",
       "about.v2Desc": "Pemasangan sensor lapangan & semakan peranti",
-      "about.v3Title": "Web Geospatial",
-      "about.v3Desc": "Peta haba, laluan Google Maps & REST API pantas",
+      "about.v3Title": "Web GIS 2D & 3D",
+      "about.v3Desc": "Leaflet, Three.js, PostGIS & API Google Maps",
       "about.refTitle": "Disokong Oleh",
       "about.contactAction": "Hubungi Saya →",
 
@@ -239,9 +245,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "exp.saCard1Title": "Prototaip PoC Agensi",
       "exp.saCard1Desc": "Prototaip kerajaan & kawal selia melalui Antigravity IDE.",
       "exp.saCard2Title": "IoT Pertanian Pintar",
-      "exp.saCard2Desc": "Pemasangan perkakasan di lapangan & semakan komunikasi.",
-      "exp.saCard3Title": "Perkakasan Rangkaian",
-      "exp.saCard3Desc": "Penyelarasan agensi, keperluan & dokumentasi projek.",
+      "exp.saCard2Desc": "Sensor IoT, perkakasan lapangan & komunikasi peranti-ke-peranti.",
+      "exp.saCard3Title": "Rangkaian Berbilang Tapak",
+      "exp.saCard3Desc": "Keperluan sistem, kemas kini pemegang taruh & dokumentasi teknikal.",
       "exp.mbiCard1Title": "3 Aplikasi Web Penuh",
       "exp.mbiCard1Desc": "Papan pemuka perbandaran dari rangka hingga pembentangan.",
       "exp.mbiCard2Title": "Peta GIS Berbilang Lapisan",
@@ -257,10 +263,16 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.exploreArchitecture": "Buka Kajian Kes",
       "proj.exploreMbi": "Buka Kajian Kes",
       "proj.exploreImpact": "Buka Kajian Kes",
+      "proj.eprojekTitle": "eProjek360 — Pengurusan Projek Bersepadu",
+      "proj.eprojekDesc": "Platform dwibahasa 14 modul mengurus projek rintis padi 50 hektar (RM 5J) dengan GIS 2D/3D, RBAC 5 tahap & EVM.",
+      "proj.lautTitle": "LAUT — Sistem Pengurusan & Lesen Vesel Maritim",
+      "proj.lautDesc": "Platform maritim 8 fasa dengan penjejakan vesel Leaflet, amaran geofencing, pas QR LNAV & pembayaran FPX.",
+      "proj.spinTitle": "SPIN 2.0 — Portal Risikan & Pengurusan Kes Narkotik",
+      "proj.spinDesc": "Prototaip 25 modul dengan paparan radar geospatial Leaflet, graf pautan sindiket, RBAC & pembantu AI ChatSPIN.",
       "proj.esawahTitle": "IoT Pertanian Pintar & PoC Agensi",
       "proj.esawahDesc": "Pemasangan sensor IoT lapangan digabungkan dengan prototaip Antigravity IDE.",
       "proj.mbiTitle": "Papan Pemuka Geospatial & Laluan MBI",
-      "proj.mbiDesc": "Tiga papan pemuka perbandaran dengan peta haba, laluan Google Maps & REST API pantas.",
+      "proj.mbiDesc": "Tiga papan pemuka perbandaran dengan pin berkod warna, peta haba, laluan Google Maps & REST API pantas.",
       "proj.mikerTitle": "Sistem Penilaian KPI Miker Signature",
       "proj.mikerDesc": "Aplikasi web penilaian pekerja berasaskan peranan dengan carta KPI automatik.",
       "proj.wargaTitle": "Warga Emas Celik Digital (SULAM)",
@@ -288,13 +300,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "skills.catLangDb": "Bahasa Pengaturcaraan & Pangkalan Data",
       "skills.catFrameworks": "Rangka Kerja & Pustaka",
       "skills.catTools": "Alatan & API",
-      "skills.catOther": "Kemahiran Lain & Bahasa Pertuturan",
+      "skills.catOther": "Kompetensi Teras & Bahasa Pertuturan",
       "skills.fluentMalay": "Fasih / Bahasa Ibunda",
       "skills.fluentEng": "Kefasihan Profesional",
 
       "contact.tag": "HUBUNGI SAYA",
       "contact.title": "Mari Berhubung",
-      "contact.subtitle": "Terbuka untuk kejuruteraan penyelesaian, pembangunan AI, IoT & kolaborasi web.",
+      "contact.subtitle": "Terbuka untuk kejuruteraan sistem, pembangunan perisian, IoT & kolaborasi GIS.",
       "contact.infoHeading": "Maklumat Perhubungan",
       "contact.infoSub": "Biasanya membalas dalam 24 jam melalui e-mel atau WhatsApp.",
       "contact.cvBoxTitle": "Resume Terkini",
@@ -508,11 +520,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const typewriterText = document.getElementById('typewriterText');
   const roles = [
-    "AI-Assisted Rapid Prototyping",
-    "Hardware & IoT Integration",
-    "Multi-Layer Geospatial Dashboards",
+    "System Integration & IoT Hardware",
+    "2D & 3D Geospatial Mapping (GIS)",
+    "AI-Assisted PoC Prototyping",
     "Full-Stack Web & REST APIs",
-    "Solutions Engineering & Coordination"
+    "Role-Based Enterprise Platforms"
   ];
   let roleIdx = 0;
   let charIdx = 0;
@@ -717,6 +729,81 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewProjectBtns = document.querySelectorAll('.view-project-btn');
 
   const projectDetails = {
+    eprojek360: {
+      tag: "Jabatan Pertanian Sarawak • 2026",
+      title: "eProjek360 — Integrated Project Management System",
+      html: `
+        <div style="margin-bottom: 20px;">
+          <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 16px; aspect-ratio: 16/9; object-fit: cover;">
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Platform Overview</h4>
+          <p style="margin-bottom: 14px;">Delivered a 14-module bilingual (English &amp; Malay) integrated project management platform engineered with <strong>React, Tailwind CSS, ASP.NET Core, PostgreSQL, and PostGIS</strong> to oversee a RM 5M, 50-hectare paddy pilot across 10 agricultural plots.</p>
+
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Key Engineering Highlights</h4>
+          <ul style="padding-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>5-Tier RBAC &amp; Digital Approvals:</strong> Multi-role governance workflows handling digital contractor claims, milestone approvals, and executive oversight.</li>
+            <li><strong>Interactive 2D &amp; 3D Geospatial Mapping:</strong> Built interactive 2D/3D site maps powered by <strong>Leaflet, Three.js, KML, and GeoJSON</strong> for parcel visualization across all 10 paddy plots.</li>
+            <li><strong>EVM Cost Tracking &amp; Field Reporting:</strong> Integrated Earned Value Management (EVM) cost analytics alongside geotagged GPS photo reporting for real-time site progress verification.</li>
+          </ul>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+            <span class="skill-mini-pill">✓ 14 Bilingual Modules</span>
+            <span class="skill-mini-pill">✓ RM 5M / 50-Hectare Pilot</span>
+            <span class="skill-mini-pill">✓ 2D/3D Leaflet &amp; Three.js GIS</span>
+            <span class="skill-mini-pill">✓ PostGIS + 5-Tier RBAC</span>
+          </div>
+        </div>
+      `
+    },
+    laut: {
+      tag: "Lembaga Sumber Air Terengganu • 2026",
+      title: "LAUT — Maritime Vessel Management & Licensing System",
+      html: `
+        <div style="margin-bottom: 20px;">
+          <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management and Licensing System" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 16px; aspect-ratio: 16/9; object-fit: cover;">
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Platform Overview</h4>
+          <p style="margin-bottom: 14px;">Developed an end-to-end 8-phase maritime web platform using <strong>React, Vite, and Tailwind CSS</strong> for Lembaga Sumber Air Terengganu, modernizing vessel registration, field inspections, navigation licensing, and digital payments.</p>
+
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Key Engineering Highlights</h4>
+          <ul style="padding-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>8-Phase Digital Lifecycle:</strong> Streamlined vessel registration, digital safety inspections, QR-verified navigation licensing (<strong>LNAV</strong>), and <strong>FPX</strong> payment workflows.</li>
+            <li><strong>Live Leaflet GIS &amp; Geofencing:</strong> Implemented live maritime vessel tracking on Leaflet maps with automated boundary geofencing alerts.</li>
+            <li><strong>Enforcement &amp; Executive Analytics:</strong> Built immutable enforcement audit trails, Role-Based Access Control (RBAC), and executive compliance dashboards.</li>
+          </ul>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+            <span class="skill-mini-pill">✓ 8-Phase Maritime Workflow</span>
+            <span class="skill-mini-pill">✓ QR-Verified LNAV Licensing</span>
+            <span class="skill-mini-pill">✓ Leaflet Geofencing Alerts</span>
+            <span class="skill-mini-pill">✓ FPX &amp; Enforcement Audit</span>
+          </div>
+        </div>
+      `
+    },
+    spin2: {
+      tag: "PDRM JSJN • 2026",
+      title: "SPIN 2.0 — Narcotics Intelligence & Case Management Portal",
+      html: `
+        <div style="margin-bottom: 20px;">
+          <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence and Case Management Portal" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 16px; aspect-ratio: 16/9; object-fit: cover;">
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Platform Overview</h4>
+          <p style="margin-bottom: 14px;">Engineered a comprehensive 25-module intelligence and case-management web prototype (<strong>React, Vite, Tailwind CSS</strong>) spanning executive analytics, intelligence surveillance, field enforcement, investigation, and court dossier workflows.</p>
+
+          <h4 style="color: var(--text-main); margin-bottom: 8px; font-size: 1.1rem;">Key Engineering Highlights</h4>
+          <ul style="padding-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>Geospatial Radar &amp; Link Analysis:</strong> Built interactive <strong>Leaflet</strong> geospatial radar views paired with visual syndicate link-analysis graphs to surface hidden operational networks.</li>
+            <li><strong>Built-in ChatSPIN AI Assistant:</strong> Integrated an in-portal conversational AI assistant for rapid case triage, briefing synthesis, and operational queries.</li>
+            <li><strong>Multi-Role Security &amp; Integrations:</strong> Designed strict Role-Based Access Control (RBAC) across 25 modules with simulated inter-agency data exchange workflows.</li>
+          </ul>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+            <span class="skill-mini-pill">✓ 25 Operational Modules</span>
+            <span class="skill-mini-pill">✓ Leaflet Geospatial Radar</span>
+            <span class="skill-mini-pill">✓ Syndicate Link-Analysis Graph</span>
+            <span class="skill-mini-pill">✓ ChatSPIN AI Assistant</span>
+          </div>
+        </div>
+      `
+    },
     esawah: {
       tag: "IoT Hardware & AI-Assisted PoC • Simple Advantage Sdn. Bhd.",
       title: "Smart Agriculture IoT Monitoring & PoC Prototyping",
