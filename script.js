@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateLanguageUI(lang) {
     document.documentElement.setAttribute('data-lang', lang);
-    
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (translations[lang] && translations[lang][key]) {
@@ -1036,7 +1036,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion) {
       v.pause();
     } else {
-      v.play().catch(() => {});
+      v.play().catch(() => { });
     }
   });
 
@@ -1290,7 +1290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mode 2: Smart Agriculture IoT Field Monitor + Live Sparkline
   const iotNodes = {
     north: { name: "Node A-01 (Paddy North)", moisture: 78, water: "14.5 cm", waterPct: 72, signal: "-76 dBm", sigPct: 88, battery: "94%", pts: [45, 38, 42, 26, 31, 20, 28, 18] },
-    gate:  { name: "Node B-02 (Irrigation Gate)", moisture: 84, water: "18.2 cm", waterPct: 86, signal: "-71 dBm", sigPct: 92, battery: "91%", pts: [36, 30, 24, 28, 18, 22, 16, 14] },
+    gate: { name: "Node B-02 (Irrigation Gate)", moisture: 84, water: "18.2 cm", waterPct: 86, signal: "-71 dBm", sigPct: 92, battery: "91%", pts: [36, 30, 24, 28, 18, 22, 16, 14] },
     south: { name: "Node C-03 (South Plot)", moisture: 63, water: "10.8 cm", waterPct: 54, signal: "-89 dBm", sigPct: 68, battery: "82%", pts: [56, 50, 58, 44, 48, 39, 46, 35] }
   };
 
@@ -1374,9 +1374,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const gisZones = {
     greentown: { title: "Greentown Zone", info: "42 records • High density • Route ETA 9 min" },
-    oldtown:   { title: "Ipoh Old Town", info: "27 premise records • REST API synced • ETA 6 min" },
-    canning:   { title: "Canning Garden", info: "19 field monitoring points • ETA 12 min" },
-    station:   { title: "MBI Dispatch Hub", info: "Route origin • Internal DB connected via REST API" }
+    oldtown: { title: "Ipoh Old Town", info: "27 premise records • REST API synced • ETA 6 min" },
+    canning: { title: "Canning Garden", info: "19 field monitoring points • ETA 12 min" },
+    station: { title: "MBI Dispatch Hub", info: "Route origin • Internal DB connected via REST API" }
   };
 
   if (toggleGisHeatmap && gisLayerHeatmap) {
@@ -1465,7 +1465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { group: 'Interactive Demos', icon: 'fa-solid fa-wand-magic-sparkles', label: 'Launch AI PoC Studio Demo', hint: 'Live Lab', run: () => { activateLabTab('poc'); location.hash = '#liveLab'; } },
     { group: 'Interactive Demos', icon: 'fa-solid fa-tower-broadcast', label: 'Launch Smart Agriculture IoT Monitor', hint: 'Live Lab', run: () => { activateLabTab('iot'); location.hash = '#liveLab'; } },
     { group: 'Interactive Demos', icon: 'fa-solid fa-map-location-dot', label: 'Launch MBI Geospatial Map Explorer', hint: 'Live Lab', run: () => { activateLabTab('gis'); location.hash = '#liveLab'; } },
-    { group: 'Quick Actions', icon: 'fa-solid fa-file-arrow-down', label: 'Download Latest Resume (PDF)', hint: 'PDF', run: () => { const a = document.createElement('a'); a.href = 'assets/resume.pdf'; a.download = 'Muhammad_Noor_Al-Amin_Resume.pdf'; a.click(); } },
+    { group: 'Quick Actions', icon: 'fa-solid fa-file-arrow-down', label: 'Download Latest Resume (PDF)', hint: 'PDF', run: () => { const a = document.createElement('a'); a.href = 'assets/resume.pdf?v=20261214'; a.download = 'Muhammad_Noor_Al-Amin_ATS_Resume.pdf'; a.click(); } },
     { group: 'Quick Actions', icon: 'fa-regular fa-copy', label: 'Copy Email (alaminakram21@gmail.com)', hint: 'Clipboard', run: () => copyTextWithFeedback('alaminakram21@gmail.com') },
     { group: 'Quick Actions', icon: 'fa-brands fa-whatsapp', label: 'Copy Phone (+60 11-2382 4021)', hint: 'Clipboard', run: () => copyTextWithFeedback('+60 11-2382 4021') },
     { group: 'Quick Actions', icon: 'fa-solid fa-circle-half-stroke', label: 'Toggle Dark / Light Theme', hint: 'Theme', run: () => themeToggleBtn && themeToggleBtn.click() },
@@ -1480,10 +1480,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const q = query.trim().toLowerCase();
     filteredCmds = q
       ? cmdActions.filter(item =>
-          item.label.toLowerCase().includes(q) ||
-          item.group.toLowerCase().includes(q) ||
-          item.hint.toLowerCase().includes(q)
-        )
+        item.label.toLowerCase().includes(q) ||
+        item.group.toLowerCase().includes(q) ||
+        item.hint.toLowerCase().includes(q)
+      )
       : cmdActions;
 
     cmdSelectedIdx = 0;
