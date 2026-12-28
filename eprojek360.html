@@ -17,7 +17,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="eprojek360.css?v=3">
+  <link rel="stylesheet" href="eprojek360.css?v=4">
 </head>
 
 <body>
@@ -130,16 +130,12 @@
           <div class="ep-card-head">
             <div>
               <h3 data-i18n="dash.scurveTitle">Project Progress S-Curve (Baseline vs Verified Actual vs Forecast)</h3>
-              <p data-i18n="dash.scurveSub">Hover or tap any month node to inspect weighted mockup progress percentages.</p>
+              <p data-i18n="dash.scurveSub">Hover any month to inspect Planned, Verified Actual, and Forecast progress.</p>
             </div>
             <span class="ep-chip green" id="epScurveReadout">M6: 64.5% (Plan 66.0%)</span>
           </div>
-          <div class="ep-chart-wrap" id="epScurveChart"></div>
-          <div class="ep-legend">
-            <span><i class="dot sky"></i> <span data-i18n="dash.legPlan">Planned (Baseline)</span></span>
-            <span><i class="dot emerald"></i> <span data-i18n="dash.legAct">Verified Actual</span></span>
-            <span><i class="dot amber"></i> <span data-i18n="dash.legFore">Forecast</span></span>
-            <span><i class="dot slate"></i> <span data-i18n="dash.legCur">Current Reporting Month</span></span>
+          <div class="ep-chart-canvas-box ep-h-scurve">
+            <canvas id="epScurveCanvas" aria-label="Project Progress S-Curve"></canvas>
           </div>
         </article>
 
@@ -171,55 +167,53 @@
         </div>
 
         <div class="ep-charts-grid">
-          <!-- Chart A: BQ Budget vs Actual Invoice + Remaining PO (from CostProcurementPage.jsx) -->
-          <article class="ep-card">
+          <!-- Chart A: BQ Budget vs Actual Invoice + Remaining PO -->
+          <article class="ep-card ep-chart-card">
             <div class="ep-card-head">
               <div>
-                <h3 data-i18n="gr.bqTitle">BQ Budget vs Actual Invoice &amp; Open PO (RM '000)</h3>
-                <p data-i18n="gr.bqSub">Stacked Actual Invoice + Open PO compared against BQ budget ceiling.</p>
+                <h3 data-i18n="gr.bqTitle">BQ Budget vs Actual Invoice &amp; Open PO</h3>
+                <p data-i18n="gr.bqSub">Stacked Certified Invoice + Open PO against BQ budget (RM '000).</p>
               </div>
+              <span class="ep-chip slate">RM 5,000k Cap</span>
             </div>
-            <div class="ep-chart-wrap" id="epBqChart"></div>
-            <div class="ep-legend">
-              <span><i class="dot muted"></i> <span data-i18n="gr.legBq">BQ Budget</span></span>
-              <span><i class="dot emerald"></i> <span data-i18n="gr.legInv">Actual Invoice</span></span>
-              <span><i class="dot sky"></i> <span data-i18n="gr.legPo">Open PO Committed</span></span>
+            <div class="ep-chart-canvas-box">
+              <canvas id="epBqCanvas" aria-label="BQ Budget vs Actual Invoice and Open PO"></canvas>
             </div>
           </article>
 
-          <!-- Chart B: Monthly Cashflow Forecast vs Drawdown (from CostProcurementPage.jsx) -->
-          <article class="ep-card">
+          <!-- Chart B: Cumulative Cashflow Forecast vs Drawdown -->
+          <article class="ep-card ep-chart-card">
             <div class="ep-card-head">
               <div>
-                <h3 data-i18n="gr.cfTitle">Cumulative Cashflow Curve (Planned vs Certified Drawdown)</h3>
-                <p data-i18n="gr.cfSub">12-month mockup financial drawdown trajectory (RM Millions).</p>
+                <h3 data-i18n="gr.cfTitle">Cumulative Cashflow Curve</h3>
+                <p data-i18n="gr.cfSub">12-month planned cashflow vs certified drawdown (RM Millions).</p>
               </div>
-              <span class="ep-chip slate" id="epCashflowReadout">RM 3.13M</span>
+              <span class="ep-chip teal" id="epCashflowReadout">RM 3.13M / 5.00M</span>
             </div>
-            <div class="ep-chart-wrap" id="epCashflowChart"></div>
-            <div class="ep-legend">
-              <span><i class="dot sky"></i> <span data-i18n="gr.legCfPlan">Planned Cashflow</span></span>
-              <span><i class="dot teal"></i> <span data-i18n="gr.legCfAct">Certified Drawdown</span></span>
+            <div class="ep-chart-canvas-box">
+              <canvas id="epCashflowCanvas" aria-label="Cumulative Cashflow Curve"></canvas>
             </div>
           </article>
 
-          <!-- Chart C: Resource & Machinery Utilization with 90% Limit (from ResourcesPage.jsx) -->
-          <article class="ep-card">
+          <!-- Chart C: Resource & Machinery Utilization with 90% Limit -->
+          <article class="ep-card ep-chart-card">
             <div class="ep-card-head">
               <div>
-                <h3 data-i18n="gr.resTitle">Fleet &amp; Crew Capacity Utilization (90% Overload Threshold)</h3>
-                <p data-i18n="gr.resSub">Highlights machinery and teams crossing the 90% capacity warning line.</p>
+                <h3 data-i18n="gr.resTitle">Fleet &amp; Crew Capacity Utilization</h3>
+                <p data-i18n="gr.resSub">Machinery &amp; teams monitored against the 90% overload threshold.</p>
               </div>
               <span class="ep-chip amber" data-i18n="gr.limitBadge">90% Limit Line</span>
             </div>
-            <div class="ep-chart-wrap" id="epCapacityChart"></div>
+            <div class="ep-chart-canvas-box">
+              <canvas id="epCapacityCanvas" aria-label="Fleet and Crew Capacity Utilization"></canvas>
+            </div>
           </article>
 
           <!-- Chart D: Compact WBS & CPM Gantt Snapshot -->
-          <article class="ep-card">
+          <article class="ep-card ep-chart-card">
             <div class="ep-card-head">
               <div>
-                <h3 data-i18n="gr.ganttTitle">WBS Schedule &amp; Critical Path (CPM) Snapshot</h3>
+                <h3 data-i18n="gr.ganttTitle">WBS Schedule &amp; Critical Path (CPM)</h3>
                 <p data-i18n="gr.ganttSub">12-month baseline (ΣW = 100.0%) with Baseline &amp; CPM toggles.</p>
               </div>
               <div class="ep-inline-controls">
@@ -353,9 +347,10 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="eprojek360.js?v=3"></script>
+  <script src="eprojek360.js?v=4"></script>
 </body>
 
 </html>

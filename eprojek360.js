@@ -48,19 +48,19 @@
       'dash.btnCpm': 'CPM Only',
       'gr.kicker': '02 • FINANCIAL, SCHEDULE & CAPACITY GRAPHS',
       'gr.title': 'BQ Budget vs PO/Invoice, Monthly Cashflow & Resource Capacity',
-      'gr.bqTitle': "BQ Budget vs Actual Invoice & Open PO (RM '000)",
-      'gr.bqSub': 'Stacked Actual Invoice + Open PO compared against BQ budget ceiling.',
+      'gr.bqTitle': 'BQ Budget vs Actual Invoice & Open PO',
+      'gr.bqSub': "Stacked Certified Invoice + Open PO against BQ budget (RM '000).",
       'gr.legBq': 'BQ Budget',
       'gr.legInv': 'Actual Invoice',
       'gr.legPo': 'Open PO Committed',
-      'gr.cfTitle': 'Cumulative Cashflow Curve (Planned vs Certified Drawdown)',
-      'gr.cfSub': '12-month mockup financial drawdown trajectory (RM Millions).',
+      'gr.cfTitle': 'Cumulative Cashflow Curve',
+      'gr.cfSub': '12-month planned cashflow vs certified drawdown (RM Millions).',
       'gr.legCfPlan': 'Planned Cashflow',
       'gr.legCfAct': 'Certified Drawdown',
-      'gr.resTitle': 'Fleet & Crew Capacity Utilization (90% Overload Threshold)',
-      'gr.resSub': 'Highlights machinery and teams crossing the 90% capacity warning line.',
+      'gr.resTitle': 'Fleet & Crew Capacity Utilization',
+      'gr.resSub': 'Machinery & teams monitored against the 90% overload threshold.',
       'gr.limitBadge': '90% Limit Line',
-      'gr.ganttTitle': 'WBS Schedule & Critical Path (CPM) Snapshot',
+      'gr.ganttTitle': 'WBS Schedule & Critical Path (CPM)',
       'gr.ganttSub': '12-month baseline (ΣW = 100.0%) with Baseline & CPM toggles.',
       'map.kicker': '03 • INTERACTIVE 2D / 3D EARTH & TERRAIN GIS MAP (MOCKUP)',
       'map.title': 'Split 2D Earth Map & 3D Extruded Terrain Model (50 Ha)',
@@ -132,19 +132,19 @@
       'dash.btnCpm': 'CPM Sahaja',
       'gr.kicker': '02 • GRAF KEWANGAN, JADUAL & KAPASITI',
       'gr.title': 'Bajet BQ vs PO/Invois, Aliran Tunai & Kapasiti Sumber',
-      'gr.bqTitle': "Bajet BQ vs Invois Sebenar & PO Aktif (RM '000)",
-      'gr.bqSub': 'Invois sebenar + baki PO berbanding had bajet setiap item BQ.',
+      'gr.bqTitle': 'Bajet BQ vs Invois Sebenar & PO Aktif',
+      'gr.bqSub': "Invois disahkan + PO aktif berbanding bajet BQ (RM '000).",
       'gr.legBq': 'Bajet BQ',
       'gr.legInv': 'Invois Sebenar',
       'gr.legPo': 'Komitmen PO Aktif',
-      'gr.cfTitle': 'Keluk Aliran Tunai Kumulatif (Dirancang vs Tuntutan Sah)',
-      'gr.cfSub': 'Unjuran aliran tunai mockup 12 bulan (RM Juta).',
+      'gr.cfTitle': 'Keluk Aliran Tunai Kumulatif',
+      'gr.cfSub': 'Aliran tunai dirancang vs tuntutan disahkan 12 bulan (RM Juta).',
       'gr.legCfPlan': 'Aliran Tunai Dirancang',
       'gr.legCfAct': 'Tuntutan Disahkan',
-      'gr.resTitle': 'Penggunaan Kapasiti Jentera & Pasukan (Had 90%)',
-      'gr.resSub': 'Menyerlahkan jentera dan pasukan yang melebihi ambang kapasiti 90%.',
+      'gr.resTitle': 'Penggunaan Kapasiti Jentera & Pasukan',
+      'gr.resSub': 'Pemantauan kapasiti jentera & pasukan terhadap ambang had 90%.',
       'gr.limitBadge': 'Garis Had 90%',
-      'gr.ganttTitle': 'Ringkasan Jadual WBS & Laluan Kritikal (CPM)',
+      'gr.ganttTitle': 'Jadual WBS & Laluan Kritikal (CPM)',
       'gr.ganttSub': 'Garis masa 12 bulan (ΣW = 100.0%) dengan togol Baseline & CPM.',
       'map.kicker': '03 • PETA BUMI & RUPA BUMI GIS 2D / 3D INTERAKTIF (MOCKUP)',
       'map.title': 'Dwi-Paparan Peta Bumi 2D & Model Tapak 3D (50 Hektar)',
@@ -554,55 +554,10 @@
       `;
     }
 
-    // S-Curve Chart
-    const scurveEl = document.getElementById('epScurveChart');
+    // S-Curve Chart (Chart.js 4 — smooth spline, crisp crosshair tooltips, vertical Current Month marker)
     const readout = document.getElementById('epScurveReadout');
     if (readout) readout.textContent = `${s.monthLabel}: ${s.actual.toFixed(1)}% (Plan ${s.planned.toFixed(1)}%)`;
-
-    if (scurveEl) {
-      const W = 1040, H = 265, padL = 42, padR = 20, padT = 26, padB = 28;
-      const xAt = (i) => padL + (i / 11) * (W - padL - padR);
-      const yAt = (v) => padT + (1 - v / 100) * (H - padT - padB);
-      const pts = (arr) => arr.map((v, i) => (v == null ? null : `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`)).filter(Boolean).join(' ');
-
-      const forecast = PLANNED_SERIES.map((pv, i) => {
-        if (i < s.monthIdx) return null;
-        if (i === s.monthIdx) return s.actual;
-        const frac = (i - s.monthIdx) / Math.max(1, 11 - s.monthIdx);
-        return Math.min(100, +(pv - (s.planned - s.actual) * (1 - frac)).toFixed(1));
-      });
-
-      const curX = xAt(s.monthIdx);
-      scurveEl.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          ${[0, 25, 50, 75, 100].map((tk) => `
-            <line x1="${padL}" y1="${yAt(tk)}" x2="${W - padR}" y2="${yAt(tk)}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-            <text x="${padL - 8}" y="${yAt(tk) + 4}" text-anchor="end" font-size="11" fill="#64748b">${tk}%</text>
-          `).join('')}
-          ${PLANNED_SERIES.map((_, i) => `
-            <text x="${xAt(i)}" y="${H - 7}" text-anchor="middle" font-size="11" fill="#64748b">M${i + 1}</text>
-          `).join('')}
-          <line x1="${curX}" y1="${padT - 4}" x2="${curX}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="${curX}" y="${padT - 9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${state.lang === 'bm' ? `Semasa (${s.monthLabel})` : `Current (${s.monthLabel})`}</text>
-          <polyline fill="none" stroke="#0284c7" stroke-width="2.6" points="${pts(PLANNED_SERIES)}"/>
-          <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 4" points="${pts(forecast)}"/>
-          <polyline fill="none" stroke="#10b981" stroke-width="3.5" points="${pts(s.actualSeries)}"/>
-          ${PLANNED_SERIES.map((v, i) => `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3.2" fill="#0284c7"/>`).join('')}
-          ${s.actualSeries.map((v, i) => `
-            <circle class="ep-curve-node" data-m="M${i + 1}" data-val="${v}" data-plan="${PLANNED_SERIES[i]}"
-              cx="${xAt(i)}" cy="${yAt(v)}" r="5.2" fill="#10b981" stroke="#ffffff" stroke-width="2" style="cursor:pointer;"/>
-          `).join('')}
-        </svg>
-      `;
-
-      scurveEl.querySelectorAll('.ep-curve-node').forEach((n) => {
-        const update = () => {
-          if (readout) readout.textContent = `${n.dataset.m}: ${n.dataset.val}% (Plan ${n.dataset.plan}%)`;
-        };
-        n.addEventListener('mouseenter', update);
-        n.addEventListener('click', update);
-      });
-    }
+    renderSCurveChart(s, readout);
 
     // 10-Plot Budget Tracker
     const summaryLine = document.getElementById('epPlotsSummaryLine');
@@ -661,134 +616,479 @@
     }
   }
 
-  /* ==================== 2. ANALYTICS GRAPHS SUITE ==================== */
+  /* ==================== 2. COMMERCIAL CHART.JS ANALYTICS SUITE ==================== */
+  const chartInstances = {};
+  const MONTHS_12 = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'];
+  const CHART_FONT = "'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif";
+
+  function destroyChart(key) {
+    if (chartInstances[key]) {
+      chartInstances[key].destroy();
+      delete chartInstances[key];
+    }
+  }
+
+  function renderSCurveChart(s, readout) {
+    const canvas = document.getElementById('epScurveCanvas');
+    if (!canvas || typeof window.Chart === 'undefined') return;
+    destroyChart('scurve');
+
+    const ctx = canvas.getContext('2d');
+    const actualGrad = ctx.createLinearGradient(0, 0, 0, 260);
+    actualGrad.addColorStop(0, 'rgba(16, 185, 129, 0.20)');
+    actualGrad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+    const actualPadded = MONTHS_12.map((_, i) => (i < s.actualSeries.length ? s.actualSeries[i] : null));
+    const forecastSeries = PLANNED_SERIES.map((pv, i) => {
+      if (i < s.monthIdx) return null;
+      if (i === s.monthIdx) return s.actual;
+      const frac = (i - s.monthIdx) / Math.max(1, 11 - s.monthIdx);
+      return Math.min(100, +(pv - (s.planned - s.actual) * (1 - frac)).toFixed(1));
+    });
+
+    const currentMonthPlugin = {
+      id: 'currentMonthMarker',
+      afterDatasetsDraw(chart) {
+        const { ctx: c, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const x = scales.x.getPixelForValue(s.monthIdx);
+        c.save();
+        c.beginPath();
+        c.setLineDash([5, 4]);
+        c.strokeStyle = '#94a3b8';
+        c.lineWidth = 1.5;
+        c.moveTo(x, chartArea.top);
+        c.lineTo(x, chartArea.bottom);
+        c.stroke();
+        c.setLineDash([]);
+
+        const lbl = state.lang === 'bm' ? `Semasa (${s.monthLabel})` : `Current (${s.monthLabel})`;
+        c.font = `700 10.5px ${CHART_FONT}`;
+        const tw = c.measureText(lbl).width + 14;
+        const bx = Math.min(Math.max(chartArea.left, x - tw / 2), chartArea.right - tw);
+        const by = chartArea.top + 4;
+        c.fillStyle = '#f1f5f9';
+        c.strokeStyle = '#cbd5e1';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.roundRect(bx, by, tw, 20, 6);
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#334155';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(lbl, bx + tw / 2, by + 10);
+        c.restore();
+      },
+    };
+
+    chartInstances.scurve = new window.Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: MONTHS_12,
+        datasets: [
+          {
+            label: state.lang === 'bm' ? 'Dirancang (Baseline)' : 'Planned (Baseline)',
+            data: PLANNED_SERIES,
+            borderColor: '#0284c7',
+            backgroundColor: '#0284c7',
+            borderWidth: 2.2,
+            tension: 0.34,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+          },
+          {
+            label: state.lang === 'bm' ? 'Sebenar Disahkan' : 'Verified Actual',
+            data: actualPadded,
+            borderColor: '#10b981',
+            backgroundColor: actualGrad,
+            fill: true,
+            borderWidth: 3.2,
+            tension: 0.34,
+            pointRadius: 4.2,
+            pointBackgroundColor: '#10b981',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 1.8,
+            pointHoverRadius: 6,
+            spanGaps: false,
+          },
+          {
+            label: state.lang === 'bm' ? 'Ramalan' : 'Forecast',
+            data: forecastSeries,
+            borderColor: '#f59e0b',
+            backgroundColor: '#f59e0b',
+            borderWidth: 2.2,
+            borderDash: [6, 4],
+            tension: 0.34,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            spanGaps: false,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        onHover: (_, elements) => {
+          if (readout && elements.length > 0) {
+            const i = elements[0].index;
+            const act = actualPadded[i];
+            const valTxt = act != null ? `${act}%` : `${forecastSeries[i]}% est`;
+            readout.textContent = `${MONTHS_12[i]}: ${valTxt} (Plan ${PLANNED_SERIES[i]}%)`;
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { usePointStyle: true, boxWidth: 8, padding: 16, font: { family: CHART_FONT, size: 12, weight: '600' }, color: '#475569' },
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: CHART_FONT, size: 12, weight: '700' },
+            bodyFont: { family: CHART_FONT, size: 12 },
+            padding: 10,
+            cornerRadius: 9,
+            callbacks: { label: (c) => (c.parsed.y != null ? ` ${c.dataset.label}: ${c.parsed.y}%` : '') },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: CHART_FONT, size: 11, weight: '600' }, color: '#64748b' },
+          },
+          y: {
+            min: 0,
+            max: 100,
+            ticks: { stepSize: 25, callback: (v) => `${v}%`, font: { family: CHART_FONT, size: 11 }, color: '#64748b' },
+            grid: { color: '#f1f5f9' },
+            border: { display: false },
+          },
+        },
+      },
+      plugins: [currentMonthPlugin],
+    });
+  }
+
   function renderGraphs() {
     const s = SCENARIOS[state.scenario];
     const evmBadge = document.getElementById('epEvmBadge');
     if (evmBadge) evmBadge.textContent = `CPI ${s.cpi.toFixed(2)} • SPI ${s.spi.toFixed(2)}`;
 
-    const bqEl = document.getElementById('epBqChart');
-    if (bqEl) {
-      const W = 540, H = 225, padL = 44, padR = 14, padT = 14, padB = 30;
-      const maxK = 1600;
-      const yAt = (v) => padT + (1 - v / maxK) * (H - padT - padB);
-      const slotW = (W - padL - padR) / WBS_BASE.length;
-      bqEl.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          ${[0, 400, 800, 1200, 1600].map((tk) => `
-            <line x1="${padL}" y1="${yAt(tk)}" x2="${W - padR}" y2="${yAt(tk)}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-            <text x="${padL - 7}" y="${yAt(tk) + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${tk === 0 ? '0' : (tk / 1000).toFixed(1) + 'M'}</text>
-          `).join('')}
-          ${WBS_BASE.map((w, i) => {
-            const cx = padL + i * slotW + slotW / 2;
-            const bw = 20;
-            const inv = s.bqInvK[i];
-            const po = s.bqPoOpenK[i];
-            const y0 = yAt(0);
-            const hBud = y0 - yAt(w.budgetK);
-            const hInv = y0 - yAt(inv);
-            const hPo  = yAt(inv) - yAt(inv + po);
-            return `
-              <g>
-                <rect x="${cx - bw - 2}" y="${yAt(w.budgetK)}" width="${bw}" height="${hBud}" rx="4" fill="#cbd5e1"/>
-                <rect x="${cx + 2}" y="${yAt(inv)}" width="${bw}" height="${hInv}" rx="3" fill="#10b981"/>
-                ${po > 0 ? `<rect x="${cx + 2}" y="${yAt(inv + po)}" width="${bw}" height="${Math.max(2, hPo)}" rx="3" fill="#38bdf8"/>` : ''}
-                <text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${w.code}</text>
-                <title>${pick(w.name)} — Budget RM ${w.budgetK}k | Invoice RM ${inv}k | Open PO RM ${po}k</title>
-              </g>
-            `;
-          }).join('')}
-        </svg>
-      `;
-    }
-
-    const cfEl = document.getElementById('epCashflowChart');
     const cfReadout = document.getElementById('epCashflowReadout');
     const latestCf = s.cashflowAct[s.cashflowAct.length - 1];
     if (cfReadout) cfReadout.textContent = `RM ${latestCf.toFixed(2)}M / 5.00M`;
-    if (cfEl) {
-      const W = 540, H = 225, padL = 44, padR = 14, padT = 16, padB = 28;
-      const xAt = (i) => padL + (i / 11) * (W - padL - padR);
-      const yAt = (v) => padT + (1 - v / 5.2) * (H - padT - padB);
-      const pts = (arr) => arr.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-      const area = `M ${xAt(0)},${yAt(0)} ` + s.cashflowAct.map((v, i) => `L ${xAt(i)},${yAt(v)}`).join(' ') + ` L ${xAt(s.cashflowAct.length - 1)},${yAt(0)} Z`;
 
-      cfEl.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          <defs>
-            <linearGradient id="epCfFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
-            </linearGradient>
-          </defs>
-          ${[0, 1.25, 2.5, 3.75, 5].map((tk) => `
-            <line x1="${padL}" y1="${yAt(tk)}" x2="${W - padR}" y2="${yAt(tk)}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-            <text x="${padL - 7}" y="${yAt(tk) + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${tk.toFixed(1)}M</text>
-          `).join('')}
-          ${CASHFLOW_PLAN.map((_, i) => `<text x="${xAt(i)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748b">M${i + 1}</text>`).join('')}
-          <path d="${area}" fill="url(#epCfFill)"/>
-          <polyline fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4" points="${pts(CASHFLOW_PLAN)}"/>
-          <polyline fill="none" stroke="#0d9488" stroke-width="3" points="${pts(s.cashflowAct)}"/>
-          ${s.cashflowAct.map((v, i) => `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="4" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>`).join('')}
-        </svg>
-      `;
+    if (typeof window.Chart !== 'undefined') {
+      // Chart A: BQ Budget vs Stacked (Actual Invoice + Open PO) in RM '000
+      const bqCanvas = document.getElementById('epBqCanvas');
+      if (bqCanvas) {
+        destroyChart('bq');
+        chartInstances.bq = new window.Chart(bqCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: WBS_BASE.map((w) => w.code),
+            datasets: [
+              {
+                label: state.lang === 'bm' ? 'Bajet BQ' : 'BQ Budget',
+                data: WBS_BASE.map((w) => w.budgetK),
+                backgroundColor: '#cbd5e1',
+                borderRadius: { topLeft: 5, topRight: 5 },
+                borderSkipped: 'bottom',
+                stack: 'budget',
+                barPercentage: 0.72,
+                categoryPercentage: 0.66,
+              },
+              {
+                label: state.lang === 'bm' ? 'Invois Sebenar' : 'Actual Invoice',
+                data: s.bqInvK,
+                backgroundColor: '#10b981',
+                borderRadius: (ctx) => (s.bqPoOpenK[ctx.dataIndex] > 0 ? 0 : { topLeft: 5, topRight: 5 }),
+                borderSkipped: 'bottom',
+                stack: 'spend',
+                barPercentage: 0.72,
+                categoryPercentage: 0.66,
+              },
+              {
+                label: state.lang === 'bm' ? 'Komitmen PO Aktif' : 'Open PO Committed',
+                data: s.bqPoOpenK,
+                backgroundColor: '#38bdf8',
+                borderRadius: { topLeft: 5, topRight: 5 },
+                borderSkipped: 'bottom',
+                stack: 'spend',
+                barPercentage: 0.72,
+                categoryPercentage: 0.66,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, boxWidth: 8, padding: 14, font: { family: CHART_FONT, size: 11.5, weight: '600' }, color: '#475569' },
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                cornerRadius: 9,
+                titleFont: { family: CHART_FONT, size: 12, weight: '700' },
+                bodyFont: { family: CHART_FONT, size: 11.5 },
+                callbacks: {
+                  title: (items) => {
+                    const w = WBS_BASE[items[0].dataIndex];
+                    return `${w.code} — ${pick(w.name)}`;
+                  },
+                  label: (c) => ` ${c.dataset.label}: RM ${c.parsed.y.toLocaleString()}k`,
+                },
+              },
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { font: { family: CHART_FONT, size: 11, weight: '600' }, color: '#475569' },
+              },
+              y: {
+                stacked: true,
+                min: 0,
+                max: 1600,
+                ticks: { stepSize: 400, callback: (v) => (v === 0 ? '0' : `${v.toLocaleString()}k`), font: { family: CHART_FONT, size: 10.5 }, color: '#64748b' },
+                grid: { color: '#f1f5f9' },
+                border: { display: false },
+              },
+            },
+          },
+        });
+      }
+
+      // Chart B: Cumulative Cashflow Curve (Clean 0M..5M integer ticks + smooth spline)
+      const cfCanvas = document.getElementById('epCashflowCanvas');
+      if (cfCanvas) {
+        destroyChart('cashflow');
+        const cctx = cfCanvas.getContext('2d');
+        const cfGrad = cctx.createLinearGradient(0, 0, 0, 230);
+        cfGrad.addColorStop(0, 'rgba(13, 148, 136, 0.26)');
+        cfGrad.addColorStop(1, 'rgba(13, 148, 136, 0.01)');
+
+        const cfActPadded = MONTHS_12.map((_, i) => (i < s.cashflowAct.length ? s.cashflowAct[i] : null));
+
+        chartInstances.cashflow = new window.Chart(cctx, {
+          type: 'line',
+          data: {
+            labels: MONTHS_12,
+            datasets: [
+              {
+                label: state.lang === 'bm' ? 'Aliran Tunai Dirancang' : 'Planned Cashflow',
+                data: CASHFLOW_PLAN,
+                borderColor: '#0284c7',
+                backgroundColor: '#0284c7',
+                borderWidth: 2,
+                borderDash: [5, 4],
+                tension: 0.35,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+              },
+              {
+                label: state.lang === 'bm' ? 'Tuntutan Disahkan' : 'Certified Drawdown',
+                data: cfActPadded,
+                borderColor: '#0d9488',
+                backgroundColor: cfGrad,
+                fill: true,
+                borderWidth: 3,
+                tension: 0.35,
+                pointRadius: 3.8,
+                pointBackgroundColor: '#0d9488',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 1.6,
+                pointHoverRadius: 5.5,
+                spanGaps: false,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, boxWidth: 8, padding: 14, font: { family: CHART_FONT, size: 11.5, weight: '600' }, color: '#475569' },
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                cornerRadius: 9,
+                callbacks: { label: (c) => (c.parsed.y != null ? ` ${c.dataset.label}: RM ${c.parsed.y.toFixed(2)}M` : '') },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: CHART_FONT, size: 10.5, weight: '600' }, color: '#64748b' },
+              },
+              y: {
+                min: 0,
+                max: 5,
+                ticks: { stepSize: 1, callback: (v) => `RM ${v}M`, font: { family: CHART_FONT, size: 10.5 }, color: '#64748b' },
+                grid: { color: '#f1f5f9' },
+                border: { display: false },
+              },
+            },
+          },
+        });
+      }
+
+      // Chart C: Fleet & Crew Capacity Utilization (Inside-bar white % labels + crisp 90% Limit line)
+      const capCanvas = document.getElementById('epCapacityCanvas');
+      if (capCanvas) {
+        destroyChart('capacity');
+        const limitPlugin = {
+          id: 'capacityLimitAndLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx: c, chartArea, scales } = chart;
+            if (!chartArea || !scales.y) return;
+            const meta = chart.getDatasetMeta(0);
+
+            // 1. Crisp white value labels INSIDE each bar (never collides with 90% dashed line!)
+            c.save();
+            c.font = `700 11px ${CHART_FONT}`;
+            c.textAlign = 'center';
+            c.textBaseline = 'top';
+            meta.data.forEach((bar, idx) => {
+              const val = s.capacity[idx];
+              const barH = bar.base - bar.y;
+              if (barH >= 24) {
+                c.fillStyle = '#ffffff';
+                c.fillText(`${val}%`, bar.x, bar.y + 7);
+              }
+            });
+
+            // 2. Crisp 90% Overload Threshold Line + right-aligned pill badge
+            const y90 = scales.y.getPixelForValue(90);
+            c.beginPath();
+            c.setLineDash([6, 4]);
+            c.strokeStyle = '#e11d48';
+            c.lineWidth = 1.8;
+            c.moveTo(chartArea.left, y90);
+            c.lineTo(chartArea.right, y90);
+            c.stroke();
+            c.setLineDash([]);
+
+            const pillTxt = state.lang === 'bm' ? 'Had 90%' : '90% Limit';
+            c.font = `700 10px ${CHART_FONT}`;
+            const pw = c.measureText(pillTxt).width + 12;
+            const px = chartArea.right - pw - 2;
+            const py = y90 - 21;
+            c.fillStyle = '#fff1f2';
+            c.strokeStyle = '#fda4af';
+            c.lineWidth = 1;
+            c.beginPath();
+            c.roundRect(px, py, pw, 17, 5);
+            c.fill();
+            c.stroke();
+            c.fillStyle = '#be123c';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(pillTxt, px + pw / 2, py + 8.5);
+            c.restore();
+          },
+        };
+
+        chartInstances.capacity = new window.Chart(capCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: RESOURCES_LABELS.map((r) => pick(r)),
+            datasets: [
+              {
+                label: state.lang === 'bm' ? 'Penggunaan Kapasiti' : 'Utilization',
+                data: s.capacity,
+                backgroundColor: s.capacity.map((v) => (v >= 90 ? '#f59e0b' : '#10b981')),
+                hoverBackgroundColor: s.capacity.map((v) => (v >= 90 ? '#d97706' : '#059669')),
+                borderRadius: { topLeft: 6, topRight: 6 },
+                borderSkipped: 'bottom',
+                barPercentage: 0.62,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                cornerRadius: 9,
+                callbacks: {
+                  label: (c) => {
+                    const v = c.parsed.y;
+                    const flag = v >= 90 ? (state.lang === 'bm' ? ' — Melebihi Had 90%' : ' — Over 90% Limit') : (state.lang === 'bm' ? ' — Normal' : ' — Optimal');
+                    return ` ${v}%${flag}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: CHART_FONT, size: 10.5, weight: '600' }, color: '#475569' },
+              },
+              y: {
+                min: 0,
+                max: 110,
+                ticks: {
+                  stepSize: 25,
+                  callback: (v) => (v <= 100 ? `${v}%` : ''),
+                  font: { family: CHART_FONT, size: 10.5 },
+                  color: '#64748b',
+                },
+                grid: { color: '#f1f5f9' },
+                border: { display: false },
+              },
+            },
+          },
+          plugins: [limitPlugin],
+        });
+      }
     }
 
-    const capEl = document.getElementById('epCapacityChart');
-    if (capEl) {
-      const W = 540, H = 225, padL = 38, padR = 14, padT = 18, padB = 34;
-      const yAt = (v) => padT + (1 - v / 110) * (H - padT - padB);
-      const slotW = (W - padL - padR) / RESOURCES_LABELS.length;
-      const y90 = yAt(90);
-
-      capEl.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          ${[0, 25, 50, 75, 100].map((tk) => `
-            <line x1="${padL}" y1="${yAt(tk)}" x2="${W - padR}" y2="${yAt(tk)}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-            <text x="${padL - 7}" y="${yAt(tk) + 4}" text-anchor="end" font-size="9.5" fill="#64748b">${tk}%</text>
-          `).join('')}
-          ${RESOURCES_LABELS.map((r, i) => {
-            const val = s.capacity[i];
-            const over = val >= 90;
-            const cx = padL + i * slotW + slotW / 2;
-            const bw = 34;
-            const hBar = yAt(0) - yAt(val);
-            return `
-              <g>
-                <rect x="${cx - bw / 2}" y="${yAt(val)}" width="${bw}" height="${hBar}" rx="5" fill="${over ? '#f59e0b' : '#10b981'}"/>
-                <text x="${cx}" y="${yAt(val) - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${over ? '#b45309' : '#047857'}">${val}%</text>
-                <text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">${pick(r)}</text>
-              </g>
-            `;
-          }).join('')}
-          <line x1="${padL}" y1="${y90}" x2="${W - padR}" y2="${y90}" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <text x="${W - padR - 4}" y="${y90 - 5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#e11d48">90% Limit</text>
-        </svg>
-      `;
-    }
-
+    // Chart D: Clean WBS & CPM Gantt with M1–M12 Ruler, Unclipped CPM Tags & Zero-Dot Fix
     const ganttEl = document.getElementById('epGanttList');
     if (ganttEl) {
-      ganttEl.innerHTML = WBS_BASE.map((w, i) => {
-        const pct = s.wbsActual[i];
-        const left = ((w.start - 1) / 12) * 100;
-        const width = (w.dur / 12) * 100;
-        const dim = state.highlightCpm && !w.cpm;
-        return `
-          <div class="ep-gantt-row ${dim ? 'is-dim' : ''}">
-            <div class="ep-gantt-meta">
-              <span class="ep-gantt-code">${w.wbs}</span>
-              <span>${pick(w.name)}</span>
-              ${w.cpm ? '<span class="ep-cpm-tag">CPM</span>' : ''}
+      const ruler = `
+        <div class="ep-gantt-ruler">
+          <span class="ep-gantt-ruler-lbl">${state.lang === 'bm' ? 'Pakej Kerja (WBS)' : 'Work Package (WBS)'}</span>
+          <div class="ep-gantt-months">${MONTHS_12.map((m) => `<span>${m}</span>`).join('')}</div>
+          <span class="ep-gantt-ruler-lbl" style="text-align:right;">%</span>
+        </div>
+      `;
+
+      ganttEl.innerHTML =
+        ruler +
+        WBS_BASE.map((w, i) => {
+          const pct = s.wbsActual[i];
+          const left = ((w.start - 1) / 12) * 100;
+          const width = (w.dur / 12) * 100;
+          const fillWidth = pct > 0 ? Math.max(3.5, width * (pct / 100)) : 0;
+          const dim = state.highlightCpm && !w.cpm;
+          return `
+            <div class="ep-gantt-row ${dim ? 'is-dim' : ''}" title="WBS ${w.wbs} · ${pick(w.name)} (M${w.start}–M${w.start + w.dur - 1}) · ${pct}%">
+              <div class="ep-gantt-meta">
+                <span class="ep-gantt-code">${w.wbs}</span>
+                <span class="ep-gantt-name">${pick(w.name)}</span>
+                ${w.cpm ? '<span class="ep-cpm-tag">CPM</span>' : ''}
+              </div>
+              <div class="ep-gantt-track">
+                ${state.showBaseline ? `<div class="ep-gantt-base" style="left:${left}%;width:${width}%;"></div>` : ''}
+                ${fillWidth > 0 ? `<div class="ep-gantt-fill ${w.cpm ? 'cpm' : ''}" style="left:${left}%;width:${fillWidth}%;"></div>` : ''}
+              </div>
+              <strong style="text-align:right;font-variant-numeric:tabular-nums;color:${pct === 0 ? '#94a3b8' : '#0f172a'};">${pct}%</strong>
             </div>
-            <div class="ep-gantt-track">
-              ${state.showBaseline ? `<div class="ep-gantt-base" style="left:${left}%;width:${width}%;"></div>` : ''}
-              <div class="ep-gantt-fill ${w.cpm ? 'cpm' : ''}" style="left:${left}%;width:${Math.max(3, width * (pct / 100 || 0.08))}%;"></div>
-            </div>
-            <strong style="text-align:right;font-variant-numeric:tabular-nums;">${pct}%</strong>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
     }
   }
 
