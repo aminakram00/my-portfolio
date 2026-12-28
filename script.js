@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.title": "systems & apps i've built.",
       "proj.lead": "websites, government platforms, 2D/3D GIS maps, and enterprise apps.",
       "proj.openCase": "case study",
-      "proj.openWebsite": "open website",
+      "proj.liveDemo": "live demo",
       "proj.eprojekTitle": "eProjek360 — Integrated Project Management",
       "proj.eprojekDesc": "14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D Leaflet & Three.js GIS, 5-tier RBAC, and EVM cost tracking.",
       "proj.lautTitle": "LAUT — Maritime Vessel & Licensing",
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.title": "sistem yang saya bina.",
       "proj.lead": "laman web, platform kerajaan, peta GIS 2D/3D, dan aplikasi perusahaan dari ipoh.",
       "proj.openCase": "kajian kes",
-      "proj.openWebsite": "buka laman web",
+      "proj.liveDemo": "demo interaktif",
       "proj.eprojekTitle": "eProjek360 — Pengurusan Projek Bersepadu",
       "proj.eprojekDesc": "Platform dwibahasa 14 modul mengurus projek rintis padi 50 hektar (RM 5J) dengan GIS 2D/3D Leaflet & Three.js, RBAC 5 tahap, dan EVM.",
       "proj.lautTitle": "LAUT — Sistem Vesel & Lesen Maritim",
@@ -711,6 +711,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="px-tag">14 Bilingual Modules</span>
           <span class="px-tag">RM 5M / 50-Ha Pilot</span>
           <span class="px-tag">PostGIS + Three.js</span>
+        </div>
+        <div style="margin-top:16px;">
+          <button type="button" class="px-btn-wrap px-corners-2 open-eprojek360-demo" data-module="dashboard">
+            <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
+              launch interactive summary (9 modules) →
+            </span>
+          </button>
         </div>
       `
     },

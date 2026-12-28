@@ -36,7 +36,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=pixel8">
+  <link rel="stylesheet" href="style.css?v=pixel9">
+  <link rel="stylesheet" href="eprojek360-demo.css?v=1">
 </head>
 
 <body>
@@ -197,11 +198,16 @@
                   <span class="px-tag">Three.js</span>
                 </div>
                 <div class="px-card-foot">
-                  <a href="eprojek360.html" target="_blank" rel="noopener noreferrer" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
-                      <span data-i18n="proj.openWebsite">open website</span> ↗
+                  <button type="button" class="px-btn-wrap px-corners-2 open-eprojek360-demo" data-module="dashboard">
+                    <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
+                      <span data-i18n="proj.liveDemo">live demo</span> →
                     </span>
-                  </a>
+                  </button>
+                  <button type="button" class="px-btn-wrap px-corners-2 view-project-btn" data-project="eprojek360">
+                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
+                      <span data-i18n="proj.openCase">case study</span> →
+                    </span>
+                  </button>
                 </div>
               </div>
             </article>
@@ -995,6 +1001,8 @@
 
   <!-- Interaction & Strolling Avatar Engine -->
   <script src="script.js?v=pixel5"></script>
+  <!-- Sanitized Interactive eProjek360 Summary Sandbox -->
+  <script src="eprojek360-demo.js?v=1"></script>
 </body>
 
 </html>

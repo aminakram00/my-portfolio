@@ -1,0 +1,896 @@
+/* ============================================================================
+   eProjek360 — Sanitized Interactive Portfolio Summary Sandbox
+   Scoped strictly under .ep360-* so zero styles leak into the pixel portfolio.
+   Visual identity modeled after eProjek360's emerald/teal enterprise SaaS UI.
+   ============================================================================ */
+
+.ep360-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+}
+
+.ep360-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ep360-window {
+  width: min(1320px, 100%);
+  height: min(860px, calc(100vh - 32px));
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.36);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  transform: translateY(10px) scale(0.985);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ep360-backdrop.is-open .ep360-window {
+  transform: translateY(0) scale(1);
+}
+
+/* ==================== SIDEBAR ==================== */
+.ep360-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.ep360-brand {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ep360-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+  flex-shrink: 0;
+}
+
+.ep360-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ep360-brand-text strong {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.ep360-brand-text span {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ep360-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 16px;
+}
+
+.ep360-nav-group {
+  margin-bottom: 14px;
+}
+
+.ep360-nav-group:last-child {
+  margin-bottom: 0;
+}
+
+.ep360-nav-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  padding: 0 10px 6px;
+}
+
+.ep360-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ep360-nav-btn i {
+  width: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.ep360-nav-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ep360-nav-btn.is-active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(13, 148, 136, 0.06) 100%);
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.ep360-nav-btn.is-active i {
+  color: #0d9488;
+}
+
+.ep360-nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep360-nav-badge.warn {
+  background: #f59e0b;
+}
+
+.ep360-sidebar-foot {
+  padding: 12px 14px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.ep360-safe-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.ep360-safe-note i {
+  color: #0d9488;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ==================== MAIN SHELL ==================== */
+.ep360-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.ep360-topbar {
+  min-height: 58px;
+  padding: 8px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ep360-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ep360-menu-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.ep360-page-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+
+.ep360-sandbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ep360-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ep360-role-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 4px 10px;
+}
+
+.ep360-role-select-wrap i {
+  color: #0d9488;
+  font-size: 12px;
+}
+
+.ep360-role-select {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+}
+
+.ep360-lang-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.ep360-lang-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.ep360-lang-btn.is-active {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.ep360-close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ep360-close-x:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* ==================== WORKSPACE BODY ==================== */
+.ep360-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 26px;
+}
+
+.ep360-banner {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%);
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ep360-banner h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.ep360-banner p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.ep360-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ep360-kpi {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 15px;
+}
+
+.ep360-kpi.accent {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.ep360-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ep360-kpi.accent .ep360-kpi-label {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ep360-kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.ep360-kpi-sub {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.ep360-kpi.accent .ep360-kpi-sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ep360-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.ep360-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ep360-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ep360-card-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.ep360-tabs {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.ep360-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ep360-tab.is-active {
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.ep360-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.ep360-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.ep360-btn.primary {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.ep360-btn.primary:hover {
+  background: #0f766e;
+}
+
+.ep360-btn.danger {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.ep360-btn.danger:hover {
+  background: #ffe4e6;
+}
+
+.ep360-btn.sm {
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.ep360-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ep360-pill.green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.ep360-pill.amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.ep360-pill.blue  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.ep360-pill.rose  { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.ep360-pill.slate { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+.ep360-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ep360-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ep360-progress {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ep360-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #0d9488);
+  transition: width 0.25s ease;
+}
+
+.ep360-progress.warn > span {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+/* Tables */
+.ep360-table-wrap {
+  overflow-x: auto;
+}
+
+.ep360-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ep360-table th {
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.ep360-table td {
+  padding: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep360-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* Interactive SVG Chart & Isometric Map */
+.ep360-svg-box {
+  width: 100%;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.ep360-iso-scene {
+  background: linear-gradient(180deg, #e0f2fe 0%, #ecfdf5 55%, #d1fae5 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 11px;
+  padding: 12px;
+}
+
+.ep360-plot-tile {
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ep360-plot-tile:hover {
+  opacity: 0.92;
+  filter: brightness(1.06);
+}
+
+/* Kanban */
+.ep360-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ep360-kanban-col {
+  background: #f1f5f9;
+  border-radius: 11px;
+  padding: 10px;
+  min-height: 250px;
+}
+
+.ep360-kanban-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.ep360-task-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ep360-task-card h5 {
+  margin: 4px 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.ep360-task-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Gantt */
+.ep360-gantt-bar-track {
+  position: relative;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f8fafc 0,
+    #f8fafc calc(100% / 12 - 1px),
+    #e2e8f0 calc(100% / 12 - 1px),
+    #e2e8f0 calc(100% / 12)
+  );
+  border-radius: 6px;
+  min-width: 280px;
+}
+
+.ep360-gantt-ghost {
+  position: absolute;
+  top: 2px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(100, 116, 139, 0.35);
+}
+
+.ep360-gantt-bar {
+  position: absolute;
+  bottom: 3px;
+  height: 11px;
+  border-radius: 99px;
+  background: #0d9488;
+}
+
+.ep360-gantt-bar.cpm {
+  background: #e11d48;
+}
+
+/* Inputs & Filters */
+.ep360-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+}
+
+.ep360-input:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.ep360-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ep360-chip {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ep360-chip.is-active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.ep360-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ep360-cal-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.ep360-cal-cell {
+  min-height: 62px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 11px;
+}
+
+.ep360-cal-event {
+  margin-top: 4px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #ccfbf1;
+  color: #115e59;
+  line-height: 1.25;
+}
+
+.ep360-cal-event.amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* GIS Split Layout */
+.ep360-gis-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+  gap: 14px;
+}
+
+.ep360-layer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ep360-layer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.ep360-layer-toggle.is-on {
+  border-color: #5eead4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+/* Mobile Sidebar Overlay */
+.ep360-drawer-mask {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .ep360-backdrop {
+    padding: 8px;
+  }
+
+  .ep360-window {
+    height: calc(100vh - 16px);
+    border-radius: 12px;
+  }
+
+  .ep360-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    box-shadow: 8px 0 30px rgba(15, 23, 42, 0.18);
+  }
+
+  .ep360-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .ep360-drawer-mask.is-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.42);
+    z-index: 15;
+  }
+
+  .ep360-menu-toggle {
+    display: inline-flex;
+  }
+
+  .ep360-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ep360-kanban,
+  .ep360-grid-2,
+  .ep360-grid-3,
+  .ep360-gis-layout {
+    grid-template-columns: 1fr;
+  }
+}
