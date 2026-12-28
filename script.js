@@ -8,6 +8,39 @@ document.addEventListener('DOMContentLoaded', () => {
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // -------------------------------------------------------------------------
+  // 0. Snappy 12x8 Pixel-Grid Dissolve Reveal (matches jalovectadeas.cz intro)
+  // -------------------------------------------------------------------------
+  const pxLoader = document.getElementById('pxLoader');
+  if (pxLoader) {
+    if (prefersReducedMotion) {
+      pxLoader.classList.add('is-done');
+    } else {
+      const cells = [];
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 96; i++) {
+        const div = document.createElement('div');
+        div.className = 'px-loader-cell';
+        cells.push(div);
+        frag.appendChild(div);
+      }
+      pxLoader.appendChild(frag);
+
+      // Shuffle order for authentic organic pixel-tile dissolve
+      for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+      }
+
+      requestAnimationFrame(() => {
+        cells.forEach((cell, idx) => {
+          setTimeout(() => cell.classList.add('is-out'), Math.floor((idx / cells.length) * 320));
+        });
+        setTimeout(() => pxLoader.classList.add('is-done'), 620);
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // 1. Bilingual EN / BM Translations
   // -------------------------------------------------------------------------
   const translations = {
@@ -25,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "hero.bookCall": "book a call",
       "hero.resume": "download resume",
 
-      "proj.tag": "SELECTED WORK",
-      "proj.title": "things i've built.",
+      "proj.tag": "selected work",
+      "proj.title": "systems & apps i've built.",
       "proj.lead": "websites, government platforms, 2D/3D GIS maps, and enterprise apps shipped from ipoh.",
       "proj.openCase": "case study",
       "proj.eprojekTitle": "eProjek360 — Integrated Project Management",
@@ -38,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.mbiTitle": "MBI Geospatial Dashboards & Routing",
       "proj.mbiDesc": "Three interactive municipal dashboards with color-coded pins, heatmaps, multi-criteria search, Google Maps routing, and fast REST APIs.",
 
-      "exp.tag": "INDUSTRY RECORD",
-      "exp.title": "work experience.",
+      "exp.tag": "industry record",
+      "exp.title": "where i've worked.",
       "exp.saCard1Title": "Agency PoC Prototypes",
       "exp.saCard1Desc": "Built working government & regulatory PoC systems via modern web stacks & Antigravity IDE.",
       "exp.saCard2Title": "Smart Agri IoT Fieldwork",
@@ -53,8 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "exp.mbiCard3Title": "Optimized REST APIs & SQL",
       "exp.mbiCard3Desc": "Connected front-end dashboards to internal DBs, optimizing SQL queries & coordinate rendering.",
 
-      "skills.tag": "TECHNICAL ARSENAL",
-      "skills.title": "tools & stack.",
+      "skills.tag": "technical stack",
+      "skills.title": "what i use.",
       "skills.catLangDb": "Languages & Databases",
       "skills.catFrameworks": "Frameworks & Libraries",
       "skills.catTools": "Tools & APIs",
@@ -62,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "skills.fluentEng": "Professional",
       "skills.fluentMalay": "Native",
 
-      "cred.tag": "CREDENTIALS & TRACK RECORD",
+      "cred.tag": "credentials & track record",
       "cred.title": "education, leadership & papers.",
       "cred.tabEdu": "UiTM Degree",
       "cred.tabLead": "Leadership (60+)",
@@ -72,13 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "lead.ydpDesc": "Led Kolej Kediaman Teratai (UiTM Shah Alam) to organize 60+ programmes and represent the university across 4 countries.",
       "pub.readArticle": "read paper",
 
-      "about.tag": "ABOUT AKRADEV",
-      "about.title": "the person behind the pixel.",
+      "about.tag": "a bit about me",
+      "about.title": "a bit about me.",
       "about.bio": "25, based in Ipoh, Perak. I build websites, full-stack enterprise web apps, 2D/3D GIS mapping systems, and connected IoT solutions — blending rapid AI-assisted prototyping with solid software engineering.",
-      "about.refTitle": "ENDORSED BY",
+      "about.refTitle": "endorsed by",
 
-      "contact.tag": "GET IN TOUCH",
-      "contact.title": "let's build something.",
+      "contact.tag": "get in touch",
+      "contact.title": "building something? say hi.",
       "contact.subtitle": "need a website, web app, GIS dashboard, or systems engineer? reach out directly.",
       "contact.cvBoxTitle": "Latest Resume",
       "contact.nameLabel": "your name",
@@ -151,13 +184,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "lead.ydpDesc": "Memimpin Kolej Kediaman Teratai (UiTM Shah Alam) menganjurkan 60+ program serta mewakili universiti ke 4 buah negara.",
       "pub.readArticle": "baca jurnal",
 
-      "about.tag": "TENTANG AKRADEV",
-      "about.title": "insan di sebalik piksel.",
+      "about.tag": "sedikit tentang saya",
+      "about.title": "sedikit tentang saya.",
       "about.bio": "25 tahun, berpangkalan di Ipoh, Perak. Saya membina laman web, aplikasi perusahaan, sistem pemetaan GIS 2D/3D, dan penyelesaian IoT — menggabungkan prototaip pantas berbantukan AI dengan kejuruteraan perisian yang mantap.",
-      "about.refTitle": "DISOKONG OLEH",
+      "about.refTitle": "disokong oleh",
 
-      "contact.tag": "HUBUNGI SAYA",
-      "contact.title": "jom bina sesuatu.",
+      "contact.tag": "hubungi saya",
+      "contact.title": "ingin bina sesuatu? tegur saya.",
       "contact.subtitle": "perlukan laman web, aplikasi, papan pemuka GIS, atau jurutera sistem? hubungi saya terus.",
       "contact.cvBoxTitle": "Resume Terkini",
       "contact.nameLabel": "nama anda",
