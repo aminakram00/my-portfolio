@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d9488">
-  <title>eProjek360 — System Overview, Dashboard &amp; 3D Map | akradev</title>
+  <title>eProjek360 — System Overview, Dashboard, Graphs &amp; 3D GIS | akradev</title>
   <meta name="description"
-    content="Sanitized single-page overview of eProjek360 — highlighting all core operational modules (excluding Governance & Admin), executive dashboard graphs, and interactive 3D terrain map.">
+    content="Sanitized single-page showcase of eProjek360 — faithfully representing the Executive Dashboard, 10-Plot Budget Tracker, EVM & Capacity Graphs, Split 2D/3D GIS Map, and 9 operational modules with 100% mockup data.">
   <link rel="icon" type="image/png" href="assets/alamin_logo.png?v=3">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="eprojek360.css?v=1">
+  <link rel="stylesheet" href="eprojek360.css?v=2">
 </head>
 
 <body>
@@ -38,15 +38,16 @@
       </div>
 
       <nav class="ep-anchor-nav" aria-label="Page sections">
-        <a href="#dashboard" data-i18n="nav.dashboard">Dashboard &amp; Graphs</a>
-        <a href="#map3d" data-i18n="nav.map3d">3D Map</a>
+        <a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#graphs" data-i18n="nav.graphs">Analytics Graphs</a>
+        <a href="#map3d" data-i18n="nav.map3d">2D/3D GIS Map</a>
         <a href="#modules" data-i18n="nav.modules">Modules</a>
       </nav>
 
       <div class="ep-header-right">
         <span class="ep-safe-badge">
           <i class="fa-solid fa-shield-halved"></i>
-          <span data-i18n="nav.safe">Simulated Data</span>
+          <span data-i18n="nav.safe">Mockup Data Only</span>
         </span>
         <div class="ep-lang-switch" role="group" aria-label="Language toggle">
           <button type="button" class="ep-lang-btn" data-lang-btn="bm">BM</button>
@@ -63,20 +64,20 @@
         <div class="ep-hero-copy">
           <span class="ep-kicker">
             <i class="fa-solid fa-sparkles"></i>
-            <span data-i18n="hero.kicker">INTEGRATED PROJECT MANAGEMENT PLATFORM • SUMMARY SHOWCASE</span>
+            <span data-i18n="hero.kicker">INTEGRATED PROJECT MANAGEMENT PLATFORM • MOCKUP SHOWCASE</span>
           </span>
-          <h1 data-i18n="hero.title">eProjek360 — Executive Dashboard, Live Analytics &amp; 3D GIS Terrain</h1>
+          <h1 data-i18n="hero.title">eProjek360 — Executive Dashboard, Analytics Graphs &amp; 3D GIS</h1>
           <p class="ep-hero-desc" data-i18n="hero.desc">
-            A concise interactive showcase of the platform's core operational architecture — spanning progress analytics,
-            EVM budget tracking, WBS scheduling, interactive 3D terrain mapping, and 9 operational modules using
-            100% synthetic demo data with zero confidential information exposed.
+            A faithful visual overview of eProjek360's executive dashboard, 10-plot budget tracker, S-Curve &amp; EVM
+            financial graphs, resource capacity analytics, split 2D/3D GIS terrain map, and all 9 operational modules —
+            powered entirely by sanitized mockup data with zero real project or agency info exposed.
           </p>
           <div class="ep-hero-tags">
             <span><i class="fa-brands fa-react"></i> React + Vite</span>
             <span><i class="fa-solid fa-server"></i> ASP.NET Core</span>
             <span><i class="fa-solid fa-database"></i> PostgreSQL / PostGIS</span>
-            <span><i class="fa-solid fa-cubes"></i> 2D/3D GIS</span>
-            <span><i class="fa-solid fa-lock"></i> Zero Real Data</span>
+            <span><i class="fa-solid fa-cubes"></i> Three.js + Leaflet GIS</span>
+            <span><i class="fa-solid fa-lock"></i> Sanitized Mockup</span>
           </div>
         </div>
 
@@ -84,17 +85,17 @@
           <div class="ep-stat-card accent">
             <span data-i18n="hero.stat1Label">Operational Modules</span>
             <strong>9</strong>
-            <small data-i18n="hero.stat1Sub">4 core groups (Admin excluded)</small>
+            <small data-i18n="hero.stat1Sub">4 core groups (Tadbir &amp; Sistem excluded)</small>
           </div>
           <div class="ep-stat-card">
-            <span data-i18n="hero.stat2Label">Simulated Site Grid</span>
+            <span data-i18n="hero.stat2Label">Mockup Pilot Scale</span>
             <strong>50 Ha</strong>
-            <small data-i18n="hero.stat2Sub">10 interactive 3D plots</small>
+            <small data-i18n="hero.stat2Sub">10 plots × 5 Ha · RM 5.0M cap</small>
           </div>
           <div class="ep-stat-card">
-            <span data-i18n="hero.stat3Label">Analytics Engine</span>
-            <strong>EVM + CPM</strong>
-            <small data-i18n="hero.stat3Sub">S-Curve, CPI/SPI &amp; Gantt</small>
+            <span data-i18n="hero.stat3Label">Analytics &amp; GIS</span>
+            <strong>4 Graphs + 3D</strong>
+            <small data-i18n="hero.stat3Sub">S-Curve, BQ/PO, Cashflow, 3D</small>
           </div>
           <div class="ep-stat-card">
             <span data-i18n="hero.stat4Label">Language Support</span>
@@ -105,124 +106,220 @@
       </div>
     </section>
 
-    <!-- ==================== 1. EXECUTIVE DASHBOARD & GRAPHS ==================== -->
+    <!-- ==================== 1. EXECUTIVE DASHBOARD ==================== -->
     <section class="ep-section" id="dashboard">
       <div class="ep-container">
         <div class="ep-sec-head">
           <div>
-            <span class="ep-sec-kicker" data-i18n="dash.kicker">01 • EXECUTIVE DASHBOARD &amp; GRAPHS</span>
-            <h2 data-i18n="dash.title">Real-Time Progress, S-Curve &amp; EVM Analytics</h2>
+            <span class="ep-sec-kicker" data-i18n="dash.kicker">01 • EXECUTIVE DASHBOARD (MOCKUP)</span>
+            <h2 data-i18n="dash.title">5-KPI Cockpit, S-Curve &amp; 10-Plot Budget Tracker</h2>
           </div>
-          <div class="ep-scenario-switch" role="group" aria-label="Demo scenario">
+          <div class="ep-scenario-switch" role="group" aria-label="Mockup timeline">
             <button type="button" class="ep-pill-btn is-active" data-scenario="m6" data-i18n="dash.scenM6">Month 6 (Mid-Build)</button>
             <button type="button" class="ep-pill-btn" data-scenario="m9" data-i18n="dash.scenM9">Month 9 (Near-Complete)</button>
             <button type="button" class="ep-pill-btn" data-scenario="m12" data-i18n="dash.scenM12">Month 12 (Handover)</button>
           </div>
         </div>
 
-        <!-- KPI Row -->
-        <div class="ep-kpi-grid" id="epKpiGrid"></div>
+        <!-- Original 5-Column Executive KPI Row -->
+        <div class="ep-kpi-grid-5" id="epKpiGrid"></div>
 
-        <!-- Charts Grid: S-Curve + EVM Budget Bar Chart -->
-        <div class="ep-charts-grid">
-          <article class="ep-card">
-            <div class="ep-card-head">
-              <div>
-                <h3 data-i18n="dash.scurveTitle">Weighted S-Curve (Baseline vs Actual vs Forecast)</h3>
-                <p data-i18n="dash.scurveSub">Hover or tap any month node to inspect simulated progress metrics.</p>
-              </div>
-              <span class="ep-chip green" id="epScurveReadout">M6: 64.5%</span>
-            </div>
-            <div class="ep-chart-wrap" id="epScurveChart"></div>
-            <div class="ep-legend">
-              <span><i class="dot slate"></i> <span data-i18n="dash.legPlan">Planned Baseline</span></span>
-              <span><i class="dot emerald"></i> <span data-i18n="dash.legAct">Verified Actual</span></span>
-              <span><i class="dot sky"></i> <span data-i18n="dash.legFore">Forecast</span></span>
-            </div>
-          </article>
-
-          <article class="ep-card">
-            <div class="ep-card-head">
-              <div>
-                <h3 data-i18n="dash.evmTitle">EVM Budget vs Actual by Work Package (RM)</h3>
-                <p data-i18n="dash.evmSub">Simulated allocation vs certified expenditure across WBS 01–06.</p>
-              </div>
-              <span class="ep-chip teal" id="epEvmBadge">CPI 1.04 • SPI 0.98</span>
-            </div>
-            <div class="ep-chart-wrap" id="epEvmChart"></div>
-            <div class="ep-legend">
-              <span><i class="dot muted"></i> <span data-i18n="dash.legBudget">Planned Budget</span></span>
-              <span><i class="dot teal"></i> <span data-i18n="dash.legSpent">Actual Certified</span></span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Compact Gantt / CPM Preview Strip -->
-        <article class="ep-card ep-gantt-card">
+        <!-- Original Row 2: Full-Width S-Curve (Planned Sky / Actual Emerald / Forecast Amber) -->
+        <article class="ep-card ep-spaced-card">
           <div class="ep-card-head">
             <div>
-              <h3 data-i18n="dash.ganttTitle">WBS Schedule &amp; Critical Path (CPM) Snapshot</h3>
-              <p data-i18n="dash.ganttSub">12-month baseline timeline (ΣW = 100.0%) with toggleable CPM highlight.</p>
+              <h3 data-i18n="dash.scurveTitle">Project Progress S-Curve (Baseline vs Verified Actual vs Forecast)</h3>
+              <p data-i18n="dash.scurveSub">Hover or tap any month node to inspect weighted mockup progress percentages.</p>
+            </div>
+            <span class="ep-chip green" id="epScurveReadout">M6: 64.5% (Plan 66.0%)</span>
+          </div>
+          <div class="ep-chart-wrap" id="epScurveChart"></div>
+          <div class="ep-legend">
+            <span><i class="dot sky"></i> <span data-i18n="dash.legPlan">Planned (Baseline)</span></span>
+            <span><i class="dot emerald"></i> <span data-i18n="dash.legAct">Verified Actual</span></span>
+            <span><i class="dot amber"></i> <span data-i18n="dash.legFore">Forecast</span></span>
+            <span><i class="dot slate"></i> <span data-i18n="dash.legCur">Current Reporting Month</span></span>
+          </div>
+        </article>
+
+        <!-- Original Row 2.5: 10-Plot Progress & RM 5,000,000 Budget Tracker -->
+        <article class="ep-card ep-spaced-card">
+          <div class="ep-card-head">
+            <div>
+              <h3 data-i18n="dash.plotsTitle">10-Plot Field Progress &amp; RM 5,000,000 Budget Tracker (Mockup)</h3>
+              <p id="epPlotsSummaryLine"></p>
             </div>
             <div class="ep-inline-controls">
-              <button type="button" class="ep-pill-btn is-active" id="epToggleBaseline" data-i18n="dash.btnBase">Baseline</button>
-              <button type="button" class="ep-pill-btn" id="epToggleCpm" data-i18n="dash.btnCpm">Highlight CPM</button>
+              <select id="epPlotFilterSelect" class="ep-select" aria-label="Filter plots"></select>
             </div>
           </div>
-          <div class="ep-gantt-list" id="epGanttList"></div>
+          <div class="ep-plots-grid" id="epPlotsGrid"></div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== 2. INTERACTIVE 3D MAP SHOWCASE ==================== -->
-    <section class="ep-section ep-section-tint" id="map3d">
+    <!-- ==================== 2. ANALYTICS GRAPHS SUITE ==================== -->
+    <section class="ep-section ep-section-tint" id="graphs">
       <div class="ep-container">
         <div class="ep-sec-head">
           <div>
-            <span class="ep-sec-kicker" data-i18n="map.kicker">02 • INTERACTIVE 3D GIS TERRAIN MAP</span>
-            <h2 data-i18n="map.title">Simulated 50-Hectare 3D Plot &amp; Infrastructure View</h2>
+            <span class="ep-sec-kicker" data-i18n="gr.kicker">02 • FINANCIAL, SCHEDULE &amp; CAPACITY GRAPHS</span>
+            <h2 data-i18n="gr.title">BQ Budget vs PO/Invoice, Monthly Cashflow &amp; Resource Capacity</h2>
           </div>
-          <div class="ep-inline-controls">
-            <button type="button" class="ep-pill-btn is-active" data-cam="iso" data-i18n="map.camIso">3D Isometric</button>
-            <button type="button" class="ep-pill-btn" data-cam="top" data-i18n="map.camTop">2D Top-Down</button>
-            <button type="button" class="ep-pill-btn" data-cam="low" data-i18n="map.camLow">Low Flyover</button>
-            <button type="button" class="ep-pill-btn" id="epAutoSpinBtn"><i class="fa-solid fa-rotate"></i> <span data-i18n="map.spin">Auto-Orbit</span></button>
-          </div>
+          <span class="ep-chip teal" id="epEvmBadge">CPI 1.04 • SPI 0.98</span>
         </div>
 
-        <div class="ep-map-layout">
-          <div class="ep-card ep-canvas-card">
-            <div class="ep-layer-bar">
-              <button type="button" class="ep-layer-btn is-on" data-layer="plots"><i class="fa-solid fa-layer-group"></i> <span data-i18n="map.layPlots">Plots P1–P10</span></button>
-              <button type="button" class="ep-layer-btn is-on" data-layer="canals"><i class="fa-solid fa-water"></i> <span data-i18n="map.layCanals">Irrigation Canals</span></button>
-              <button type="button" class="ep-layer-btn is-on" data-layer="roads"><i class="fa-solid fa-road"></i> <span data-i18n="map.layRoads">Farm Roads</span></button>
-              <button type="button" class="ep-layer-btn is-on" data-layer="iot"><i class="fa-solid fa-tower-broadcast"></i> <span data-i18n="map.layIot">IoT Towers</span></button>
-              <span class="ep-drag-hint"><i class="fa-solid fa-hand-pointer"></i> <span data-i18n="map.hint">Drag to rotate • Click a plot</span></span>
-            </div>
-
-            <div class="ep-canvas-stage">
-              <canvas id="ep3dCanvas" width="840" height="460" aria-label="Interactive 3D Terrain Map"></canvas>
-              <div class="ep-zoom-controls">
-                <button type="button" id="epZoomIn" aria-label="Zoom in">+</button>
-                <button type="button" id="epZoomOut" aria-label="Zoom out">−</button>
-                <button type="button" id="epCamReset" aria-label="Reset camera"><i class="fa-solid fa-crosshairs"></i></button>
+        <div class="ep-charts-grid">
+          <!-- Chart A: BQ Budget vs Actual Invoice + Remaining PO (from CostProcurementPage.jsx) -->
+          <article class="ep-card">
+            <div class="ep-card-head">
+              <div>
+                <h3 data-i18n="gr.bqTitle">BQ Budget vs Actual Invoice &amp; Open PO (RM '000)</h3>
+                <p data-i18n="gr.bqSub">Stacked Actual Invoice + Open PO compared against BQ budget ceiling.</p>
               </div>
             </div>
-          </div>
+            <div class="ep-chart-wrap" id="epBqChart"></div>
+            <div class="ep-legend">
+              <span><i class="dot muted"></i> <span data-i18n="gr.legBq">BQ Budget</span></span>
+              <span><i class="dot emerald"></i> <span data-i18n="gr.legInv">Actual Invoice</span></span>
+              <span><i class="dot sky"></i> <span data-i18n="gr.legPo">Open PO Committed</span></span>
+            </div>
+          </article>
 
-          <aside class="ep-card ep-inspector" id="epPlotInspector">
-            <!-- Populated dynamically by eprojek360.js -->
-          </aside>
+          <!-- Chart B: Monthly Cashflow Forecast vs Drawdown (from CostProcurementPage.jsx) -->
+          <article class="ep-card">
+            <div class="ep-card-head">
+              <div>
+                <h3 data-i18n="gr.cfTitle">Cumulative Cashflow Curve (Planned vs Certified Drawdown)</h3>
+                <p data-i18n="gr.cfSub">12-month mockup financial drawdown trajectory (RM Millions).</p>
+              </div>
+              <span class="ep-chip slate" id="epCashflowReadout">RM 3.13M</span>
+            </div>
+            <div class="ep-chart-wrap" id="epCashflowChart"></div>
+            <div class="ep-legend">
+              <span><i class="dot sky"></i> <span data-i18n="gr.legCfPlan">Planned Cashflow</span></span>
+              <span><i class="dot teal"></i> <span data-i18n="gr.legCfAct">Certified Drawdown</span></span>
+            </div>
+          </article>
+
+          <!-- Chart C: Resource & Machinery Utilization with 90% Limit (from ResourcesPage.jsx) -->
+          <article class="ep-card">
+            <div class="ep-card-head">
+              <div>
+                <h3 data-i18n="gr.resTitle">Fleet &amp; Crew Capacity Utilization (90% Overload Threshold)</h3>
+                <p data-i18n="gr.resSub">Highlights machinery and teams crossing the 90% capacity warning line.</p>
+              </div>
+              <span class="ep-chip amber" data-i18n="gr.limitBadge">90% Limit Line</span>
+            </div>
+            <div class="ep-chart-wrap" id="epCapacityChart"></div>
+          </article>
+
+          <!-- Chart D: Compact WBS & CPM Gantt Snapshot -->
+          <article class="ep-card">
+            <div class="ep-card-head">
+              <div>
+                <h3 data-i18n="gr.ganttTitle">WBS Schedule &amp; Critical Path (CPM) Snapshot</h3>
+                <p data-i18n="gr.ganttSub">12-month baseline (ΣW = 100.0%) with Baseline &amp; CPM toggles.</p>
+              </div>
+              <div class="ep-inline-controls">
+                <button type="button" class="ep-pill-btn is-active" id="epToggleBaseline" data-i18n="dash.btnBase">Baseline</button>
+                <button type="button" class="ep-pill-btn" id="epToggleCpm" data-i18n="dash.btnCpm">CPM Only</button>
+              </div>
+            </div>
+            <div class="ep-gantt-list" id="epGanttList"></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. ALL OPERATIONAL MODULES OVERVIEW ==================== -->
-    <section class="ep-section" id="modules">
+    <!-- ==================== 3. SPLIT 2D / 3D GIS MAP SHOWCASE ==================== -->
+    <section class="ep-section" id="map3d">
       <div class="ep-container">
         <div class="ep-sec-head">
           <div>
-            <span class="ep-sec-kicker" data-i18n="mod.kicker">03 • SYSTEM ARCHITECTURE (EXCLUDING TADBIR &amp; SISTEM)</span>
+            <span class="ep-sec-kicker" data-i18n="map.kicker">03 • INTERACTIVE 2D / 3D GIS TERRAIN MAP (MOCKUP)</span>
+            <h2 data-i18n="map.title">Split 2D Spatial Map &amp; 3D Extruded Terrain Model (50 Ha)</h2>
+          </div>
+
+          <!-- Original GisMapPage.jsx Display Mode + Controls -->
+          <div class="ep-inline-controls">
+            <div class="ep-seg-group" role="group" aria-label="GIS view mode">
+              <button type="button" class="ep-seg-btn is-active" data-gis-view="split"><i class="fa-solid fa-table-columns"></i> <span data-i18n="map.viewSplit">Split View</span></button>
+              <button type="button" class="ep-seg-btn" data-gis-view="2d"><i class="fa-solid fa-map"></i> <span data-i18n="map.view2d">2D Map</span></button>
+              <button type="button" class="ep-seg-btn" data-gis-view="3d"><i class="fa-solid fa-cube"></i> <span data-i18n="map.view3d">3D View</span></button>
+            </div>
+            <button type="button" class="ep-pill-btn" id="epMeasureBtn"><i class="fa-solid fa-ruler"></i> <span data-i18n="map.measure">Measure</span></button>
+            <button type="button" class="ep-pill-btn" id="epDuskBtn"><i class="fa-solid fa-moon"></i> <span data-i18n="map.dusk">Dusk</span></button>
+            <button type="button" class="ep-pill-btn is-active" id="epAutoSpinBtn"><i class="fa-solid fa-rotate"></i> <span data-i18n="map.spin">Auto-Orbit</span></button>
+          </div>
+        </div>
+
+        <!-- Layer Toggles + Camera Presets + Status Color Legend -->
+        <div class="ep-map-toolbar">
+          <div class="ep-layer-bar">
+            <button type="button" class="ep-layer-btn is-on" data-layer="plots"><i class="fa-solid fa-draw-polygon"></i> <span data-i18n="map.layPlots">Plots (P1–P10)</span></button>
+            <button type="button" class="ep-layer-btn is-on" data-layer="canals"><i class="fa-solid fa-water"></i> <span data-i18n="map.layCanals">Drainage &amp; River</span></button>
+            <button type="button" class="ep-layer-btn is-on" data-layer="roads"><i class="fa-solid fa-road"></i> <span data-i18n="map.layRoads">Farm Roads</span></button>
+            <button type="button" class="ep-layer-btn is-on" data-layer="iot"><i class="fa-solid fa-tower-broadcast"></i> <span data-i18n="map.layIot">IoT Beacons</span></button>
+            <button type="button" class="ep-layer-btn is-on" data-layer="pins"><i class="fa-solid fa-camera"></i> <span data-i18n="map.layPins">GPS Photo Pins</span></button>
+          </div>
+          <div class="ep-inline-controls">
+            <button type="button" class="ep-pill-btn is-active" data-cam="iso" data-i18n="map.camIso">3D Iso</button>
+            <button type="button" class="ep-pill-btn" data-cam="top" data-i18n="map.camTop">Top-Down</button>
+            <button type="button" class="ep-pill-btn" data-cam="low" data-i18n="map.camLow">Low Flyover</button>
+          </div>
+        </div>
+
+        <!-- Synchronized GIS Viewport + Plot Inspector -->
+        <div class="ep-gis-shell">
+          <div class="ep-gis-viewports mode-split" id="epGisViewports">
+            <!-- 2D Interactive Mockup Satellite GIS Map -->
+            <div class="ep-card ep-viewport-card" id="ep2dPane">
+              <div class="ep-vp-head">
+                <span class="ep-vp-title"><i class="fa-solid fa-satellite"></i> <span data-i18n="map.pane2d">2D Satellite GIS Overlay (Mockup Grid)</span></span>
+                <span class="ep-chip amber" id="epMeasureReadout" style="display:none;">0 m</span>
+              </div>
+              <div class="ep-2d-stage" id="ep2dStage"></div>
+            </div>
+
+            <!-- 3D Extruded Terrain + Procedural Aerial Surface + Slate Pedestal -->
+            <div class="ep-card ep-viewport-card" id="ep3dPane">
+              <div class="ep-vp-head">
+                <span class="ep-vp-title"><i class="fa-solid fa-cubes"></i> <span data-i18n="map.pane3d">3D Extruded Terrain &amp; IoT Beacons</span></span>
+                <span class="ep-drag-hint"><i class="fa-solid fa-hand-pointer"></i> <span data-i18n="map.hint">Drag to orbit • Click plot</span></span>
+              </div>
+              <div class="ep-canvas-stage" id="epCanvasStage">
+                <canvas id="ep3dCanvas" width="760" height="420" aria-label="Interactive 3D GIS Terrain"></canvas>
+                <div class="ep-zoom-controls">
+                  <button type="button" id="epZoomIn" aria-label="Zoom in">+</button>
+                  <button type="button" id="epZoomOut" aria-label="Zoom out">−</button>
+                  <button type="button" id="epCamReset" aria-label="Reset camera"><i class="fa-solid fa-crosshairs"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Synchronized Zone & Plot Inspector -->
+          <aside class="ep-card ep-inspector" id="epPlotInspector"></aside>
+        </div>
+
+        <!-- Original Zone Status Legend (matching getZoneHexColor in RumahUnjah3DScene.jsx) -->
+        <div class="ep-gis-legend">
+          <span><i class="dot emerald"></i> <span data-i18n="map.st100">100% Complete</span></span>
+          <span><i class="dot sky"></i> <span data-i18n="map.st60">60–99% Advanced</span></span>
+          <span><i class="dot amber"></i> <span data-i18n="map.st1">1–59% In Progress</span></span>
+          <span><i class="dot slate"></i> <span data-i18n="map.st0">0% Scheduled</span></span>
+          <span class="ep-gis-disclaimer"><i class="fa-solid fa-circle-info"></i> <span data-i18n="map.disclaimer">Mockup geometry &amp; procedural aerial surface — no real site KML or coordinates exposed.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ALL OPERATIONAL MODULES OVERVIEW ==================== -->
+    <section class="ep-section ep-section-tint" id="modules">
+      <div class="ep-container">
+        <div class="ep-sec-head">
+          <div>
+            <span class="ep-sec-kicker" data-i18n="mod.kicker">04 • SYSTEM ARCHITECTURE (EXCLUDING TADBIR &amp; SISTEM)</span>
             <h2 data-i18n="mod.title">All 9 Operational Modules at a Glance</h2>
           </div>
           <span class="ep-chip slate">
@@ -241,7 +338,7 @@
     <div class="ep-container ep-footer-row">
       <div class="ep-footer-note">
         <i class="fa-solid fa-lock"></i>
-        <span data-i18n="foot.note">All charts, 3D geometry, and figures shown on this page are 100% synthetic demo data representing eProjek360's architecture. No client or agency records are exposed.</span>
+        <span data-i18n="foot.note">All KPIs, charts, 2D/3D GIS geometry, and plot figures shown on this page are 100% synthetic mockup data representing eProjek360's architecture. No client or agency records are exposed.</span>
       </div>
       <div class="ep-footer-actions">
         <a href="index.html#projects" class="ep-btn-outline" data-i18n="nav.back">back to portfolio</a>
@@ -250,7 +347,7 @@
     </div>
   </footer>
 
-  <script src="eprojek360.js?v=1"></script>
+  <script src="eprojek360.js?v=2"></script>
 </body>
 
 </html>
