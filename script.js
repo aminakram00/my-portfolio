@@ -240,73 +240,79 @@ document.addEventListener('DOMContentLoaded', () => {
   const ipohBgImg = document.getElementById('ipohBgImg');
 
   if (strollMeadow && strollActor && strollSpriteWrap && strollSprite) {
-    const bubbleLines = [
-      "hi! i'm akradev",
-      "strolling in ipoh ⛰️",
-      "i build websites & apps",
-      "click the grass to walk!",
-      "let's build something cool"
+    // Expressive gestures mapped to sprite frames 4..7 + playful dialogue
+    const gesturePresets = [
+      { type: 'wave',   text: "hi! i'm akradev" },
+      { type: 'thumbs', text: "i build websites & apps" },
+      { type: 'idea',   text: "got a project idea?" },
+      { type: 'wave',   text: "welcome to ipoh!" },
+      { type: 'thumbs', text: "let's ship something cool" },
+      { type: 'idea',   text: "click the grass to walk!" }
     ];
-    let bubbleIdx = 0;
+    let gesturePresetIdx = 0;
 
     let stageW = strollMeadow.clientWidth || window.innerWidth;
-    let actorW = 96;
-    let minX = Math.max(24, stageW * 0.12);
-    let maxX = Math.max(minX + 120, stageW * 0.88 - actorW);
+    let actorW = 142;
+    let minX = Math.max(16, stageW * 0.08);
+    let maxX = Math.max(minX + 120, stageW * 0.90 - actorW);
 
-    // Start on the left-center meadow just like the reference scene!
-    let posX = minX + (maxX - minX) * 0.22;
-    let targetX = minX + (maxX - minX) * 0.72;
+    // Start on the left-center meadow waving hello!
+    let posX = minX + (maxX - minX) * 0.24;
+    let targetX = minX + (maxX - minX) * 0.68;
     let facingLeft = false;
-    let pauseTimer = 1.4; // Brief friendly idle greet before beginning stroll
+    let pauseTimer = 2.0;          // Wave hello first before beginning stroll!
+    let activeGesture = 'wave';    // 'none' | 'wave' | 'thumbs' | 'idea'
+    let gestureClock = 0;
+    let jumpTimer = 0;
     let walkFrameAccum = 0;
-    let walkFrame = 0;
     let bobPhase = 0;
     let keysDown = { left: false, right: false };
     let lastTs = performance.now();
 
     function recalcBounds() {
       stageW = strollMeadow.clientWidth || window.innerWidth;
-      actorW = strollSprite.clientWidth || 96;
-      minX = Math.max(16, stageW * 0.08);
+      actorW = strollSprite.clientWidth || 142;
+      minX = Math.max(12, stageW * 0.06);
       maxX = Math.max(minX + 80, stageW * 0.92 - actorW);
       posX = Math.min(maxX, Math.max(minX, posX));
       targetX = Math.min(maxX, Math.max(minX, targetX));
     }
     window.addEventListener('resize', recalcBounds);
 
-    function cycleSpeech(customText) {
-      if (!strollBubble) return;
-      if (customText) {
-        strollBubble.textContent = customText;
-        return;
+    function triggerNextGesture(duration = 2.3) {
+      gesturePresetIdx = (gesturePresetIdx + 1) % gesturePresets.length;
+      const g = gesturePresets[gesturePresetIdx];
+      activeGesture = g.type;
+      gestureClock = 0;
+      pauseTimer = duration;
+      if (g.type === 'thumbs' || g.type === 'idea') {
+        jumpTimer = 0.36; // playful celebratory micro-hop!
       }
-      bubbleIdx = (bubbleIdx + 1) % bubbleLines.length;
-      strollBubble.textContent = bubbleLines[bubbleIdx];
+      if (strollBubble) strollBubble.textContent = g.text;
     }
 
-    // Click avatar to greet & switch dialogue
+    // Click avatar to immediately perform next gesture + hop!
     strollActor.addEventListener('click', (e) => {
       e.stopPropagation();
-      cycleSpeech();
-      pauseTimer = 1.8;
+      triggerNextGesture(2.4);
     });
     strollActor.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        cycleSpeech();
+        triggerNextGesture(2.4);
       }
     });
 
-    // Click anywhere on the Ipoh meadow to walk akradev directly there!
+    // Click anywhere on the Ipoh meadow to walk akradev directly there, then wave/gesture!
     strollMeadow.addEventListener('click', (e) => {
       const rect = strollMeadow.getBoundingClientRect();
       const clickX = e.clientX - rect.left - actorW / 2;
       targetX = Math.min(maxX, Math.max(minX, clickX));
       pauseTimer = 0;
+      activeGesture = 'none';
     });
 
-    // Optional retro Arrow / A-D strolling control when hero is in view
+    // Optional retro Arrow / A-D strolling control
     window.addEventListener('keydown', (e) => {
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keysDown.left = true;
@@ -317,13 +323,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keysDown.right = false;
     });
 
-    const framePositions = ['0% 0%', '33.3333% 0%', '66.6667% 0%', '100% 0%'];
+    // 8-frame sprite sheet positions (0..3 walk cycle, 4..5 wave, 6 thumbs-up, 7 idea lightbulb)
+    const framePositions = Array.from({ length: 8 }, (_, i) => `${((i / 7) * 100).toFixed(4)}% 0%`);
 
     function tickStroll(now) {
       const dt = Math.min(0.06, Math.max(0.004, (now - lastTs) / 1000));
       lastTs = now;
 
-      const speed = Math.max(62, Math.min(96, stageW * 0.065)); // relaxed scenic stroll speed
+      const speed = Math.max(70, Math.min(108, stageW * 0.072));
       let isWalking = false;
 
       if (!prefersReducedMotion) {
@@ -333,11 +340,13 @@ document.addEventListener('DOMContentLoaded', () => {
           targetX = posX;
           facingLeft = dir < 0;
           pauseTimer = 1.6;
+          activeGesture = 'none';
           isWalking = true;
         } else if (pauseTimer > 0) {
           pauseTimer -= dt;
+          gestureClock += dt;
           if (pauseTimer <= 0 && Math.abs(targetX - posX) < 6) {
-            // Pick next scenic point across the Ipoh meadow
+            activeGesture = 'none';
             const mid = (minX + maxX) / 2;
             const span = maxX - minX;
             if (posX < mid) {
@@ -352,34 +361,52 @@ document.addEventListener('DOMContentLoaded', () => {
             const step = Math.sign(diff) * Math.min(Math.abs(diff), speed * dt);
             posX += step;
             facingLeft = diff < 0;
+            activeGesture = 'none';
             isWalking = true;
           } else {
             posX = targetX;
-            pauseTimer = 2.0 + Math.random() * 1.4;
+            // Arrived at scenic spot -> perform an expressive gesture!
+            triggerNextGesture(2.2 + Math.random() * 1.1);
           }
         }
       }
 
-      // Advance 4-frame sprite walk cycle cleanly
-      let bobY = 0;
+      // Compute active frame index + vertical hop/bob
+      let frameIdx = 0;
+      let offsetY = 0;
+
       if (isWalking) {
-        walkFrameAccum += dt * 7.2; // crisp 7.2 fps retro walk cycle
-        walkFrame = Math.floor(walkFrameAccum) % 4;
-        bobPhase += dt * 11;
-        bobY = -Math.round(Math.abs(Math.sin(bobPhase)) * 2.5);
+        walkFrameAccum += dt * 7.6;
+        frameIdx = Math.floor(walkFrameAccum) % 4;
+        bobPhase += dt * 11.5;
+        offsetY = -Math.round(Math.abs(Math.sin(bobPhase)) * 3.5);
+      } else if (activeGesture === 'wave') {
+        // Animated hand-wave alternating frames 4 & 5!
+        frameIdx = (Math.floor(gestureClock * 5.2) % 2 === 0) ? 4 : 5;
+        offsetY = -Math.round(Math.abs(Math.sin(gestureClock * 5.2)) * 2);
+      } else if (activeGesture === 'thumbs') {
+        frameIdx = 6;
+      } else if (activeGesture === 'idea') {
+        frameIdx = 7;
+        offsetY = -Math.round(Math.sin(gestureClock * 4.5) * 1.5);
       } else {
-        walkFrame = 0; // clean standing idle frame
-        bobY = 0;
+        frameIdx = 0;
       }
 
-      strollSprite.style.backgroundPosition = framePositions[walkFrame];
-      strollSpriteWrap.classList.toggle('facing-left', facingLeft);
-      strollActor.style.transform = `translate3d(${posX.toFixed(1)}px, ${bobY}px, 0)`;
+      if (jumpTimer > 0) {
+        jumpTimer = Math.max(0, jumpTimer - dt);
+        const jp = jumpTimer / 0.36;
+        offsetY -= Math.round(Math.sin(jp * Math.PI) * 11);
+      }
 
-      // Subtle scenic parallax on the Ipoh limestone mountains as akradev strolls!
+      strollSprite.style.backgroundPosition = framePositions[frameIdx];
+      strollSpriteWrap.classList.toggle('facing-left', facingLeft);
+      strollActor.style.transform = `translate3d(${posX.toFixed(1)}px, ${offsetY}px, 0)`;
+
+      // Scenic horizontal parallax on Ipoh mountains
       if (ipohBgImg && !prefersReducedMotion) {
-        const norm = (posX - minX) / Math.max(1, maxX - minX) - 0.5; // -0.5 .. +0.5
-        const parallaxX = (-norm * 2.4).toFixed(3); // gentle +/- 1.2% scenic camera follow
+        const norm = (posX - minX) / Math.max(1, maxX - minX) - 0.5;
+        const parallaxX = (-norm * 2.4).toFixed(3);
         ipohBgImg.style.transform = `translate3d(${parallaxX}%, 0, 0)`;
       }
 

@@ -524,7 +524,7 @@ button {
 
 .stroll-actor {
   position: absolute;
-  bottom: clamp(46px, 8.2vh, 88px);
+  bottom: clamp(32px, 5.8vh, 62px);
   left: 0;
   display: flex;
   flex-direction: column;
@@ -558,8 +558,8 @@ button {
 }
 
 .stroll-sprite-wrap {
-  width: 96px;
-  height: 128px;
+  width: 142px;
+  height: 190px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -571,21 +571,21 @@ button {
 }
 
 .stroll-sprite {
-  width: 96px;
-  height: 128px;
-  background-image: url('assets/akradev_walk_sprite.png');
-  background-size: 400% 100%;
+  width: 142px;
+  height: 190px;
+  background-image: url('assets/akradev_walk_sprite.png?v=2');
+  background-size: 800% 100%;
   background-position: 0% 0%;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 4px 0 rgba(28, 36, 49, 0.25));
+  filter: drop-shadow(0 5px 0 rgba(28, 36, 49, 0.25));
 }
 
 .stroll-shadow {
-  width: 58px;
-  height: 12px;
-  margin-top: -6px;
+  width: 82px;
+  height: 15px;
+  margin-top: -7px;
   border-radius: 50%;
-  background: rgba(28, 36, 49, 0.32);
+  background: rgba(28, 36, 49, 0.34);
 }
 
 /* Authentic Pixel Checkerboard Dither Transition into #f5f1e4 Paper */
@@ -1648,8 +1648,13 @@ button {
 
   .stroll-sprite-wrap,
   .stroll-sprite {
-    width: 78px;
-    height: 104px;
+    width: 110px;
+    height: 146px;
+  }
+
+  .stroll-shadow {
+    width: 66px;
+    height: 13px;
   }
 
   .stroll-bubble-face {
