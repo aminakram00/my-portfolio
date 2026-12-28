@@ -16,7 +16,8 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="eprojek360.css?v=2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="eprojek360.css?v=3">
 </head>
 
 <body>
@@ -254,7 +255,7 @@
           </div>
         </div>
 
-        <!-- Layer Toggles + Camera Presets + Status Color Legend -->
+        <!-- Layer Toggles + Basemap Switcher + Camera Presets -->
         <div class="ep-map-toolbar">
           <div class="ep-layer-bar">
             <button type="button" class="ep-layer-btn is-on" data-layer="plots"><i class="fa-solid fa-draw-polygon"></i> <span data-i18n="map.layPlots">Plots (P1–P10)</span></button>
@@ -264,6 +265,11 @@
             <button type="button" class="ep-layer-btn is-on" data-layer="pins"><i class="fa-solid fa-camera"></i> <span data-i18n="map.layPins">GPS Photo Pins</span></button>
           </div>
           <div class="ep-inline-controls">
+            <div class="ep-seg-group" role="group" aria-label="Earth basemap">
+              <button type="button" class="ep-seg-btn is-active" data-basemap="hybrid"><i class="fa-solid fa-earth-asia"></i> <span data-i18n="map.baseHybrid">Earth Hybrid</span></button>
+              <button type="button" class="ep-seg-btn" data-basemap="satellite"><i class="fa-solid fa-satellite"></i> <span data-i18n="map.baseSat">Satellite</span></button>
+              <button type="button" class="ep-seg-btn" data-basemap="terrain"><i class="fa-solid fa-mountain"></i> <span data-i18n="map.baseTerrain">Terrain</span></button>
+            </div>
             <button type="button" class="ep-pill-btn is-active" data-cam="iso" data-i18n="map.camIso">3D Iso</button>
             <button type="button" class="ep-pill-btn" data-cam="top" data-i18n="map.camTop">Top-Down</button>
             <button type="button" class="ep-pill-btn" data-cam="low" data-i18n="map.camLow">Low Flyover</button>
@@ -273,23 +279,23 @@
         <!-- Synchronized GIS Viewport + Plot Inspector -->
         <div class="ep-gis-shell">
           <div class="ep-gis-viewports mode-split" id="epGisViewports">
-            <!-- 2D Interactive Mockup Satellite GIS Map -->
+            <!-- 2D Interactive Leaflet Earth Map -->
             <div class="ep-card ep-viewport-card" id="ep2dPane">
               <div class="ep-vp-head">
-                <span class="ep-vp-title"><i class="fa-solid fa-satellite"></i> <span data-i18n="map.pane2d">2D Satellite GIS Overlay (Mockup Grid)</span></span>
+                <span class="ep-vp-title"><i class="fa-solid fa-earth-asia"></i> <span data-i18n="map.pane2d">2D Interactive Earth Map (Leaflet GIS)</span></span>
                 <span class="ep-chip amber" id="epMeasureReadout" style="display:none;">0 m</span>
               </div>
-              <div class="ep-2d-stage" id="ep2dStage"></div>
+              <div class="ep-2d-stage" id="ep2dMap"></div>
             </div>
 
-            <!-- 3D Extruded Terrain + Procedural Aerial Surface + Slate Pedestal -->
+            <!-- 3D Three.js WebGL Earth Terrain & Extruded Plots -->
             <div class="ep-card ep-viewport-card" id="ep3dPane">
               <div class="ep-vp-head">
-                <span class="ep-vp-title"><i class="fa-solid fa-cubes"></i> <span data-i18n="map.pane3d">3D Extruded Terrain &amp; IoT Beacons</span></span>
+                <span class="ep-vp-title"><i class="fa-solid fa-cubes"></i> <span data-i18n="map.pane3d">3D Earth Terrain &amp; Extruded Plots (Three.js)</span></span>
                 <span class="ep-drag-hint"><i class="fa-solid fa-hand-pointer"></i> <span data-i18n="map.hint">Drag to orbit • Click plot</span></span>
               </div>
               <div class="ep-canvas-stage" id="epCanvasStage">
-                <canvas id="ep3dCanvas" width="760" height="420" aria-label="Interactive 3D GIS Terrain"></canvas>
+                <div id="ep3dMount" class="ep-3d-mount" aria-label="Interactive 3D Earth Terrain Map"></div>
                 <div class="ep-zoom-controls">
                   <button type="button" id="epZoomIn" aria-label="Zoom in">+</button>
                   <button type="button" id="epZoomOut" aria-label="Zoom out">−</button>
@@ -347,7 +353,9 @@
     </div>
   </footer>
 
-  <script src="eprojek360.js?v=2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="eprojek360.js?v=3"></script>
 </body>
 
 </html>

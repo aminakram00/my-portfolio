@@ -1,11 +1,11 @@
 /* ============================================================================
-   eProjek360 — Single-Page Showcase Engine (v2)
-   Faithfully mirrors the original eProjek360 Executive Dashboard (5-KPI strip +
-   10-Plot RM 5M Budget Tracker), 4 Analytics Graphs (S-Curve, BQ/PO/Invoice,
-   Cashflow, 90%-Limit Resource Capacity + WBS/CPM Gantt), and Split 2D/3D GIS
-   Map with procedural aerial terrain, extruded polygonal plots, glowing cyan
-   wireframes, IoT beacons, Day/Dusk mode, and Measure Distance — using 100%
-   sanitized mockup data (zero real site, KML, officer, or agency records).
+   eProjek360 — Single-Page Showcase Engine (v3)
+   - Executive Dashboard (5-KPI strip, S-Curve, 10-Plot RM 5M Budget Tracker)
+   - 4 Analytics Graphs (BQ/PO/Invoice, Cashflow, 90%-Limit Capacity, WBS/CPM)
+   - Real Interactive 2D Earth Map (Leaflet: Earth Hybrid / Satellite / Terrain)
+   - Real Three.js WebGL 3D Earth Terrain (stitched Earth tiles on 3D slab,
+     extruded 3D plot polygons, glowing cyan edges, IoT beacons, Day/Dusk)
+   - 100% generic public mockup plain & synthetic data (zero real client info)
    ============================================================================ */
 
 (function () {
@@ -23,7 +23,7 @@
       'hero.kicker': 'INTEGRATED PROJECT MANAGEMENT PLATFORM • MOCKUP SHOWCASE',
       'hero.title': 'eProjek360 — Executive Dashboard, Analytics Graphs & 3D GIS',
       'hero.desc':
-        "A faithful visual overview of eProjek360's executive dashboard, 10-plot budget tracker, S-Curve & EVM financial graphs, resource capacity analytics, split 2D/3D GIS terrain map, and all 9 operational modules — powered entirely by sanitized mockup data with zero real project or agency info exposed.",
+        "A faithful visual overview of eProjek360's executive dashboard, 10-plot budget tracker, S-Curve & EVM financial graphs, resource capacity analytics, real 2D/3D Earth & Terrain GIS maps, and all 9 operational modules — powered entirely by sanitized mockup data with zero real project or agency info exposed.",
       'hero.stat1Label': 'Operational Modules',
       'hero.stat1Sub': '4 core groups (Tadbir & Sistem excluded)',
       'hero.stat2Label': 'Mockup Pilot Scale',
@@ -62,8 +62,8 @@
       'gr.limitBadge': '90% Limit Line',
       'gr.ganttTitle': 'WBS Schedule & Critical Path (CPM) Snapshot',
       'gr.ganttSub': '12-month baseline (ΣW = 100.0%) with Baseline & CPM toggles.',
-      'map.kicker': '03 • INTERACTIVE 2D / 3D GIS TERRAIN MAP (MOCKUP)',
-      'map.title': 'Split 2D Spatial Map & 3D Extruded Terrain Model (50 Ha)',
+      'map.kicker': '03 • INTERACTIVE 2D / 3D EARTH & TERRAIN GIS MAP (MOCKUP)',
+      'map.title': 'Split 2D Earth Map & 3D Extruded Terrain Model (50 Ha)',
       'map.viewSplit': 'Split View',
       'map.view2d': '2D Map',
       'map.view3d': '3D View',
@@ -75,22 +75,25 @@
       'map.layRoads': 'Farm Roads',
       'map.layIot': 'IoT Beacons',
       'map.layPins': 'GPS Photo Pins',
+      'map.baseHybrid': 'Earth Hybrid',
+      'map.baseSat': 'Satellite',
+      'map.baseTerrain': 'Terrain',
       'map.camIso': '3D Iso',
       'map.camTop': 'Top-Down',
       'map.camLow': 'Low Flyover',
-      'map.pane2d': '2D Satellite GIS Overlay (Mockup Grid)',
-      'map.pane3d': '3D Extruded Terrain & IoT Beacons',
+      'map.pane2d': '2D Interactive Earth Map (Leaflet GIS)',
+      'map.pane3d': '3D Earth Terrain & Extruded Plots (Three.js)',
       'map.hint': 'Drag to orbit • Click plot',
       'map.st100': '100% Complete',
       'map.st60': '60–99% Advanced',
       'map.st1': '1–59% In Progress',
       'map.st0': '0% Scheduled',
-      'map.disclaimer': 'Mockup geometry & procedural aerial surface — no real site KML or coordinates exposed.',
+      'map.disclaimer': 'Generic public agricultural demo area with synthetic plots — zero real client KML or site coordinates exposed.',
       'mod.kicker': '04 • SYSTEM ARCHITECTURE (EXCLUDING TADBIR & SISTEM)',
       'mod.title': 'All 9 Operational Modules at a Glance',
       'mod.excludedNote': 'Tadbir & Sistem Excluded',
       'foot.note':
-        "All KPIs, charts, 2D/3D GIS geometry, and plot figures shown on this page are 100% synthetic mockup data representing eProjek360's architecture. No client or agency records are exposed.",
+        "All KPIs, charts, 2D/3D GIS overlays, and plot figures shown on this page are 100% synthetic mockup data representing eProjek360's architecture. No client or agency records are exposed.",
       'foot.cta': 'book a call →',
     },
     bm: {
@@ -104,7 +107,7 @@
       'hero.kicker': 'SISTEM PENGURUSAN PROJEK BERSEPADU • PAPARAN MOCKUP',
       'hero.title': 'eProjek360 — Dashboard Eksekutif, Graf Analitik & GIS 3D',
       'hero.desc':
-        'Paparan ringkas yang menonjolkan reka bentuk sebenar dashboard eksekutif eProjek360, penjejak bajet 10 plot, graf Keluk-S & EVM, graf kapasiti jentera, peta GIS 2D/3D bersepadu dan semua 9 modul operasi — menggunakan 100% data mockup tanpa maklumat sebenar.',
+        'Paparan ringkas yang menonjolkan reka bentuk sebenar dashboard eksekutif eProjek360, penjejak bajet 10 plot, graf Keluk-S & EVM, graf kapasiti jentera, peta GIS 2D/3D bumi & rupa bumi sebenar dan semua 9 modul operasi — menggunakan 100% data mockup tanpa maklumat sebenar.',
       'hero.stat1Label': 'Modul Operasi',
       'hero.stat1Sub': '4 kumpulan teras (tanpa Tadbir & Sistem)',
       'hero.stat2Label': 'Skala Mockup',
@@ -143,8 +146,8 @@
       'gr.limitBadge': 'Garis Had 90%',
       'gr.ganttTitle': 'Ringkasan Jadual WBS & Laluan Kritikal (CPM)',
       'gr.ganttSub': 'Garis masa 12 bulan (ΣW = 100.0%) dengan togol Baseline & CPM.',
-      'map.kicker': '03 • PETA RUPA BUMI GIS 2D / 3D INTERAKTIF (MOCKUP)',
-      'map.title': 'Dwi-Paparan Peta 2D & Model Tapak 3D (50 Hektar)',
+      'map.kicker': '03 • PETA BUMI & RUPA BUMI GIS 2D / 3D INTERAKTIF (MOCKUP)',
+      'map.title': 'Dwi-Paparan Peta Bumi 2D & Model Tapak 3D (50 Hektar)',
       'map.viewSplit': 'Dwi-Paparan',
       'map.view2d': 'Peta 2D',
       'map.view3d': 'Paparan 3D',
@@ -156,27 +159,29 @@
       'map.layRoads': 'Jalan Ladang',
       'map.layIot': 'Menara IoT',
       'map.layPins': 'Pin Foto GPS',
+      'map.baseHybrid': 'Bumi Hibrid',
+      'map.baseSat': 'Satelit',
+      'map.baseTerrain': 'Rupa Bumi',
       'map.camIso': '3D Iso',
       'map.camTop': 'Atas 2D',
       'map.camLow': 'Terbang Rendah',
-      'map.pane2d': 'Lapisan Satelit GIS 2D (Grid Mockup)',
-      'map.pane3d': 'Model 3D Poligon & Menara IoT',
+      'map.pane2d': 'Peta Bumi 2D Interaktif (Leaflet GIS)',
+      'map.pane3d': 'Rupa Bumi 3D & Poligon Plot (Three.js)',
       'map.hint': 'Seret untuk pusing • Klik plot',
       'map.st100': '100% Siap',
       'map.st60': '60–99% Maju',
       'map.st1': '1–59% Berjalan',
       'map.st0': '0% Belum Mula',
-      'map.disclaimer': 'Geometri mockup & permukaan udara terjana — tiada fail KML atau koordinat sebenar didedahkan.',
+      'map.disclaimer': 'Kawasan sawah umum untuk demonstrasi dengan plot sintetik — tiada fail KML atau koordinat klien sebenar.',
       'mod.kicker': '04 • SENI BINA SISTEM (TANPA TADBIR & SISTEM)',
       'mod.title': 'Ringkasan Semua 9 Modul Operasi',
       'mod.excludedNote': 'Tadbir & Sistem Dikecualikan',
       'foot.note':
-        'Semua KPI, graf, geometri GIS 2D/3D dan angka plot di halaman ini adalah 100% data mockup bagi memaparkan seni bina eProjek360 tanpa mendedahkan rekod sebenar.',
+        'Semua KPI, graf, lapisan GIS 2D/3D dan angka plot di halaman ini adalah 100% data mockup bagi memaparkan seni bina eProjek360 tanpa mendedahkan rekod sebenar.',
       'foot.cta': 'hubungi saya →',
     },
   };
 
-  // All 9 operational modules across 4 groups — Tadbir & Sistem strictly excluded
   const MODULE_GROUPS = [
     {
       title: { en: 'Main', bm: 'Utama' },
@@ -246,8 +251,8 @@
           icon: 'fa-solid fa-earth-asia',
           name: { en: 'GIS Map & 3D Terrain', bm: 'Peta GIS & Tapak 3D' },
           desc: {
-            en: 'Split 2D/3D geospatial console with toggleable polygons, drainage canals, access roads, IoT beacons, and distance measurement.',
-            bm: 'Konsol spatial 2D/3D bersepadu dengan kawalan poligon plot, saliran, jalan ladang, menara IoT dan ukuran jarak.',
+            en: 'Split 2D/3D geospatial console with Earth Satellite/Terrain basemaps, extruded polygons, drainage, roads, IoT beacons, and distance measurement.',
+            bm: 'Konsol spatial 2D/3D bersepadu dengan peta Satelit/Rupa Bumi, poligon 3D, saliran, jalan ladang, menara IoT dan ukuran jarak.',
           },
         },
       ],
@@ -276,12 +281,11 @@
     },
   ];
 
-  // Exact original status color helper (matches getZoneHexColor in RumahUnjah3DScene.jsx)
   function getStatusColor(pct) {
-    if (pct >= 100) return { hex: '#10b981', sideA: '#059669', sideB: '#047857', labelEn: 'Complete', labelBm: 'Siap' };
-    if (pct >= 60)  return { hex: '#0ea5e9', sideA: '#0284c7', sideB: '#0369a1', labelEn: 'Advanced', labelBm: 'Maju' };
-    if (pct > 0)    return { hex: '#f59e0b', sideA: '#d97706', sideB: '#b45309', labelEn: 'In Progress', labelBm: 'Berjalan' };
-    return { hex: '#64748b', sideA: '#475569', sideB: '#334155', labelEn: 'Scheduled', labelBm: 'Belum Mula' };
+    if (pct >= 100) return { hex: '#10b981', num: 0x10b981, labelEn: 'Complete', labelBm: 'Siap' };
+    if (pct >= 60)  return { hex: '#0ea5e9', num: 0x0ea5e9, labelEn: 'Advanced', labelBm: 'Maju' };
+    if (pct > 0)    return { hex: '#f59e0b', num: 0xf59e0b, labelEn: 'In Progress', labelBm: 'Berjalan' };
+    return { hex: '#64748b', num: 0x64748b, labelEn: 'Scheduled', labelBm: 'Belum Mula' };
   }
 
   const PLANNED_SERIES = [5, 13, 24, 38, 52, 66, 77, 85, 91, 95, 98, 100];
@@ -383,19 +387,53 @@
     { en: 'Survey Unit', bm: 'Unit Ukur' },
   ];
 
-  // Realistic irregular polygonal 10-plot mockup farm layout (world coords in [-2.6..2.6, -1.55..1.55])
-  // Completely synthetic geometry — zero real site KML or coordinates!
-  const MOCKUP_PLOTS = [
-    { id: 'P1', code: 'Plot 1', zone: 'A', ha: 5.0, iot: true,  pin: true,  poly: [[-2.55, -1.42], [-1.52, -1.48], [-1.45, -0.30], [-2.52, -0.22]] },
-    { id: 'P2', code: 'Plot 2', zone: 'A', ha: 5.0, iot: false, pin: false, poly: [[-1.44, -1.48], [-0.46, -1.36], [-0.42, -0.28], [-1.38, -0.30]] },
-    { id: 'P3', code: 'Plot 3', zone: 'B', ha: 5.0, iot: true,  pin: true,  poly: [[-0.38, -1.35], [0.58, -1.40], [0.54, -0.24], [-0.34, -0.28]] },
-    { id: 'P4', code: 'Plot 4', zone: 'B', ha: 5.0, iot: false, pin: false, poly: [[0.66, -1.40], [1.62, -1.32], [1.56, -0.22], [0.62, -0.24]] },
-    { id: 'P5', code: 'Plot 5', zone: 'C', ha: 5.0, iot: true,  pin: true,  poly: [[1.70, -1.30], [2.56, -1.16], [2.48, -0.18], [1.64, -0.22]] },
-    { id: 'P6', code: 'Plot 6', zone: 'C', ha: 5.0, iot: false, pin: false, poly: [[-2.50, 0.16], [-1.46, 0.12], [-1.42, 1.18], [-2.42, 1.24]] },
-    { id: 'P7', code: 'Plot 7', zone: 'D', ha: 5.0, iot: true,  pin: true,  poly: [[-1.38, 0.12], [-0.40, 0.14], [-0.36, 1.22], [-1.34, 1.18]] },
-    { id: 'P8', code: 'Plot 8', zone: 'D', ha: 5.0, iot: false, pin: false, poly: [[-0.32, 0.14], [0.58, 0.16], [0.62, 1.24], [-0.28, 1.22]] },
-    { id: 'P9', code: 'Plot 9', zone: 'E', ha: 5.0, iot: true,  pin: true,  poly: [[0.66, 0.16], [1.60, 0.20], [1.62, 1.20], [0.70, 1.24]] },
-    { id: 'P10', code: 'Plot 10', zone: 'E', ha: 5.0, iot: false, pin: false, poly: [[1.68, 0.20], [2.52, 0.24], [2.46, 1.12], [1.70, 1.18]] },
+  // Generic public demonstration paddy plain (open Peninsular agricultural plain — zero private client site!)
+  const DEMO_CENTER = { lat: 3.5320, lng: 101.1160 };
+  const DEG_LAT = 0.00185; // ~205 m
+  const DEG_LNG = 0.00215; // ~238 m
+
+  function buildDemoPlots() {
+    // 10 synthetic paddy plots (~5 Ha each) cleanly aligned across the generic paddy plain
+    const specs = [
+      { id: 'P1', code: 'Plot 1', zone: 'A', col: -2, row: 1, iot: true,  pin: true },
+      { id: 'P2', code: 'Plot 2', zone: 'A', col: -1, row: 1, iot: false, pin: false },
+      { id: 'P3', code: 'Plot 3', zone: 'B', col:  0, row: 1, iot: true,  pin: true },
+      { id: 'P4', code: 'Plot 4', zone: 'B', col:  1, row: 1, iot: false, pin: false },
+      { id: 'P5', code: 'Plot 5', zone: 'C', col:  2, row: 1, iot: true,  pin: true },
+      { id: 'P6', code: 'Plot 6', zone: 'C', col: -2, row: -1, iot: false, pin: false },
+      { id: 'P7', code: 'Plot 7', zone: 'D', col: -1, row: -1, iot: true,  pin: true },
+      { id: 'P8', code: 'Plot 8', zone: 'D', col:  0, row: -1, iot: false, pin: false },
+      { id: 'P9', code: 'Plot 9', zone: 'E', col:  1, row: -1, iot: true,  pin: true },
+      { id: 'P10', code: 'Plot 10', zone: 'E', col: 2, row: -1, iot: false, pin: false },
+    ];
+    return specs.map((sp) => {
+      const cLat = DEMO_CENTER.lat + sp.row * (DEG_LAT * 0.66);
+      const cLng = DEMO_CENTER.lng + sp.col * (DEG_LNG * 1.06);
+      const hLat = DEG_LAT * 0.46;
+      const hLng = DEG_LNG * 0.47;
+      const skew = (sp.col % 2) * 0.00012;
+      const ring = [
+        [cLat + hLat + skew, cLng - hLng],
+        [cLat + hLat - skew, cLng + hLng],
+        [cLat - hLat - skew, cLng + hLng],
+        [cLat - hLat + skew, cLng - hLng],
+      ];
+      return { ...sp, ha: 5.0, lat: cLat, lng: cLng, ring };
+    });
+  }
+
+  const DEMO_PLOTS = buildDemoPlots();
+
+  const DEMO_CANAL = [
+    [DEMO_CENTER.lat + 0.00015, DEMO_CENTER.lng - DEG_LNG * 2.8],
+    [DEMO_CENTER.lat - 0.00005, DEMO_CENTER.lng - DEG_LNG * 0.8],
+    [DEMO_CENTER.lat + 0.00010, DEMO_CENTER.lng + DEG_LNG * 1.0],
+    [DEMO_CENTER.lat - 0.00004, DEMO_CENTER.lng + DEG_LNG * 2.8],
+  ];
+
+  const DEMO_ROAD = [
+    [DEMO_CENTER.lat - DEG_LAT * 1.24, DEMO_CENTER.lng - DEG_LNG * 2.75],
+    [DEMO_CENTER.lat - DEG_LAT * 1.24, DEMO_CENTER.lng + DEG_LNG * 2.75],
   ];
 
   const state = {
@@ -404,23 +442,17 @@
     plotFilter: 'all',
     showBaseline: true,
     highlightCpm: false,
-    gisView: 'split', // 'split' | '2d' | '3d'
+    gisView: 'split',
+    basemap: 'hybrid', // 'hybrid' | 'satellite' | 'terrain'
     selectedPlotId: 'P3',
     duskMode: false,
     measureMode: false,
     measurePts: [],
     layers: { plots: true, canals: true, roads: true, iot: true, pins: true },
-    cam: { yaw: 0.42, pitch: 0.72, zoom: 1.0, autoSpin: true },
   };
 
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   const pick = (obj) => obj[state.lang] || obj.en;
-
-  function getPlotCentroid(poly) {
-    let sx = 0, sz = 0;
-    poly.forEach(([x, z]) => { sx += x; sz += z; });
-    return [sx / poly.length, sz / poly.length];
-  }
 
   /* ==================== I18N ==================== */
   function applyTranslations() {
@@ -437,7 +469,8 @@
   function renderAll() {
     renderDashboard();
     renderGraphs();
-    render2DMap();
+    updateLeafletOverlays();
+    updateThreePlotStyles();
     renderPlotInspector();
     renderModules();
   }
@@ -449,7 +482,6 @@
     const releasedPct = Math.round((s.releasedK / 5000) * 100);
     const remainingK = Math.max(0, 5000 - s.releasedK - s.pendingK);
 
-    // 5-KPI Executive Strip (faithful to DashboardPage.jsx)
     const kpiGrid = document.getElementById('epKpiGrid');
     if (kpiGrid) {
       kpiGrid.innerHTML = `
@@ -522,7 +554,7 @@
       `;
     }
 
-    // S-Curve Chart (Exact DashboardPage.jsx colors + Current Month vertical ReferenceLine!)
+    // S-Curve Chart
     const scurveEl = document.getElementById('epScurveChart');
     const readout = document.getElementById('epScurveReadout');
     if (readout) readout.textContent = `${s.monthLabel}: ${s.actual.toFixed(1)}% (Plan ${s.planned.toFixed(1)}%)`;
@@ -541,7 +573,6 @@
       });
 
       const curX = xAt(s.monthIdx);
-
       scurveEl.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
           ${[0, 25, 50, 75, 100].map((tk) => `
@@ -551,10 +582,8 @@
           ${PLANNED_SERIES.map((_, i) => `
             <text x="${xAt(i)}" y="${H - 7}" text-anchor="middle" font-size="11" fill="#64748b">M${i + 1}</text>
           `).join('')}
-          <!-- Vertical Current Month Reference Line -->
           <line x1="${curX}" y1="${padT - 4}" x2="${curX}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
           <text x="${curX}" y="${padT - 9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${state.lang === 'bm' ? `Semasa (${s.monthLabel})` : `Current (${s.monthLabel})`}</text>
-          <!-- Planned (Sky #0284c7), Forecast (Amber #f59e0b dashed), Actual (Emerald #10b981) -->
           <polyline fill="none" stroke="#0284c7" stroke-width="2.6" points="${pts(PLANNED_SERIES)}"/>
           <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 4" points="${pts(forecast)}"/>
           <polyline fill="none" stroke="#10b981" stroke-width="3.5" points="${pts(s.actualSeries)}"/>
@@ -575,7 +604,7 @@
       });
     }
 
-    // 10-Plot Progress & RM 5,000,000 Budget Tracker
+    // 10-Plot Budget Tracker
     const summaryLine = document.getElementById('epPlotsSummaryLine');
     if (summaryLine) {
       summaryLine.textContent =
@@ -588,15 +617,15 @@
     if (filterSel) {
       filterSel.innerHTML =
         `<option value="all">${state.lang === 'bm' ? 'Semua 10 Plot (50 Ha)' : 'All 10 Plots (50 Ha)'}</option>` +
-        MOCKUP_PLOTS.map((p) => `<option value="${p.id}" ${state.plotFilter === p.id ? 'selected' : ''}>${p.code} (5 Ha · RM 500k)</option>`).join('');
+        DEMO_PLOTS.map((p) => `<option value="${p.id}" ${state.plotFilter === p.id ? 'selected' : ''}>${p.code} (5 Ha · RM 500k)</option>`).join('');
       filterSel.value = state.plotFilter;
     }
 
     const plotsGrid = document.getElementById('epPlotsGrid');
     if (plotsGrid) {
-      const visible = MOCKUP_PLOTS.filter((p) => state.plotFilter === 'all' || p.id === state.plotFilter);
+      const visible = DEMO_PLOTS.filter((p) => state.plotFilter === 'all' || p.id === state.plotFilter);
       plotsGrid.innerHTML = visible.map((p) => {
-        const idx = MOCKUP_PLOTS.indexOf(p);
+        const idx = DEMO_PLOTS.indexOf(p);
         const pct = s.plotPct[idx];
         const apprK = s.plotApprK[idx];
         const pendK = s.plotPendK[idx];
@@ -625,9 +654,7 @@
 
       plotsGrid.querySelectorAll('[data-jump-plot]').forEach((card) => {
         card.addEventListener('click', () => {
-          state.selectedPlotId = card.getAttribute('data-jump-plot');
-          render2DMap();
-          renderPlotInspector();
+          selectPlot(card.getAttribute('data-jump-plot'));
           document.getElementById('map3d')?.scrollIntoView({ behavior: 'smooth' });
         });
       });
@@ -640,7 +667,6 @@
     const evmBadge = document.getElementById('epEvmBadge');
     if (evmBadge) evmBadge.textContent = `CPI ${s.cpi.toFixed(2)} • SPI ${s.spi.toFixed(2)}`;
 
-    // Chart A: BQ Budget vs Stacked (Actual Invoice + Open PO)
     const bqEl = document.getElementById('epBqChart');
     if (bqEl) {
       const W = 540, H = 225, padL = 44, padR = 14, padT = 14, padB = 30;
@@ -676,7 +702,6 @@
       `;
     }
 
-    // Chart B: Cumulative Cashflow Area/Line Chart
     const cfEl = document.getElementById('epCashflowChart');
     const cfReadout = document.getElementById('epCashflowReadout');
     const latestCf = s.cashflowAct[s.cashflowAct.length - 1];
@@ -709,7 +734,6 @@
       `;
     }
 
-    // Chart C: Resource Capacity Bar Chart with 90% Overload Threshold Line (from ResourcesPage.jsx)
     const capEl = document.getElementById('epCapacityChart');
     if (capEl) {
       const W = 540, H = 225, padL = 38, padR = 14, padT = 18, padB = 34;
@@ -737,14 +761,12 @@
               </g>
             `;
           }).join('')}
-          <!-- 90% Overload Threshold Reference Line -->
           <line x1="${padL}" y1="${y90}" x2="${W - padR}" y2="${y90}" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 4"/>
           <text x="${W - padR - 4}" y="${y90 - 5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#e11d48">90% Limit</text>
         </svg>
       `;
     }
 
-    // Chart D: Compact WBS & CPM Gantt
     const ganttEl = document.getElementById('epGanttList');
     if (ganttEl) {
       ganttEl.innerHTML = WBS_BASE.map((w, i) => {
@@ -770,324 +792,587 @@
     }
   }
 
-  /* ==================== 3A. SYNCHRONIZED 2D SATELLITE GIS MAP ==================== */
-  function render2DMap() {
-    const stage = document.getElementById('ep2dStage');
-    if (!stage) return;
+  /* ==================== 3A. REAL LEAFLET 2D EARTH & TERRAIN MAP ==================== */
+  const TILE_CONFIGS = {
+    hybrid: {
+      leafletUrl: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+      subdomains: ['0', '1', '2', '3'],
+      attr: 'Earth Hybrid Tiles',
+      tileUrl3D: (tx, ty, z, sub) => `https://mt${sub}.google.com/vt/lyrs=y&x=${tx}&y=${ty}&z=${z}`,
+    },
+    satellite: {
+      leafletUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      subdomains: [],
+      attr: 'Esri World Imagery',
+      tileUrl3D: (tx, ty, z) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`,
+    },
+    terrain: {
+      leafletUrl: 'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
+      subdomains: ['0', '1', '2', '3'],
+      attr: 'Earth Relief Terrain Tiles',
+      tileUrl3D: (tx, ty, z, sub) => `https://mt${sub}.google.com/vt/lyrs=p&x=${tx}&y=${ty}&z=${z}`,
+    },
+  };
+
+  let leafMap = null;
+  let leafTileLayer = null;
+  let leafOverlayGroup = null;
+  let leafMeasureGroup = null;
+
+  function initLeafletMap() {
+    const el = document.getElementById('ep2dMap');
+    if (!el || typeof window.L === 'undefined') return;
+    const L = window.L;
+
+    leafMap = L.map(el, {
+      center: [DEMO_CENTER.lat, DEMO_CENTER.lng],
+      zoom: 15,
+      zoomControl: true,
+      attributionControl: false,
+    });
+
+    leafOverlayGroup = L.layerGroup().addTo(leafMap);
+    leafMeasureGroup = L.layerGroup().addTo(leafMap);
+
+    setLeafletBasemap(state.basemap);
+
+    leafMap.on('click', (e) => {
+      if (!state.measureMode) return;
+      state.measurePts = state.measurePts.length >= 2 ? [e.latlng] : [...state.measurePts, e.latlng];
+      updateMeasureLayer();
+    });
+
+    updateLeafletOverlays();
+  }
+
+  function setLeafletBasemap(key) {
+    if (!leafMap || typeof window.L === 'undefined') return;
+    const L = window.L;
+    const cfg = TILE_CONFIGS[key] || TILE_CONFIGS.hybrid;
+    if (leafTileLayer) leafMap.removeLayer(leafTileLayer);
+    leafTileLayer = L.tileLayer(cfg.leafletUrl, {
+      subdomains: cfg.subdomains.length ? cfg.subdomains : 'abc',
+      maxZoom: 19,
+    }).addTo(leafMap);
+  }
+
+  function updateMeasureLayer() {
+    const readout = document.getElementById('epMeasureReadout');
+    if (readout) {
+      readout.style.display = state.measureMode ? 'inline-flex' : 'none';
+    }
+    if (!leafMeasureGroup || typeof window.L === 'undefined') return;
+    const L = window.L;
+    leafMeasureGroup.clearLayers();
+    if (!state.measureMode) return;
+
+    state.measurePts.forEach((pt) => {
+      L.circleMarker(pt, {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#f59e0b',
+        fillOpacity: 1,
+      }).addTo(leafMeasureGroup);
+    });
+
+    if (state.measurePts.length === 2) {
+      L.polyline(state.measurePts, {
+        color: '#fbbf24',
+        weight: 3,
+        dashArray: '7 5',
+      }).addTo(leafMeasureGroup);
+      const dist = Math.round(leafMap.distance(state.measurePts[0], state.measurePts[1]));
+      if (readout) readout.textContent = dist >= 1000 ? `${(dist / 1000).toFixed(2)} km` : `${dist} m`;
+    } else if (readout) {
+      readout.textContent = state.lang === 'bm' ? 'Klik 2 titik di peta' : 'Click 2 points on map';
+    }
+  }
+
+  function updateLeafletOverlays() {
+    if (!leafOverlayGroup || typeof window.L === 'undefined') return;
+    const L = window.L;
+    const s = SCENARIOS[state.scenario];
+    leafOverlayGroup.clearLayers();
+
+    if (state.layers.canals) {
+      L.polyline(DEMO_CANAL, { color: '#0284c7', weight: 8, opacity: 0.78 }).addTo(leafOverlayGroup);
+      L.polyline(DEMO_CANAL, { color: '#38bdf8', weight: 3, dashArray: '8 6', opacity: 0.9 }).addTo(leafOverlayGroup);
+    }
+
+    if (state.layers.roads) {
+      L.polyline(DEMO_ROAD, { color: '#475569', weight: 6, opacity: 0.88 }).addTo(leafOverlayGroup);
+      L.polyline(DEMO_ROAD, { color: '#f8fafc', weight: 1.5, dashArray: '6 6', opacity: 0.85 }).addTo(leafOverlayGroup);
+    }
+
+    if (state.layers.plots) {
+      DEMO_PLOTS.forEach((p, idx) => {
+        const pct = s.plotPct[idx];
+        const st = getStatusColor(pct);
+        const isSel = p.id === state.selectedPlotId;
+
+        const poly = L.polygon(p.ring, {
+          color: isSel ? '#ffffff' : '#67e8f9',
+          weight: isSel ? 3 : 1.6,
+          fillColor: st.hex,
+          fillOpacity: isSel ? 0.62 : 0.36,
+        }).addTo(leafOverlayGroup);
+
+        poly.bindTooltip(`${p.id} · ${pct}%`, {
+          permanent: true,
+          direction: 'center',
+          className: 'ep-leaflet-label',
+        });
+
+        poly.on('click', () => {
+          if (state.measureMode) return;
+          selectPlot(p.id);
+        });
+      });
+    }
+
+    if (state.layers.iot) {
+      DEMO_PLOTS.filter((p) => p.iot).forEach((p) => {
+        L.circleMarker([p.lat + 0.00042, p.lng + 0.00052], {
+          radius: 6,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: '#f59e0b',
+          fillOpacity: 1,
+        })
+          .bindTooltip(`${p.code} • IoT Telemetry Node (Mockup)`)
+          .addTo(leafOverlayGroup);
+      });
+    }
+
+    if (state.layers.pins) {
+      DEMO_PLOTS.filter((p) => p.pin).forEach((p) => {
+        L.circleMarker([p.lat - 0.00038, p.lng - 0.00052], {
+          radius: 5,
+          color: '#ffffff',
+          weight: 1.8,
+          fillColor: '#2563eb',
+          fillOpacity: 1,
+        })
+          .bindTooltip(`${p.code} • Geotagged Field Photo (Mockup)`)
+          .addTo(leafOverlayGroup);
+      });
+    }
+
+    updateMeasureLayer();
+  }
+
+  /* ==================== 3B. REAL THREE.JS WEBGL 3D EARTH TERRAIN ==================== */
+  function latLngToMercatorPx(lat, lng, zoom) {
+    const scale = 256 * Math.pow(2, zoom);
+    const x = ((lng + 180) / 360) * scale;
+    const sinLat = Math.sin((lat * Math.PI) / 180);
+    const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
+    return { x, y };
+  }
+
+  const threeState = {
+    renderer: null,
+    scene: null,
+    camera: null,
+    groundMat: null,
+    ambientLight: null,
+    sunLight: null,
+    tileCancel: null,
+    plotMeshes: [],
+    iotGroup: null,
+    pinGroup: null,
+    canalGroup: null,
+    roadGroup: null,
+    beacons: [],
+    theta: 0.42,
+    phi: 0.86,
+    radius: 17.5,
+    autoRotate: true,
+    gridMeta: null,
+  };
+
+  function stitchEarthCanvasTexture(meta, basemapKey) {
+    const THREE = window.THREE;
+    const cfg = TILE_CONFIGS[basemapKey] || TILE_CONFIGS.hybrid;
+    const tilesX = meta.maxTx - meta.minTx + 1;
+    const tilesY = meta.maxTy - meta.minTy + 1;
+    const c = document.createElement('canvas');
+    c.width = tilesX * 256;
+    c.height = tilesY * 256;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#2d533d';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+
+    let cancelled = false;
+    let idx = 0;
+    for (let ty = meta.minTy; ty <= meta.maxTy; ty++) {
+      for (let tx = meta.minTx; tx <= meta.maxTx; tx++) {
+        const sub = idx % 4;
+        idx++;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const dx = (tx - meta.minTx) * 256;
+        const dy = (ty - meta.minTy) * 256;
+        img.onload = () => {
+          if (cancelled) return;
+          ctx.drawImage(img, dx, dy, 256, 256);
+          tex.needsUpdate = true;
+        };
+        img.src = cfg.tileUrl3D(tx, ty, meta.zoom, sub);
+      }
+    }
+
+    return { texture: tex, cancel: () => { cancelled = true; } };
+  }
+
+  function initThreeScene() {
+    const mount = document.getElementById('ep3dMount');
+    if (!mount || typeof window.THREE === 'undefined') return;
+    const THREE = window.THREE;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    } catch {
+      mount.innerHTML = '<div style="padding:24px;text-align:center;color:#475569;font-size:13px;">WebGL 3D view unavailable in this browser.</div>';
+      return;
+    }
+
+    const w = mount.clientWidth || 560;
+    const h = mount.clientHeight || 430;
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xdbeafe);
+    scene.fog = new THREE.FogExp2(0xdbeafe, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 140);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+    scene.add(ambientLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.12);
+    sunLight.position.set(14, 24, 12);
+    sunLight.castShadow = true;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.35);
+    fillLight.position.set(-12, 10, -10);
+    scene.add(fillLight);
+
+    // Compute exact Web Mercator tile window around DEMO_PLOTS
+    const allLats = DEMO_PLOTS.flatMap((p) => p.ring.map((pt) => pt[0]));
+    const allLngs = DEMO_PLOTS.flatMap((p) => p.ring.map((pt) => pt[1]));
+    const zoom = 16;
+    const nwPx = latLngToMercatorPx(Math.max(...allLats), Math.min(...allLngs), zoom);
+    const sePx = latLngToMercatorPx(Math.min(...allLats), Math.max(...allLngs), zoom);
+
+    const minTx = Math.floor(nwPx.x / 256) - 1;
+    const maxTx = Math.floor(sePx.x / 256) + 1;
+    const minTy = Math.floor(nwPx.y / 256) - 1;
+    const maxTy = Math.floor(sePx.y / 256) + 1;
+
+    const gridMinX = minTx * 256;
+    const gridMinY = minTy * 256;
+    const gridW = (maxTx - minTx + 1) * 256;
+    const gridH = (maxTy - minTy + 1) * 256;
+
+    const worldScale = 22 / Math.max(gridW, gridH);
+    const planeW = gridW * worldScale;
+    const planeD = gridH * worldScale;
+
+    const project = (lat, lng) => {
+      const px = latLngToMercatorPx(lat, lng, zoom);
+      return {
+        x: ((px.x - gridMinX) / gridW - 0.5) * planeW,
+        z: ((px.y - gridMinY) / gridH - 0.5) * planeD,
+      };
+    };
+
+    threeState.gridMeta = { minTx, maxTx, minTy, maxTy, zoom, planeW, planeD, project };
+
+    // 1. Stitched Real Earth Satellite / Hybrid / Terrain Ground Plane
+    const bundle = stitchEarthCanvasTexture(threeState.gridMeta, state.basemap);
+    threeState.tileCancel = bundle.cancel;
+
+    const groundMat = new THREE.MeshStandardMaterial({
+      map: bundle.texture,
+      roughness: 0.92,
+      metalness: 0.04,
+    });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(planeW, planeD), groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Dark Slate 3D Terrain Pedestal Slab (exact match to RumahUnjah3DScene.jsx!)
+    const pedestal = new THREE.Mesh(
+      new THREE.BoxGeometry(planeW + 0.16, 0.72, planeD + 0.16),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 })
+    );
+    pedestal.position.y = -0.37;
+    scene.add(pedestal);
+
+    // 2. Irrigation Canal Ribbon
+    const canalGroup = new THREE.Group();
+    for (let i = 0; i < DEMO_CANAL.length - 1; i++) {
+      const a = project(DEMO_CANAL[i][0], DEMO_CANAL[i][1]);
+      const b = project(DEMO_CANAL[i + 1][0], DEMO_CANAL[i + 1][1]);
+      const len = Math.hypot(b.x - a.x, b.z - a.z);
+      const seg = new THREE.Mesh(
+        new THREE.BoxGeometry(len, 0.04, 0.24),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.78, roughness: 0.25 })
+      );
+      seg.position.set((a.x + b.x) / 2, 0.03, (a.z + b.z) / 2);
+      seg.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+      canalGroup.add(seg);
+    }
+    scene.add(canalGroup);
+
+    // 3. Farm Access Road Ribbon
+    const roadGroup = new THREE.Group();
+    const rA = project(DEMO_ROAD[0][0], DEMO_ROAD[0][1]);
+    const rB = project(DEMO_ROAD[1][0], DEMO_ROAD[1][1]);
+    const rLen = Math.hypot(rB.x - rA.x, rB.z - rA.z);
+    const roadMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(rLen, 0.04, 0.22),
+      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 })
+    );
+    roadMesh.position.set((rA.x + rB.x) / 2, 0.03, (rA.z + rB.z) / 2);
+    roadGroup.add(roadMesh);
+    scene.add(roadGroup);
+
+    // 4. Extruded 3D Plot Polygons + Glowing Cyan Wireframes + IoT Masts + GPS Pins
+    const iotGroup = new THREE.Group();
+    const pinGroup = new THREE.Group();
+    const plotMeshes = [];
+    const beacons = [];
     const s = SCENARIOS[state.scenario];
 
-    // Map world [-2.9..2.9, -1.75..1.75] into SVG 600x410
-    const mapX = (wx) => ((wx + 2.95) / 5.9) * 600;
-    const mapY = (wz) => ((wz + 1.75) / 3.5) * 410;
+    DEMO_PLOTS.forEach((plot, idx) => {
+      const pct = s.plotPct[idx];
+      const st = getStatusColor(pct);
+      const extrudeH = 0.14 + (pct / 100) * 0.28;
 
-    const mPts = state.measurePts;
-    let measureDistM = 0;
-    if (mPts.length === 2) {
-      const dx = (mPts[1].wx - mPts[0].wx) * 185; // ~185m per world unit
-      const dz = (mPts[1].wz - mPts[0].wz) * 185;
-      measureDistM = Math.round(Math.hypot(dx, dz));
-    }
-    const mReadout = document.getElementById('epMeasureReadout');
-    if (mReadout) {
-      mReadout.style.display = state.measureMode ? 'inline-flex' : 'none';
-      mReadout.textContent = mPts.length === 2
-        ? `${measureDistM} m`
-        : (state.lang === 'bm' ? 'Klik 2 titik di peta 2D' : 'Click 2 points on 2D map');
-    }
+      const shape = new THREE.Shape();
+      plot.ring.forEach(([lat, lng], pIdx) => {
+        const pt = project(lat, lng);
+        if (pIdx === 0) shape.moveTo(pt.x, -pt.z);
+        else shape.lineTo(pt.x, -pt.z);
+      });
+      shape.closePath();
 
-    stage.innerHTML = `
-      <svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" id="ep2dSvg" style="cursor:${state.measureMode ? 'crosshair' : 'pointer'};">
-        <defs>
-          <pattern id="epSatTex" width="44" height="44" patternUnits="userSpaceOnUse">
-            <rect width="44" height="44" fill="#2c533c"/>
-            <circle cx="9" cy="11" r="6" fill="#254834" opacity="0.65"/>
-            <circle cx="31" cy="24" r="9" fill="#346246" opacity="0.5"/>
-            <circle cx="19" cy="36" r="5" fill="#21402e" opacity="0.55"/>
-            <path d="M0 22 H44 M22 0 V44" stroke="#3c6e4f" stroke-width="0.6" opacity="0.25"/>
-          </pattern>
-        </defs>
-        <rect width="600" height="410" fill="url(#epSatTex)"/>
-        <!-- Surrounding mockup tropical foliage patches -->
-        <ellipse cx="45" cy="48" rx="68" ry="34" fill="#1f3d2b" opacity="0.6"/>
-        <ellipse cx="555" cy="60" rx="74" ry="38" fill="#1f3d2b" opacity="0.55"/>
-        <ellipse cx="535" cy="368" rx="90" ry="40" fill="#1c3828" opacity="0.6"/>
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: extrudeH, bevelEnabled: false });
+      const mat = new THREE.MeshStandardMaterial({
+        color: st.num,
+        roughness: 0.42,
+        metalness: 0.12,
+        transparent: true,
+        opacity: plot.id === state.selectedPlotId ? 0.78 : 0.46,
+        emissive: st.num,
+        emissiveIntensity: plot.id === state.selectedPlotId ? 0.34 : 0.08,
+      });
 
-        <!-- Drainage Canal & Winding Mockup River -->
-        ${state.layers.canals ? `
-          <path d="M 10 ${mapY(-0.04)} C 180 ${mapY(-0.14)}, 380 ${mapY(0.06)}, 590 ${mapY(-0.02)}"
-            fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round" opacity="0.82"/>
-          <path d="M 10 ${mapY(-0.04)} C 180 ${mapY(-0.14)}, 380 ${mapY(0.06)}, 590 ${mapY(-0.02)}"
-            fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="14 10" opacity="0.72"/>
-        ` : ''}
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.y = 0.02;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
 
-        <!-- Perimeter Farm Access Road -->
-        ${state.layers.roads ? `
-          <path d="M ${mapX(-2.65)} ${mapY(1.42)} L ${mapX(2.65)} ${mapY(1.36)}"
-            fill="none" stroke="#64748b" stroke-width="11" stroke-linecap="round"/>
-          <path d="M ${mapX(-2.65)} ${mapY(1.42)} L ${mapX(2.65)} ${mapY(1.36)}"
-            fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.8"/>
-        ` : ''}
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: plot.id === state.selectedPlotId ? 0xffffff : 0x67e8f9,
+      });
+      const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+      mesh.add(wire);
 
-        <!-- Irregular Polygonal Plots P1-P10 -->
-        ${state.layers.plots ? MOCKUP_PLOTS.map((p, idx) => {
-          const pct = s.plotPct[idx];
-          const st = getStatusColor(pct);
-          const isSel = p.id === state.selectedPlotId;
-          const ptsStr = p.poly.map(([wx, wz]) => `${mapX(wx).toFixed(1)},${mapY(wz).toFixed(1)}`).join(' ');
-          const [cx, cz] = getPlotCentroid(p.poly);
-          return `
-            <g data-2d-plot="${p.id}">
-              <polygon points="${ptsStr}" fill="${st.hex}" fill-opacity="${isSel ? '0.68' : '0.42'}"
-                stroke="${isSel ? '#ffffff' : '#67e8f9'}" stroke-width="${isSel ? '3' : '1.4'}"/>
-              <text x="${mapX(cx)}" y="${mapY(cz) - 2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${p.id}</text>
-              <text x="${mapX(cx)}" y="${mapY(cz) + 11}" text-anchor="middle" font-size="10" font-weight="600" fill="#ecfdf5">${pct}%</text>
-              ${state.layers.iot && p.iot ? `<circle cx="${mapX(cx) + 22}" cy="${mapY(cz) - 18}" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.6"/>` : ''}
-              ${state.layers.pins && p.pin ? `<circle cx="${mapX(cx) - 22}" cy="${mapY(cz) - 16}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>` : ''}
-            </g>
-          `;
-        }).join('') : ''}
+      mesh.userData = { plotId: plot.id, idx, wireMat: edgeMat };
+      scene.add(mesh);
+      plotMeshes.push(mesh);
 
-        <!-- Measure Distance Line -->
-        ${state.measureMode && mPts.length > 0 ? `
-          ${mPts.length === 2 ? `
-            <line x1="${mapX(mPts[0].wx)}" y1="${mapY(mPts[0].wz)}" x2="${mapX(mPts[1].wx)}" y2="${mapY(mPts[1].wz)}"
-              stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
-          ` : ''}
-          ${mPts.map((pt) => `<circle cx="${mapX(pt.wx)}" cy="${mapY(pt.wz)}" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>`).join('')}
-        ` : ''}
-      </svg>
-    `;
+      const c = project(plot.lat, plot.lng);
+      if (plot.iot) {
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.035, 0.045, 1.05, 8),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.3 })
+        );
+        pole.position.set(c.x + 0.35, 0.55, c.z - 0.3);
+        iotGroup.add(pole);
 
-    const svg = document.getElementById('ep2dSvg');
-    if (svg) {
-      svg.addEventListener('click', (e) => {
-        if (state.measureMode) {
-          const rect = svg.getBoundingClientRect();
-          const sx = ((e.clientX - rect.left) / rect.width) * 600;
-          const sy = ((e.clientY - rect.top) / rect.height) * 410;
-          const wx = (sx / 600) * 5.9 - 2.95;
-          const wz = (sy / 410) * 3.5 - 1.75;
-          state.measurePts = state.measurePts.length >= 2 ? [{ wx, wz }] : [...state.measurePts, { wx, wz }];
-          render2DMap();
-          return;
+        const beacon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 14, 14),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 })
+        );
+        beacon.position.set(c.x + 0.35, 1.12, c.z - 0.3);
+        iotGroup.add(beacon);
+        beacons.push(beacon);
+      }
+
+      if (plot.pin) {
+        const pin = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 12, 12),
+          new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.5 })
+        );
+        pin.position.set(c.x - 0.35, 0.52, c.z + 0.28);
+        pinGroup.add(pin);
+      }
+    });
+
+    scene.add(iotGroup);
+    scene.add(pinGroup);
+
+    threeState.renderer = renderer;
+    threeState.scene = scene;
+    threeState.camera = camera;
+    threeState.groundMat = groundMat;
+    threeState.ambientLight = ambientLight;
+    threeState.sunLight = sunLight;
+    threeState.plotMeshes = plotMeshes;
+    threeState.iotGroup = iotGroup;
+    threeState.pinGroup = pinGroup;
+    threeState.canalGroup = canalGroup;
+    threeState.roadGroup = roadGroup;
+    threeState.beacons = beacons;
+
+    // Pointer Orbit + Raycaster Click Picking
+    const dom = renderer.domElement;
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let dragging = false, moved = false, lx = 0, ly = 0;
+
+    dom.addEventListener('pointerdown', (e) => {
+      dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+      dom.setPointerCapture(e.pointerId);
+    });
+    dom.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+      threeState.theta -= dx * 0.0075;
+      threeState.phi = Math.max(0.14, Math.min(1.38, threeState.phi - dy * 0.0065));
+      lx = e.clientX; ly = e.clientY;
+    });
+    dom.addEventListener('pointerup', (e) => {
+      dragging = false;
+      if (!moved) {
+        const r = dom.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(plotMeshes, false);
+        if (hits.length > 0 && hits[0].object.userData.plotId) {
+          selectPlot(hits[0].object.userData.plotId);
         }
-        const g = e.target.closest('[data-2d-plot]');
-        if (g) {
-          state.selectedPlotId = g.getAttribute('data-2d-plot');
-          render2DMap();
-          renderPlotInspector();
-        }
-      });
-    }
-  }
-
-  /* ==================== 3B. REAL-TIME 3D EXTRUDED TERRAIN ENGINE ==================== */
-  const canvas = document.getElementById('ep3dCanvas');
-  const ctx = canvas ? canvas.getContext('2d') : null;
-  let hitPolygons = [];
-
-  function project3D(x, y, z, cw, ch) {
-    const cy = Math.cos(state.cam.yaw);
-    const sy = Math.sin(state.cam.yaw);
-    const cp = Math.cos(state.cam.pitch);
-    const sp = Math.sin(state.cam.pitch);
-
-    const rx = x * cy - z * sy;
-    const rz = x * sy + z * cy;
-    const ry = y * cp - rz * sp;
-    const fz = y * sp + rz * cp;
-
-    const fov = Math.min(cw, ch) * 1.18 * state.cam.zoom;
-    const dist = 7.2;
-    const scale = fov / Math.max(1.6, dist + fz);
-    return { x: cw * 0.5 + rx * scale, y: ch * 0.54 - ry * scale, depth: fz, scale };
-  }
-
-  function drawPoly(pts, fill, stroke, lineW) {
-    ctx.beginPath();
-    pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.closePath();
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = lineW || 1;
-      ctx.stroke();
-    }
-  }
-
-  function extrudePolygon(poly2D, y0, h, style, cw, ch) {
-    const base = poly2D.map(([x, z]) => project3D(x, y0, z, cw, ch));
-    const top = poly2D.map(([x, z]) => project3D(x, y0 + h, z, cw, ch));
-    const n = poly2D.length;
-    const faces = [];
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      faces.push({
-        pts: [base[i], base[j], top[j], top[i]],
-        d: (base[i].depth + base[j].depth) / 2,
-        col: i % 2 === 0 ? style.sideA : style.sideB,
-      });
-    }
-    faces.sort((a, b) => b.d - a.d);
-    faces.forEach((f) => drawPoly(f.pts, f.col, style.edge, 0.9));
-    drawPoly(top, style.top, style.topEdge, style.edgeW || 1.2);
-    return top;
-  }
-
-  function pointInPoly(px, py, poly) {
-    let inside = false;
-    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      const xi = poly[i].x, yi = poly[i].y;
-      const xj = poly[j].x, yj = poly[j].y;
-      const intersect = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi + 0.0001) + xi;
-      if (intersect) inside = !inside;
-    }
-    return inside;
-  }
-
-  function render3DScene(now) {
-    if (!ctx || !canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width > 10 && rect.height > 10) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = Math.round(rect.width);
-      const ch = Math.round(rect.height);
-      if (canvas.width !== cw * dpr || canvas.height !== ch * dpr) {
-        canvas.width = cw * dpr;
-        canvas.height = ch * dpr;
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+    dom.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      threeState.radius = Math.max(9.5, Math.min(28, threeState.radius + e.deltaY * 0.012));
+    }, { passive: false });
 
-      // Sky gradient (Day vs Dusk like RumahUnjah3DScene.jsx!)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, ch);
-      if (state.duskMode) {
-        skyGrad.addColorStop(0, '#0f172a');
-        skyGrad.addColorStop(0.65, '#1e293b');
-        skyGrad.addColorStop(1, '#334155');
-      } else {
-        skyGrad.addColorStop(0, '#bae6fd');
-        skyGrad.addColorStop(0.55, '#dbeafe');
-        skyGrad.addColorStop(1, '#ecfdf5');
+    // Responsive resize observer
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => resizeThree()).observe(mount);
+    }
+    window.addEventListener('resize', resizeThree);
+
+    // Animation loop
+    const animate = (now) => {
+      requestAnimationFrame(animate);
+      if (threeState.autoRotate && !dragging) {
+        threeState.theta += 0.0024;
       }
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, cw, ch);
+      const { radius, phi, theta } = threeState;
+      camera.position.set(
+        radius * Math.sin(phi) * Math.sin(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.cos(theta)
+      );
+      camera.lookAt(0, 0.1, 0);
 
-      if (state.cam.autoSpin) state.cam.yaw += 0.0038;
-
-      // 1. Slate 3D Terrain Pedestal Slab (mirrors pedestal BoxGeometry #334155 in RumahUnjah3DScene.jsx)
-      const slabRect = [[-2.95, -1.72], [2.95, -1.72], [2.95, 1.72], [-2.95, 1.72]];
-      extrudePolygon(slabRect, -0.26, 0.26, {
-        top: state.duskMode ? '#1e3a2f' : '#2f5a42',
-        sideA: '#334155',
-        sideB: '#1e293b',
-        edge: '#0f172a',
-        topEdge: '#475569',
-        edgeW: 1.2,
-      }, cw, ch);
-
-      // Procedural aerial terrain mottling (subtle agricultural texture patches)
-      const patches = [
-        [[-2.75, -1.6], [-0.9, -1.6], [-1.0, -0.4], [-2.75, -0.35], state.duskMode ? 'rgba(20,83,45,0.45)' : 'rgba(52,110,74,0.55)'],
-        [[0.4, -1.62], [2.75, -1.55], [2.75, -0.35], [0.5, -0.32], state.duskMode ? 'rgba(22,78,60,0.45)' : 'rgba(42,92,64,0.55)'],
-        [[-2.7, 0.22], [2.75, 0.25], [2.75, 1.58], [-2.7, 1.58], state.duskMode ? 'rgba(17,64,48,0.4)' : 'rgba(38,85,58,0.5)'],
-      ];
-      patches.forEach((pa) => {
-        const pts = pa.slice(0, 4).map(([x, z]) => project3D(x, 0.004, z, cw, ch));
-        drawPoly(pts, pa[4], null);
+      beacons.forEach((b, i) => {
+        const sc = 1 + Math.sin(now * 0.005 + i) * 0.22;
+        b.scale.set(sc, sc, sc);
       });
 
-      // 2. Irrigation Canal / Stream
-      if (state.layers.canals) {
-        const pulse = Math.sin(now * 0.003) * 0.08;
-        const canal = [[-2.92, -0.14], [2.92, -0.10], [2.92, 0.12], [-2.92, 0.08]].map(([x, z]) => project3D(x, 0.012, z, cw, ch));
-        drawPoly(canal, `rgba(14, 165, 233, ${0.78 + pulse})`, '#38bdf8', 1.2);
-      }
+      renderer.render(scene, camera);
+    };
+    requestAnimationFrame(animate);
+  }
 
-      // 3. Perimeter Farm Access Road
-      if (state.layers.roads) {
-        const road = [[-2.85, 1.32], [2.85, 1.28], [2.85, 1.48], [-2.85, 1.52]].map(([x, z]) => project3D(x, 0.015, z, cw, ch));
-        drawPoly(road, '#64748b', '#94a3b8', 0.9);
-      }
+  function resizeThree() {
+    const mount = document.getElementById('ep3dMount');
+    if (!mount || !threeState.renderer || !threeState.camera) return;
+    const w = mount.clientWidth;
+    const h = mount.clientHeight;
+    if (w < 10 || h < 10) return;
+    threeState.camera.aspect = w / h;
+    threeState.camera.updateProjectionMatrix();
+    threeState.renderer.setSize(w, h);
+  }
 
-      // 4. Depth-Sorted Extruded Irregular Plot Polygons + Glowing Cyan Wireframes + IoT Masts
-      hitPolygons = [];
-      const s = SCENARIOS[state.scenario];
-      if (state.layers.plots) {
-        const sorted = MOCKUP_PLOTS.map((p, idx) => {
-          const [cx, cz] = getPlotCentroid(p.poly);
-          return { plot: p, idx, cx, cz, center: project3D(cx, 0.12, cz, cw, ch) };
-        }).sort((a, b) => b.center.depth - a.center.depth);
+  function setThreeBasemap(key) {
+    if (!threeState.groundMat || !threeState.gridMeta) return;
+    if (threeState.tileCancel) threeState.tileCancel();
+    const bundle = stitchEarthCanvasTexture(threeState.gridMeta, key);
+    threeState.tileCancel = bundle.cancel;
+    if (threeState.groundMat.map) threeState.groundMat.map.dispose();
+    threeState.groundMat.map = bundle.texture;
+    threeState.groundMat.needsUpdate = true;
+  }
 
-        sorted.forEach(({ plot, idx, cx, cz }) => {
-          const pct = s.plotPct[idx];
-          const st = getStatusColor(pct);
-          const isSel = plot.id === state.selectedPlotId;
-          const h = 0.09 + (pct / 100) * 0.25;
+  function updateThreePlotStyles() {
+    if (!threeState.plotMeshes.length) return;
+    const s = SCENARIOS[state.scenario];
 
-          const topPoly = extrudePolygon(plot.poly, 0.01, h, {
-            top: isSel ? st.hex : st.hex + 'cc',
-            sideA: st.sideA,
-            sideB: st.sideB,
-            edge: isSel ? '#ffffff' : '#67e8f9',
-            topEdge: isSel ? '#ffffff' : '#67e8f9',
-            edgeW: isSel ? 2.6 : 1.15,
-          }, cw, ch);
+    threeState.plotMeshes.forEach((mesh) => {
+      const { plotId, idx, wireMat } = mesh.userData;
+      const pct = s.plotPct[idx];
+      const st = getStatusColor(pct);
+      const isSel = plotId === state.selectedPlotId;
+      mesh.visible = state.layers.plots;
+      mesh.material.color.setHex(st.num);
+      mesh.material.emissive.setHex(st.num);
+      mesh.material.opacity = isSel ? 0.8 : 0.44;
+      mesh.material.emissiveIntensity = isSel ? 0.36 : 0.08;
+      mesh.scale.z = (0.14 + (pct / 100) * 0.28) / (0.14 + (SCENARIOS.m6.plotPct[idx] / 100) * 0.28 || 0.14);
+      wireMat.color.setHex(isSel ? 0xffffff : 0x67e8f9);
+    });
 
-          hitPolygons.push({ id: plot.id, poly: topPoly });
+    if (threeState.iotGroup) threeState.iotGroup.visible = state.layers.iot;
+    if (threeState.pinGroup) threeState.pinGroup.visible = state.layers.pins;
+    if (threeState.canalGroup) threeState.canalGroup.visible = state.layers.canals;
+    if (threeState.roadGroup) threeState.roadGroup.visible = state.layers.roads;
+  }
 
-          const lbl = project3D(cx, h + 0.04, cz, cw, ch);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 11.5px "Instrument Sans", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(plot.id, lbl.x, lbl.y - 2);
-          ctx.font = '600 9.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = 'rgba(255,255,255,0.92)';
-          ctx.fillText(`${pct}%`, lbl.x, lbl.y + 10);
-
-          // 3D IoT Telemetry Beacon Pole (mirrors RumahUnjah3DScene.jsx)
-          if (state.layers.iot && plot.iot) {
-            const bBase = project3D(cx + 0.24, h + 0.01, cz - 0.22, cw, ch);
-            const bTip  = project3D(cx + 0.24, h + 0.56, cz - 0.22, cw, ch);
-            ctx.strokeStyle = '#f8fafc';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(bBase.x, bBase.y);
-            ctx.lineTo(bTip.x, bTip.y);
-            ctx.stroke();
-
-            const glowR = 6 + Math.sin(now * 0.005 + idx) * 2.5;
-            ctx.beginPath();
-            ctx.arc(bTip.x, bTip.y, glowR, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(245, 158, 11, 0.34)';
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(bTip.x, bTip.y, 3.8, 0, Math.PI * 2);
-            ctx.fillStyle = '#fbbf24';
-            ctx.fill();
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-          }
-
-          // GPS Photo Pin Marker
-          if (state.layers.pins && plot.pin) {
-            const pPos = project3D(cx - 0.24, h + 0.14, cz - 0.18, cw, ch);
-            ctx.beginPath();
-            ctx.arc(pPos.x, pPos.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#3b82f6';
-            ctx.fill();
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 1.3;
-            ctx.stroke();
-          }
-        });
-      }
+  function applyDuskLighting() {
+    if (!threeState.scene || typeof window.THREE === 'undefined') return;
+    const THREE = window.THREE;
+    const bgHex = state.duskMode ? 0x0f172a : 0xdbeafe;
+    threeState.scene.background = new THREE.Color(bgHex);
+    threeState.scene.fog = new THREE.FogExp2(bgHex, state.duskMode ? 0.018 : 0.012);
+    if (threeState.ambientLight) threeState.ambientLight.intensity = state.duskMode ? 0.45 : 0.95;
+    if (threeState.sunLight) {
+      threeState.sunLight.color.setHex(state.duskMode ? 0xf59e0b : 0xfffbeb);
+      threeState.sunLight.intensity = state.duskMode ? 0.72 : 1.12;
     }
-    requestAnimationFrame(render3DScene);
+  }
+
+  function selectPlot(plotId) {
+    state.selectedPlotId = plotId;
+    updateLeafletOverlays();
+    updateThreePlotStyles();
+    renderPlotInspector();
   }
 
   /* ==================== PLOT INSPECTOR ==================== */
@@ -1095,8 +1380,8 @@
     const el = document.getElementById('epPlotInspector');
     if (!el) return;
     const s = SCENARIOS[state.scenario];
-    const idx = Math.max(0, MOCKUP_PLOTS.findIndex((x) => x.id === state.selectedPlotId));
-    const p = MOCKUP_PLOTS[idx];
+    const idx = Math.max(0, DEMO_PLOTS.findIndex((x) => x.id === state.selectedPlotId));
+    const p = DEMO_PLOTS[idx];
     const pct = s.plotPct[idx];
     const apprK = s.plotApprK[idx];
     const pendK = s.plotPendK[idx];
@@ -1138,23 +1423,19 @@
           <strong>${p.iot ? (state.lang === 'bm' ? 'Aktif (Mockup)' : 'Active (Mockup)') : (state.lang === 'bm' ? 'Zon Kongsi' : 'Zone Shared')}</strong>
         </div>
         <div class="ep-insp-row">
-          <span>${state.lang === 'bm' ? 'Koordinat KML' : 'KML Coordinates'}</span>
-          <strong style="color:#64748b;">${state.lang === 'bm' ? 'Disembunyikan' : 'Masked'}</strong>
+          <span>${state.lang === 'bm' ? 'Sumber Peta' : 'Basemap Mode'}</span>
+          <strong style="text-transform:capitalize;">${state.basemap}</strong>
         </div>
       </div>
       <div class="ep-plot-pills">
-        ${MOCKUP_PLOTS.map((pl) => `
+        ${DEMO_PLOTS.map((pl) => `
           <button type="button" class="ep-plot-pill ${pl.id === state.selectedPlotId ? 'is-active' : ''}" data-pick-plot="${pl.id}">${pl.id}</button>
         `).join('')}
       </div>
     `;
 
     el.querySelectorAll('[data-pick-plot]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedPlotId = btn.getAttribute('data-pick-plot');
-        render2DMap();
-        renderPlotInspector();
-      });
+      btn.addEventListener('click', () => selectPlot(btn.getAttribute('data-pick-plot')));
     });
   }
 
@@ -1183,38 +1464,7 @@
     `).join('');
   }
 
-  /* ==================== POINTER ORBIT & CONTROLS ==================== */
-  if (canvas) {
-    let dragging = false, moved = false, lastX = 0, lastY = 0;
-    canvas.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-      state.cam.yaw += dx * 0.008;
-      state.cam.pitch = Math.max(0.18, Math.min(1.42, state.cam.pitch + dy * 0.007));
-      lastX = e.clientX; lastY = e.clientY;
-    });
-    canvas.addEventListener('pointerup', (e) => {
-      dragging = false;
-      if (!moved) {
-        const rect = canvas.getBoundingClientRect();
-        const px = e.clientX - rect.left, py = e.clientY - rect.top;
-        for (let i = hitPolygons.length - 1; i >= 0; i--) {
-          if (pointInPoly(px, py, hitPolygons[i].poly)) {
-            state.selectedPlotId = hitPolygons[i].id;
-            render2DMap();
-            renderPlotInspector();
-            break;
-          }
-        }
-      }
-    });
-  }
-
+  /* ==================== CONTROLS ==================== */
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.lang = btn.getAttribute('data-lang-btn');
@@ -1230,31 +1480,22 @@
     });
   });
 
-  const filterSel = document.getElementById('epPlotFilterSelect');
-  if (filterSel) {
-    filterSel.addEventListener('change', (e) => {
-      state.plotFilter = e.target.value;
-      renderDashboard();
-    });
-  }
+  document.getElementById('epPlotFilterSelect')?.addEventListener('change', (e) => {
+    state.plotFilter = e.target.value;
+    renderDashboard();
+  });
 
-  const baseBtn = document.getElementById('epToggleBaseline');
-  if (baseBtn) {
-    baseBtn.addEventListener('click', () => {
-      state.showBaseline = !state.showBaseline;
-      baseBtn.classList.toggle('is-active', state.showBaseline);
-      renderGraphs();
-    });
-  }
+  document.getElementById('epToggleBaseline')?.addEventListener('click', (e) => {
+    state.showBaseline = !state.showBaseline;
+    e.currentTarget.classList.toggle('is-active', state.showBaseline);
+    renderGraphs();
+  });
 
-  const cpmBtn = document.getElementById('epToggleCpm');
-  if (cpmBtn) {
-    cpmBtn.addEventListener('click', () => {
-      state.highlightCpm = !state.highlightCpm;
-      cpmBtn.classList.toggle('is-active', state.highlightCpm);
-      renderGraphs();
-    });
-  }
+  document.getElementById('epToggleCpm')?.addEventListener('click', (e) => {
+    state.highlightCpm = !state.highlightCpm;
+    e.currentTarget.classList.toggle('is-active', state.highlightCpm);
+    renderGraphs();
+  });
 
   document.querySelectorAll('[data-gis-view]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1262,49 +1503,56 @@
       document.querySelectorAll('[data-gis-view]').forEach((b) => b.classList.toggle('is-active', b === btn));
       const vp = document.getElementById('epGisViewports');
       if (vp) vp.className = `ep-gis-viewports mode-${state.gisView}`;
+      setTimeout(() => {
+        if (leafMap) leafMap.invalidateSize();
+        resizeThree();
+      }, 60);
     });
   });
 
-  const measureBtn = document.getElementById('epMeasureBtn');
-  if (measureBtn) {
-    measureBtn.addEventListener('click', () => {
-      state.measureMode = !state.measureMode;
-      state.measurePts = [];
-      measureBtn.classList.toggle('is-active', state.measureMode);
-      if (state.measureMode && state.gisView === '3d') {
-        state.gisView = 'split';
-        document.querySelectorAll('[data-gis-view]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-gis-view') === 'split'));
-        const vp = document.getElementById('epGisViewports');
-        if (vp) vp.className = 'ep-gis-viewports mode-split';
-      }
-      render2DMap();
+  document.querySelectorAll('[data-basemap]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.basemap = btn.getAttribute('data-basemap');
+      document.querySelectorAll('[data-basemap]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      setLeafletBasemap(state.basemap);
+      setThreeBasemap(state.basemap);
+      renderPlotInspector();
     });
-  }
+  });
 
-  const duskBtn = document.getElementById('epDuskBtn');
-  if (duskBtn) {
-    duskBtn.addEventListener('click', () => {
-      state.duskMode = !state.duskMode;
-      duskBtn.classList.toggle('is-active', state.duskMode);
-      const stg = document.getElementById('epCanvasStage');
-      if (stg) stg.classList.toggle('is-dusk', state.duskMode);
-    });
-  }
+  document.getElementById('epMeasureBtn')?.addEventListener('click', (e) => {
+    state.measureMode = !state.measureMode;
+    state.measurePts = [];
+    e.currentTarget.classList.toggle('is-active', state.measureMode);
+    if (state.measureMode && state.gisView === '3d') {
+      state.gisView = 'split';
+      document.querySelectorAll('[data-gis-view]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-gis-view') === 'split'));
+      const vp = document.getElementById('epGisViewports');
+      if (vp) vp.className = 'ep-gis-viewports mode-split';
+      setTimeout(() => { if (leafMap) leafMap.invalidateSize(); resizeThree(); }, 60);
+    }
+    updateMeasureLayer();
+  });
 
-  const spinBtn = document.getElementById('epAutoSpinBtn');
-  if (spinBtn) {
-    spinBtn.addEventListener('click', () => {
-      state.cam.autoSpin = !state.cam.autoSpin;
-      spinBtn.classList.toggle('is-active', state.cam.autoSpin);
-    });
-  }
+  document.getElementById('epDuskBtn')?.addEventListener('click', (e) => {
+    state.duskMode = !state.duskMode;
+    e.currentTarget.classList.toggle('is-active', state.duskMode);
+    document.getElementById('epCanvasStage')?.classList.toggle('is-dusk', state.duskMode);
+    applyDuskLighting();
+  });
+
+  document.getElementById('epAutoSpinBtn')?.addEventListener('click', (e) => {
+    threeState.autoRotate = !threeState.autoRotate;
+    e.currentTarget.classList.toggle('is-active', threeState.autoRotate);
+  });
 
   document.querySelectorAll('[data-layer]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.getAttribute('data-layer');
       state.layers[k] = !state.layers[k];
       btn.classList.toggle('is-on', state.layers[k]);
-      render2DMap();
+      updateLeafletOverlays();
+      updateThreePlotStyles();
     });
   });
 
@@ -1312,19 +1560,22 @@
     btn.addEventListener('click', () => {
       const mode = btn.getAttribute('data-cam');
       document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (mode === 'iso') { state.cam.yaw = 0.42; state.cam.pitch = 0.72; state.cam.zoom = 1.0; }
-      if (mode === 'top') { state.cam.yaw = 0.001; state.cam.pitch = 1.42; state.cam.zoom = 1.08; }
-      if (mode === 'low') { state.cam.yaw = -0.68; state.cam.pitch = 0.34; state.cam.zoom = 1.15; }
+      if (mode === 'iso') { threeState.theta = 0.42; threeState.phi = 0.86; threeState.radius = 17.5; }
+      if (mode === 'top') { threeState.theta = 0.001; threeState.phi = 0.16; threeState.radius = 20.5; }
+      if (mode === 'low') { threeState.theta = -0.68; threeState.phi = 1.12; threeState.radius = 14.5; }
     });
   });
 
-  document.getElementById('epZoomIn')?.addEventListener('click', () => { state.cam.zoom = Math.min(1.55, state.cam.zoom + 0.12); });
-  document.getElementById('epZoomOut')?.addEventListener('click', () => { state.cam.zoom = Math.max(0.7, state.cam.zoom - 0.12); });
-  document.getElementById('epCamReset')?.addEventListener('click', () => { state.cam.yaw = 0.42; state.cam.pitch = 0.72; state.cam.zoom = 1.0; });
+  document.getElementById('epZoomIn')?.addEventListener('click', () => { threeState.radius = Math.max(9.5, threeState.radius - 2); });
+  document.getElementById('epZoomOut')?.addEventListener('click', () => { threeState.radius = Math.min(28, threeState.radius + 2); });
+  document.getElementById('epCamReset')?.addEventListener('click', () => {
+    threeState.theta = 0.42; threeState.phi = 0.86; threeState.radius = 17.5;
+  });
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('lang') === 'bm') state.lang = 'bm';
 
+  initLeafletMap();
+  initThreeScene();
   applyTranslations();
-  requestAnimationFrame(render3DScene);
 })();
