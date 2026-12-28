@@ -1,1014 +1,327 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Noor Al-Amin | Junior Systems Engineer & Software Developer</title>
+  <title>akradev — Muhammad Noor Al-Amin | Websites, Apps & Systems Engineer</title>
   <meta name="description"
-    content="Portfolio of Muhammad Noor Al-Amin bin Mohd Akram — Junior Systems Engineer & Software Developer. Experienced in connecting IoT hardware, networks, and modern web apps (React, Vite, ASP.NET Core, PostGIS, Leaflet, Three.js) for system integration, 2D/3D GIS, and PoC prototypes.">
+    content="hey, i'm akradev. 25, ipoh. i build websites and apps. Portfolio of Muhammad Noor Al-Amin bin Mohd Akram — Junior Systems Engineer & Software Developer (React, Vite, ASP.NET Core, PostGIS, Leaflet, Three.js, IoT).">
   <meta name="keywords"
-    content="Muhammad Noor Al-Amin, Al-Amin Akram, Junior Systems Engineer, Software Developer, Simple Advantage, Antigravity IDE, eProjek360, LAUT, SPIN 2.0, IoT Hardware Deployment, Majlis Bandaraya Ipoh, PostGIS, Leaflet, Three.js, React, ASP.NET Core, REST APIs, UiTM">
+    content="akradev, Muhammad Noor Al-Amin, Al-Amin Akram, Ipoh Developer, Junior Systems Engineer, Software Developer, eProjek360, LAUT, SPIN 2.0, MBI GIS, React, Vite, PostGIS, Leaflet, Three.js, UiTM">
   <meta name="author" content="Muhammad Noor Al-Amin bin Mohd Akram">
 
   <!-- Open Graph / Social Meta -->
-  <meta property="og:title"
-    content="Muhammad Noor Al-Amin | Junior Systems Engineer & Software Developer">
+  <meta property="og:title" content="hey, i'm akradev. — 25, ipoh. i build websites and apps.">
   <meta property="og:description"
-    content="Explore my enterprise system prototypes (eProjek360, LAUT, SPIN 2.0), IoT field deployments, 2D/3D GIS mapping apps, and academic research.">
+    content="Portfolio of Muhammad Noor Al-Amin (akradev) — building websites, enterprise apps, 2D/3D GIS platforms, and IoT systems from Ipoh, Perak.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/avatar_square.png">
+  <meta property="og:image" content="assets/ipoh_pixel_bg.jpg">
   <meta property="og:url" content="https://aminakram00.github.io/my-portfolio/">
 
   <!-- Custom Navy Blue Calligraphic AA Monogram Favicon -->
   <link rel="icon" type="image/png" href="assets/alamin_logo.png?v=3">
   <link rel="apple-touch-icon" href="assets/alamin_logo.png?v=3">
 
-  <!-- Google Fonts -->
+  <!-- Pixel & Modern Retro Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="style.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=pixel1">
 </head>
 
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
-  <div class="ambient-glow glow-3" aria-hidden="true"></div>
-
-  <!-- Navigation Bar -->
-  <header class="navbar-container" id="header">
-    <!-- Reading / Scroll Progress Line -->
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-    </div>
-
-    <nav class="navbar" aria-label="Main Navigation">
-      <a href="#hero" class="brand-logo" aria-label="Al-Amin Akram Home">
-        <div class="logo-profile-icon">
-          <img src="assets/avatar_square.png" alt="Muhammad Noor Al-Amin" class="stock-avatar-img">
-          <span class="stock-avatar-status"></span>
-        </div>
-        <div class="logo-text">
-          <span class="name">Al-Amin Akram</span>
-          <span class="tag">Systems Engineer</span>
-        </div>
+  <!-- ==================== FLOATING PIXEL NAVBAR ==================== -->
+  <header class="px-nav-wrap" id="header">
+    <nav class="px-nav px-frame" aria-label="Main Navigation">
+      <a href="#hero" class="px-brand" aria-label="akradev home">
+        <img src="assets/akradev_head_icon.png" alt="akradev pixel avatar" class="px-brand-avatar" width="30" height="30">
+        <span class="px-brand-name">akradev</span>
       </a>
 
-      <!-- Desktop Centered Glass Pill Navigation (Matches exact top-to-bottom page order) -->
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
-        <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
-        <li><a href="#liveLab" class="nav-link" data-i18n="nav.lab">Live Lab</a></li>
-        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
-        <li class="nav-dropdown" id="navDropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" id="navDropdownBtn" aria-expanded="false"
-            aria-haspopup="true">
-            <span data-i18n="nav.credentials">Credentials</span>
-            <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i>
-          </button>
-          <div class="nav-dropdown-menu" id="navDropdownMenu" role="menu">
-            <a href="#education" class="dropdown-item" role="menuitem">
-              <span class="dropdown-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-              <span class="dropdown-text">
-                <strong data-i18n="nav.education">Education</strong>
-                <small data-i18n="nav.educationSub">UiTM Degree &amp; Coursework</small>
-              </span>
-            </a>
-            <a href="#leadership" class="dropdown-item" role="menuitem">
-              <span class="dropdown-icon"><i class="fa-solid fa-crown"></i></span>
-              <span class="dropdown-text">
-                <strong data-i18n="nav.leadership">Leadership</strong>
-                <small data-i18n="nav.leadershipSub">YDP • 60+ Programmes</small>
-              </span>
-            </a>
-            <a href="#publications" class="dropdown-item" role="menuitem">
-              <span class="dropdown-icon"><i class="fa-solid fa-book-open"></i></span>
-              <span class="dropdown-text">
-                <strong data-i18n="nav.publications">Publications</strong>
-                <small data-i18n="nav.publicationsSub">3 MyCite • 2x Best Paper</small>
-              </span>
-            </a>
-          </div>
-        </li>
-        <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
-        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+      <ul class="px-nav-links" id="navLinks">
+        <li><a href="#projects" class="px-nav-link" data-i18n="nav.projects">work</a></li>
+        <li><a href="#experience" class="px-nav-link" data-i18n="nav.experience">experience</a></li>
+        <li><a href="#skills" class="px-nav-link" data-i18n="nav.skills">skills</a></li>
+        <li><a href="#credentials" class="px-nav-link" data-i18n="nav.credentials">credentials</a></li>
+        <li><a href="#about" class="px-nav-link" data-i18n="nav.about">about</a></li>
       </ul>
 
-      <!-- Action Utilities: Quick Jump ⌘K, Lang switch, Dark/Light mode, Resume -->
-      <div class="nav-actions">
-        <!-- Quick Search Trigger -->
-        <button id="cmdPaletteBtn" class="action-btn icon-btn" aria-label="Quick Search" title="Quick Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
+      <div class="px-nav-actions">
+        <button id="langToggleBtn" class="px-lang-btn" type="button" aria-label="Switch Language" title="Switch EN / BM">
+          <span id="langText">BM</span>
         </button>
 
-        <!-- Language Switcher -->
-        <button id="langToggleBtn" class="action-btn pill-btn" aria-label="Switch Language" title="Switch EN / BM">
-          <span class="flag-icon" id="langFlag">🇲🇾</span>
-          <span class="lang-text" id="langText">BM</span>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button id="themeToggleBtn" class="action-btn icon-btn" aria-label="Toggle Dark and Light Mode"
-          title="Toggle Theme">
-          <i class="fa-solid fa-moon theme-icon" id="themeIcon"></i>
-        </button>
-
-        <!-- Quick Resume Link -->
-        <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf"
-          class="btn btn-sm btn-primary download-nav-btn">
-          <i class="fa-solid fa-file-arrow-down"></i>
-          <span data-i18n="nav.resume">Resume</span>
+        <a href="#contact" class="px-btn px-btn-meadow px-nav-cta">
+          <span data-i18n="nav.bookCall">book a call</span>
+          <span class="px-arrow" aria-hidden="true">→</span>
         </a>
 
-        <!-- Mobile Menu Hamburger -->
-        <button id="mobileMenuBtn" class="action-btn mobile-menu-btn" aria-label="Open Mobile Menu"
-          aria-expanded="false">
+        <button id="mobileMenuBtn" class="px-mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </nav>
   </header>
 
-  <!-- Mobile Drawer Backdrop -->
-  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
-
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="brand-logo">
-        <div class="logo-profile-icon">
-          <img src="assets/avatar_square.png" alt="Muhammad Noor Al-Amin" class="stock-avatar-img">
-          <span class="stock-avatar-status"></span>
-        </div>
-        <span class="name">Al-Amin Akram</span>
+  <!-- Mobile Pixel Drawer -->
+  <div class="px-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
+  <aside class="px-drawer px-frame" id="mobileDrawer" aria-hidden="true">
+    <div class="px-drawer-head">
+      <div class="px-brand">
+        <img src="assets/akradev_head_icon.png" alt="akradev" class="px-brand-avatar" width="28" height="28">
+        <span class="px-brand-name">akradev</span>
       </div>
-      <button id="closeDrawerBtn" class="action-btn icon-btn" aria-label="Close Menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <button id="closeDrawerBtn" class="px-close-btn" type="button" aria-label="Close menu">✕</button>
     </div>
-    <ul class="drawer-links">
-      <li><a href="#about" class="drawer-link"><i class="fa-regular fa-user"></i><span
-            data-i18n="nav.about">About</span></a></li>
-      <li><a href="#experience" class="drawer-link"><i class="fa-solid fa-briefcase"></i><span
-            data-i18n="nav.experience">Experience</span></a></li>
-      <li><a href="#liveLab" class="drawer-link"><i class="fa-solid fa-flask"></i><span
-            data-i18n="nav.lab">Live Lab</span></a></li>
-      <li><a href="#projects" class="drawer-link"><i class="fa-solid fa-diagram-project"></i><span
-            data-i18n="nav.projects">Projects</span></a></li>
-      <li><a href="#education" class="drawer-link"><i class="fa-solid fa-graduation-cap"></i><span
-            data-i18n="nav.education">Education</span></a></li>
-      <li><a href="#leadership" class="drawer-link"><i class="fa-solid fa-crown"></i><span
-            data-i18n="nav.leadership">Leadership</span></a></li>
-      <li><a href="#publications" class="drawer-link"><i class="fa-solid fa-book-open"></i><span
-            data-i18n="nav.publications">Publications</span></a></li>
-      <li><a href="#skills" class="drawer-link"><i class="fa-solid fa-layer-group"></i><span
-            data-i18n="nav.skills">Skills</span></a></li>
-      <li><a href="#contact" class="drawer-link"><i class="fa-regular fa-envelope"></i><span
-            data-i18n="nav.contact">Contact</span></a></li>
+    <ul class="px-drawer-links">
+      <li><a href="#projects" class="drawer-link" data-i18n="nav.projects">work</a></li>
+      <li><a href="#experience" class="drawer-link" data-i18n="nav.experience">experience</a></li>
+      <li><a href="#skills" class="drawer-link" data-i18n="nav.skills">skills</a></li>
+      <li><a href="#credentials" class="drawer-link" data-i18n="nav.credentials">credentials</a></li>
+      <li><a href="#about" class="drawer-link" data-i18n="nav.about">about</a></li>
+      <li><a href="#contact" class="drawer-link" data-i18n="nav.bookCall">book a call</a></li>
     </ul>
-    <div class="drawer-footer">
-      <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="btn btn-primary w-full">
-        <i class="fa-solid fa-file-arrow-down"></i> <span data-i18n="hero.downloadResume">Download Resume PDF</span>
+    <div class="px-drawer-footer">
+      <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="px-btn px-btn-meadow w-full">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span data-i18n="hero.resume">download resume</span>
       </a>
-      <button class="btn btn-outline w-full" id="drawerHostingBtn">
-        <i class="fa-solid fa-globe"></i> <span data-i18n="nav.hostingGuide">Free Domain Guide</span>
-      </button>
     </div>
-  </div>
+  </aside>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="hero">
-      <!-- Work-Experience Cinematic Video Background -->
-      <div class="video-bg-wrapper hero-video-bg" aria-hidden="true">
-        <video id="heroBgVideo" class="bg-video" autoplay muted loop playsinline disablePictureInPicture preload="auto"
-          poster="assets/experience_bg_poster.jpg?v=2">
-          <source src="assets/experience_bg.mp4?v=2" type="video/mp4">
-        </video>
-        <div class="video-bg-scrim hero-video-scrim"></div>
+    <!-- ==================== FULL-VIEWPORT PIXEL IPOH HERO ==================== -->
+    <section class="ipoh-hero" id="hero" aria-label="akradev Ipoh pixel scenery hero">
+      <!-- Multi-layer Parallax Ipoh Limestone Karst Backdrop -->
+      <div class="ipoh-backdrop" id="ipohBackdrop" aria-hidden="true">
+        <img src="assets/ipoh_pixel_bg.jpg" alt="" class="ipoh-bg-img" id="ipohBgImg" draggable="false">
+        <!-- Live 60fps Pixel Clouds, Waterfall Sparkles, Lake Glints & Butterflies -->
+        <canvas id="heroFxCanvas" class="hero-fx-canvas"></canvas>
       </div>
 
-      <div class="container hero-grid">
-        <!-- Hero Content Left -->
-        <div class="hero-content">
-          <div class="status-badge-container">
-            <span class="status-indicator"></span>
-            <span class="status-text" data-i18n="hero.status">Junior Systems Engineer • Software Developer</span>
+      <!-- Centered Pixel Hero Copy -->
+      <div class="ipoh-hero-content">
+        <h1 class="ipoh-title" data-i18n="hero.title">hey, i'm akradev.</h1>
+        <p class="ipoh-subtitle" data-i18n="hero.subtitle">25, ipoh. i build websites and apps.</p>
+
+        <div class="ipoh-cta-row">
+          <a href="#projects" class="px-btn px-btn-ink">
+            <span data-i18n="hero.seeWork">see my work</span>
+            <span class="px-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#contact" class="px-btn px-btn-cream">
+            <span data-i18n="hero.bookCall">book a call</span>
+            <span class="px-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Strolling Avatar Stage along the Ipoh Meadow -->
+      <div class="stroll-meadow" id="strollMeadow" title="Click anywhere on the meadow to walk akradev there!">
+        <div class="stroll-actor" id="strollActor" role="button" tabindex="0"
+          aria-label="akradev pixel avatar strolling in Ipoh — click to say hello">
+          <div class="stroll-bubble" id="strollBubble" aria-live="polite">hi! i'm akradev</div>
+          <div class="stroll-sprite-wrap" id="strollSpriteWrap">
+            <div class="stroll-sprite" id="strollSprite"></div>
           </div>
+          <div class="stroll-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
 
-          <h1 class="hero-title">
-            <span class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</span>
-            <span class="hero-name-gradient">Muhammad Noor <span class="no-break">Al-Amin</span></span>
-          </h1>
+      <!-- Pixel-Dithered Bottom Transition into Warm Paper Portfolio -->
+      <div class="hero-pixel-dither" aria-hidden="true"></div>
+    </section>
 
-          <div class="typewriter-container">
-            <span class="typewriter-prefix" data-i18n="hero.rolePrefix">Specialized in</span>
-            <span class="typewriter-text" id="typewriterText">AI-Assisted Rapid Prototyping</span>
-            <span class="cursor">|</span>
-          </div>
-
-          <p class="hero-bio" data-i18n="hero.bio">
-            Connecting IoT hardware, networks, and modern web apps — pairing AI-assisted workflows with React, REST APIs, and 2D/3D GIS.
+    <!-- ==================== FEATURED WORK / PROJECTS ==================== -->
+    <section class="px-section" id="projects">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="proj.tag">SELECTED WORK</span>
+          <h2 class="px-heading" data-i18n="proj.title">things i've built.</h2>
+          <p class="px-lead" data-i18n="proj.lead">
+            websites, government platforms, 2D/3D GIS maps, and enterprise apps shipped from ipoh.
           </p>
-
-          <!-- Key Metrics Counter Strip -->
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-number">3.30</span>
-              <span class="stat-label" data-i18n="hero.statCgpa">UiTM Degree CGPA</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">2x</span>
-              <span class="stat-label" data-i18n="hero.statAwards">ISDev Best Paper</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">60+</span>
-              <span class="stat-label" data-i18n="hero.statPrograms">Programmes Led (YDP)</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">3x</span>
-              <span class="stat-label" data-i18n="hero.statPublications">MyCite Journals</span>
-            </div>
-          </div>
-
-          <!-- Hero Action Buttons -->
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary btn-lg">
-              <i class="fa-solid fa-diagram-project"></i>
-              <span data-i18n="hero.viewProjects">Explore Systems & IoT</span>
-            </a>
-            <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="btn btn-secondary btn-lg">
-              <i class="fa-solid fa-file-pdf"></i>
-              <span data-i18n="hero.downloadResume">Download Latest Resume</span>
-            </a>
-          </div>
-
-          <!-- Contact Quick Badges -->
-          <div class="hero-quick-contacts">
-            <a href="mailto:alaminakram21@gmail.com" class="quick-contact-pill" title="Send Email">
-              <i class="fa-regular fa-envelope"></i>
-              <span>alaminakram21@gmail.com</span>
-            </a>
-            <a href="https://wa.me/601123824021?text=Hello%20Al-Amin,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect!"
-              target="_blank" rel="noopener noreferrer" class="quick-contact-pill" title="WhatsApp Message">
-              <i class="fa-brands fa-whatsapp"></i>
-              <span>+60 11-2382 4021</span>
-            </a>
-            <a href="https://www.linkedin.com/in/al-amin-akram-55702b302"
-              target="_blank" rel="noopener noreferrer" class="quick-contact-pill" title="LinkedIn Profile">
-              <i class="fa-brands fa-linkedin"></i>
-              <span>LinkedIn</span>
-            </a>
-          </div>
         </div>
 
-        <!-- Hero Visual Right: Original 3D Flippable Obsidian Smart Access Pass -->
-        <div class="hero-visual">
-          <div class="lanyard-stage" id="lanyardStage" aria-label="Interactive Muhammad Noor Al-Amin Smart Access Pass">
-            <div class="avatar-glow lanyard-glow" aria-hidden="true"></div>
-
-            <div class="lanyard-rig" id="lanyardRig">
-              <!-- Sleek Carbon-Cobalt Lanyard Strap -->
-              <div class="lanyard-strap" aria-hidden="true">
-                <div class="lanyard-strap-track">
-                  <span class="lanyard-brand-text">SYSTEMS ENG</span>
-                  <span class="lanyard-brand-dot"><i class="fa-solid fa-microchip"></i></span>
-                  <span class="lanyard-brand-text">AL-AMIN AKRAM</span>
-                </div>
+        <div class="px-projects-grid">
+          <!-- Project 1: eProjek360 -->
+          <article class="px-card px-project-card">
+            <div class="px-project-media">
+              <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System" loading="lazy">
+              <span class="px-media-tag">Jabatan Pertanian Sarawak • 2026</span>
+            </div>
+            <div class="px-project-body">
+              <h3 class="px-card-title" data-i18n="proj.eprojekTitle">eProjek360 — Integrated Project Management</h3>
+              <p class="px-card-desc" data-i18n="proj.eprojekDesc">
+                14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D Leaflet &amp; Three.js GIS, 5-tier RBAC, and EVM cost tracking.
+              </p>
+              <div class="px-tag-row">
+                <span class="px-tag">React</span>
+                <span class="px-tag">ASP.NET Core</span>
+                <span class="px-tag">PostGIS</span>
+                <span class="px-tag">Three.js</span>
               </div>
-
-              <!-- Anodized Titanium Clasp & Swivel Ring -->
-              <div class="lanyard-hardware" aria-hidden="true">
-                <div class="lanyard-clasp"></div>
-                <div class="lanyard-hook"></div>
-              </div>
-
-              <!-- 3D Flippable Machined Titanium & Topographic Platinum Pass -->
-              <div class="id-badge-shell" id="idBadgeCard" role="region"
-                aria-label="Muhammad Noor Al-Amin Interactive Engineering Credential Pass">
-                <div class="pass-flipper" id="passFlipper">
-                  <!-- ==================== FRONT FACE ==================== -->
-                  <div class="pass-face pass-front">
-                    <div class="id-badge-slot" aria-hidden="true"></div>
-                    <!-- Machined Corner Micro-Rivets -->
-                    <span class="pass-rivet tl" aria-hidden="true"></span>
-                    <span class="pass-rivet tr" aria-hidden="true"></span>
-                    <span class="pass-rivet bl" aria-hidden="true"></span>
-                    <span class="pass-rivet br" aria-hidden="true"></span>
-
-                    <div class="pass-inner pass-inner-front">
-                      <!-- Dynamic Prismatic Holographic Foil Glare -->
-                      <div class="id-card-sheen" id="idCardSheen" aria-hidden="true"></div>
-
-                      <!-- Upper Frosted-Platinum Topographic Studio (Native surface for official UiTM logo) -->
-                      <div class="pass-platinum-top">
-                        <!-- Subtle GIS Topographic Elevation Contour Lines -->
-                        <svg class="pass-topo-svg" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                          <path d="M-20 45 C 45 20, 110 85, 175 55 C 240 25, 285 65, 340 40" stroke="rgba(15,23,42,0.065)" stroke-width="1.2"/>
-                          <path d="M-20 78 C 55 48, 120 112, 190 80 C 255 50, 295 92, 340 70" stroke="rgba(15,23,42,0.06)" stroke-width="1.1"/>
-                          <path d="M-20 115 C 60 88, 130 148, 200 114 C 260 84, 300 124, 340 104" stroke="rgba(37,99,235,0.075)" stroke-width="1.1"/>
-                          <path d="M-20 155 C 70 126, 135 182, 210 150 C 270 122, 305 162, 340 142" stroke="rgba(37,99,235,0.07)" stroke-width="1.1"/>
-                          <path d="M-20 194 C 75 168, 140 218, 220 188 C 280 164, 310 198, 340 182" stroke="rgba(15,23,42,0.055)" stroke-width="1.1"/>
-                        </svg>
-
-                        <!-- Top Header Row: Official UiTM Logo + Holographic Prism Seal -->
-                        <div class="pass-top-meta">
-                          <img src="assets/uitm_logo.png" alt="Universiti Teknologi MARA (UiTM) Official Logo"
-                            class="pass-uitm-logo" draggable="false">
-                          <div class="pass-holo-seal" title="Al-Amin Akram — Personal Monogram">
-                            <span class="holo-logo-frame">
-                              <img src="assets/alamin_logo.png?v=3" alt="Al-Amin Akram Logo" class="pass-holo-logo" draggable="false">
-                            </span>
-                          </div>
-                        </div>
-
-                        <!-- Sharpened Studio Portrait -->
-                        <div class="pass-portrait-wrap">
-                          <img src="assets/avatar_cutout.png"
-                            alt="Muhammad Noor Al-Amin — Junior Solutions Engineer &amp; AI-Assisted Software Developer"
-                            class="pass-portrait-img" draggable="false">
-                        </div>
-                      </div>
-
-                      <!-- Lower Machined Obsidian-Carbon Deck with Diagonal Architectural Cut -->
-                      <div class="pass-carbon-deck">
-                        <div class="pass-laser-seam" aria-hidden="true"></div>
-
-                        <div class="pass-deck-head">
-                          <div>
-                            <span class="pass-eyebrow">MUHAMMAD NOOR</span>
-                            <h3 class="pass-name-display">AL-AMIN</h3>
-                            <p class="pass-role-line">
-                              <span class="pass-live-dot"></span>
-                              Junior Systems Engineer · Software Dev
-                            </p>
-                          </div>
-
-                          <!-- Precision Etched Gold EMV Smart Chip -->
-                          <div class="pass-emv-chip" aria-hidden="true" title="Hardware &amp; IoT Systems">
-                            <svg viewBox="0 0 38 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <rect x="0.75" y="0.75" width="36.5" height="26.5" rx="5.25" fill="url(#emvGold2)" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
-                              <path d="M13 1V27M25 1V27M1 9.5H13M25 9.5H37M1 18.5H13M25 18.5H37M13 14H25" stroke="rgba(78,46,6,0.58)" stroke-width="1.1"/>
-                              <defs>
-                                <linearGradient id="emvGold2" x1="0" y1="0" x2="38" y2="28" gradientUnits="userSpaceOnUse">
-                                  <stop stop-color="#FEF08A"/>
-                                  <stop offset="0.45" stop-color="#D97706"/>
-                                  <stop offset="1" stop-color="#F59E0B"/>
-                                </linearGradient>
-                              </defs>
-                            </svg>
-                          </div>
-                        </div>
-
-                        <!-- Etched 3-Column Spec Bar -->
-                        <div class="pass-spec-strip">
-                          <div class="spec-col">
-                            <span>ORG</span>
-                            <strong>Simple Advantage</strong>
-                          </div>
-                          <div class="spec-col">
-                            <span>BASE</span>
-                            <strong>Ipoh, MY</strong>
-                          </div>
-                          <div class="spec-col">
-                            <span>DEGREE</span>
-                            <strong>B.IS '25</strong>
-                          </div>
-                        </div>
-
-                        <!-- Vector Barcode & Serial Footer -->
-                        <div class="pass-code-footer">
-                          <span class="pass-serial">CRED // AA-26-MY</span>
-                          <svg class="pass-barcode" viewBox="0 0 88 18" fill="currentColor" aria-hidden="true">
-                            <rect x="0" y="0" width="2" height="18"/><rect x="4" y="0" width="1" height="18"/>
-                            <rect x="7" y="0" width="3" height="18"/><rect x="12" y="0" width="1" height="18"/>
-                            <rect x="15" y="0" width="2" height="18"/><rect x="20" y="0" width="1" height="18"/>
-                            <rect x="23" y="0" width="3" height="18"/><rect x="28" y="0" width="2" height="18"/>
-                            <rect x="33" y="0" width="1" height="18"/><rect x="36" y="0" width="2" height="18"/>
-                            <rect x="40" y="0" width="3" height="18"/><rect x="45" y="0" width="1" height="18"/>
-                            <rect x="49" y="0" width="2" height="18"/><rect x="53" y="0" width="1" height="18"/>
-                            <rect x="56" y="0" width="3" height="18"/><rect x="61" y="0" width="2" height="18"/>
-                            <rect x="66" y="0" width="1" height="18"/><rect x="69" y="0" width="2" height="18"/>
-                            <rect x="74" y="0" width="3" height="18"/><rect x="79" y="0" width="1" height="18"/>
-                            <rect x="82" y="0" width="2" height="18"/><rect x="86" y="0" width="2" height="18"/>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- ==================== BACK FACE (180° 3D FLIP) ==================== -->
-                  <div class="pass-face pass-back">
-                    <div class="id-badge-slot" aria-hidden="true"></div>
-                    <span class="pass-rivet tl" aria-hidden="true"></span>
-                    <span class="pass-rivet tr" aria-hidden="true"></span>
-                    <span class="pass-rivet bl" aria-hidden="true"></span>
-                    <span class="pass-rivet br" aria-hidden="true"></span>
-
-                    <div class="pass-inner pass-inner-back">
-                      <!-- Dynamic Prismatic Holographic Foil Glare (Back Face) -->
-                      <div class="id-card-sheen" aria-hidden="true"></div>
-                      <!-- Full-Height Iridescent Holographic Security Spine -->
-                      <div class="pass-holo-spine" aria-hidden="true"></div>
-
-                      <div class="pass-back-content">
-                        <div class="pass-back-topbar">
-                          <span class="pass-back-kicker">SYSTEMS ENG // ACCESS PASS</span>
-                          <span class="pass-nfc-mini"><i class="fa-solid fa-wifi"></i> NFC</span>
-                        </div>
-
-                        <!-- Core Engineering Stack with Colored Signal Dots -->
-                        <div class="pass-back-section">
-                          <span class="pass-back-label" data-i18n="pass.coreStack">CORE ENGINEERING STACK</span>
-                          <div class="pass-stack-grid">
-                            <span class="p-stack-item"><i class="dot blue"></i>React / Vite</span>
-                            <span class="p-stack-item"><i class="dot emerald"></i>IoT Hardware</span>
-                            <span class="p-stack-item"><i class="dot cyan"></i>ASP.NET / REST</span>
-                            <span class="p-stack-item"><i class="dot violet"></i>PostGIS / SQL</span>
-                            <span class="p-stack-item"><i class="dot amber"></i>Leaflet &amp; 3D</span>
-                            <span class="p-stack-item"><i class="dot rose"></i>Antigravity IDE</span>
-                          </div>
-                        </div>
-
-                        <!-- Frosted Platinum Institutional Verification Plaque -->
-                        <div class="pass-back-section">
-                          <span class="pass-back-label" data-i18n="pass.academic">VERIFIED INSTITUTION</span>
-                          <div class="pass-back-uitm-card">
-                            <img src="assets/uitm_logo.png" alt="UiTM Official Logo" class="pass-back-uitm-logo" draggable="false">
-                            <div>
-                              <strong>B.IS (Hons.) Business Computing</strong>
-                              <small>UiTM Shah Alam • Final CGPA 3.30</small>
-                            </div>
-                          </div>
-                        </div>
-
-                        <!-- Quick Links + Vector DataMatrix Seal -->
-                        <div class="pass-back-bottom">
-                          <div class="pass-back-actions">
-                            <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="pass-back-link primary">
-                              <i class="fa-solid fa-file-arrow-down"></i> Resume
-                            </a>
-                            <a href="#contact" class="pass-back-link">
-                              <i class="fa-regular fa-envelope"></i> Contact
-                            </a>
-                          </div>
-
-                          <svg class="pass-datamatrix" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-                            <rect x="0" y="0" width="4" height="28"/><rect x="0" y="24" width="28" height="4"/>
-                            <rect x="6" y="0" width="4" height="4"/><rect x="14" y="0" width="4" height="4"/><rect x="22" y="0" width="6" height="4"/>
-                            <rect x="6" y="6" width="8" height="4"/><rect x="18" y="6" width="4" height="4"/><rect x="24" y="8" width="4" height="6"/>
-                            <rect x="6" y="12" width="4" height="6"/><rect x="12" y="12" width="6" height="4"/><rect x="20" y="14" width="4" height="4"/>
-                            <rect x="12" y="18" width="4" height="4"/><rect x="18" y="20" width="6" height="2"/><rect x="24" y="16" width="4" height="6"/>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="px-card-foot">
+                <button type="button" class="px-btn px-btn-ink px-btn-sm view-project-btn" data-project="eprojek360">
+                  <span data-i18n="proj.openCase">case study</span> →
+                </button>
               </div>
             </div>
-          </div>
+          </article>
+
+          <!-- Project 2: LAUT -->
+          <article class="px-card px-project-card">
+            <div class="px-project-media">
+              <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management and Licensing System" loading="lazy">
+              <span class="px-media-tag">Lembaga Sumber Air Terengganu • 2026</span>
+            </div>
+            <div class="px-project-body">
+              <h3 class="px-card-title" data-i18n="proj.lautTitle">LAUT — Maritime Vessel &amp; Licensing</h3>
+              <p class="px-card-desc" data-i18n="proj.lautDesc">
+                8-phase maritime platform covering vessel registration, digital inspections, QR-verified LNAV passes, FPX payments, and Leaflet geofencing.
+              </p>
+              <div class="px-tag-row">
+                <span class="px-tag">React / Vite</span>
+                <span class="px-tag">Tailwind CSS</span>
+                <span class="px-tag">Leaflet GIS</span>
+                <span class="px-tag">RBAC</span>
+              </div>
+              <div class="px-card-foot">
+                <button type="button" class="px-btn px-btn-ink px-btn-sm view-project-btn" data-project="laut">
+                  <span data-i18n="proj.openCase">case study</span> →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: SPIN 2.0 -->
+          <article class="px-card px-project-card">
+            <div class="px-project-media">
+              <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence and Case Management Portal" loading="lazy">
+              <span class="px-media-tag">PDRM JSJN • 2026</span>
+            </div>
+            <div class="px-project-body">
+              <h3 class="px-card-title" data-i18n="proj.spinTitle">SPIN 2.0 — Narcotics Intelligence Portal</h3>
+              <p class="px-card-desc" data-i18n="proj.spinDesc">
+                25-module intelligence prototype with interactive Leaflet radar views, syndicate link-analysis graphs, RBAC, and built-in ChatSPIN AI assistant.
+              </p>
+              <div class="px-tag-row">
+                <span class="px-tag">React / Vite</span>
+                <span class="px-tag">Leaflet Radar</span>
+                <span class="px-tag">Link Graphs</span>
+                <span class="px-tag">ChatSPIN AI</span>
+              </div>
+              <div class="px-card-foot">
+                <button type="button" class="px-btn px-btn-ink px-btn-sm view-project-btn" data-project="spin2">
+                  <span data-i18n="proj.openCase">case study</span> →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: MBI GIS Dashboards -->
+          <article class="px-card px-project-card">
+            <div class="px-project-media">
+              <img src="assets/project_mbi.jpg" alt="MBI Geospatial Dashboards and Routing" loading="lazy">
+              <span class="px-media-tag">Majlis Bandaraya Ipoh • 2025</span>
+            </div>
+            <div class="px-project-body">
+              <h3 class="px-card-title" data-i18n="proj.mbiTitle">MBI Geospatial Dashboards &amp; Routing</h3>
+              <p class="px-card-desc" data-i18n="proj.mbiDesc">
+                Three interactive municipal dashboards with color-coded pins, heatmaps, multi-criteria search, Google Maps routing, and fast REST APIs.
+              </p>
+              <div class="px-tag-row">
+                <span class="px-tag">HTML5 / PHP / SQL</span>
+                <span class="px-tag">REST APIs</span>
+                <span class="px-tag">Google Maps API</span>
+              </div>
+              <div class="px-card-foot">
+                <button type="button" class="px-btn px-btn-ink px-btn-sm view-project-btn" data-project="mbi">
+                  <span data-i18n="proj.openCase">case study</span> →
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT SECTION — Visual Bento Grid (Zero Walls of Text) -->
-    <section class="section about-section" id="about">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="about.tag">AT A GLANCE</span>
-          <h2 class="section-title" data-i18n="about.title">Hardware, Software &amp; AI Prototyping</h2>
-          <div class="section-divider"></div>
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section class="px-section px-section-tint" id="experience">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="exp.tag">INDUSTRY RECORD</span>
+          <h2 class="px-heading" data-i18n="exp.title">work experience.</h2>
         </div>
 
-        <div class="about-bento-grid">
-          <!-- Bento Tile 1 (Span 2): 3 Interactive Focus Pillars -->
-          <div class="bento-tile bento-span-2 glass-card">
-            <div class="bento-tile-head">
-              <span class="bento-kicker"><i class="fa-solid fa-layer-group"></i> <span data-i18n="about.focusLabel">Core Focus</span></span>
-              <span class="bento-hint-chip" data-i18n="about.focusHint">Hover to explore</span>
-            </div>
-            <div class="bento-pillars">
-              <a href="#liveLab" class="pillar-card" data-jump-lab="poc">
-                <div class="pillar-icon blue"><i class="fa-solid fa-bolt"></i></div>
-                <h3 data-i18n="about.v1Title">AI Prototyping</h3>
-                <p data-i18n="about.v1Desc">Agency specs → working PoC in Antigravity IDE</p>
-                <span class="pillar-cta">Try PoC Lab →</span>
-              </a>
-              <a href="#liveLab" class="pillar-card" data-jump-lab="iot">
-                <div class="pillar-icon emerald"><i class="fa-solid fa-microchip"></i></div>
-                <h3 data-i18n="about.v2Title">IoT &amp; Field Hardware</h3>
-                <p data-i18n="about.v2Desc">On-site sensor install &amp; live device checks</p>
-                <span class="pillar-cta">Ping Sensor →</span>
-              </a>
-              <a href="#liveLab" class="pillar-card" data-jump-lab="gis">
-                <div class="pillar-icon cyan"><i class="fa-solid fa-map-location-dot"></i></div>
-                <h3 data-i18n="about.v3Title">2D &amp; 3D GIS Web</h3>
-                <p data-i18n="about.v3Desc">Leaflet, Three.js, PostGIS &amp; Google Maps APIs</p>
-                <span class="pillar-cta">Explore GIS →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Bento Tile 2: Live Location, Malaysia Time & Availability -->
-          <div class="bento-tile bento-status-tile glass-card">
-            <div class="bento-tile-head">
-              <span class="bento-kicker"><i class="fa-solid fa-location-dot"></i> <span data-i18n="about.locLabel">Base &amp; Status</span></span>
-              <span class="status-pill-live"><span class="live-dot-sm"></span> <span data-i18n="about.availBadge">Open</span></span>
-            </div>
-            <div class="bento-clock-wrap">
-              <div class="bento-city">Ipoh, Perak</div>
-              <div class="bento-clock" id="liveMytClock">--:--:-- MYT</div>
-              <div class="bento-sub-tags">
-                <span>On-site</span>
-                <span>Hybrid</span>
-                <span>Malaysia</span>
+        <div class="px-exp-shell px-card">
+          <div class="px-exp-tabs" role="tablist" aria-label="Select work role">
+            <button type="button" class="px-exp-tab active" data-exp-role="sa" role="tab" aria-selected="true">
+              <div class="px-exp-tab-top">
+                <span class="px-company">Simple Advantage Sdn. Bhd.</span>
+                <span class="px-pill-live">Aug 2026 – Present</span>
               </div>
-            </div>
-            <a href="#contact" class="btn btn-outline btn-sm w-full" data-i18n="about.contactAction">Let's Talk →</a>
-          </div>
-
-          <!-- Bento Tile 3: Academic & Recognition Snapshot -->
-          <div class="bento-tile bento-edu-tile glass-card">
-            <div class="bento-tile-head">
-              <span class="bento-kicker"><i class="fa-solid fa-award"></i> <span data-i18n="about.snapLabel">Credentials</span></span>
-              <a href="#education" class="bento-mini-link">View →</a>
-            </div>
-            <div class="bento-uitm-row">
-              <img src="assets/uitm_logo.png" alt="UiTM Logo" class="bento-uitm-img">
-            </div>
-            <div class="bento-mini-metrics">
-              <div><strong>3.30</strong><span>CGPA</span></div>
-              <div><strong>60+</strong><span>YDP Events</span></div>
-              <div><strong>4</strong><span>Countries</span></div>
-            </div>
-          </div>
-
-          <!-- Bento Tile 4 (Span 2): Interactive Reference Switcher (Zero Dead Space!) -->
-          <div class="bento-tile bento-span-2 bento-ref-tile glass-card">
-            <div class="bento-tile-head">
-              <span class="bento-kicker"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="about.refTitle">Endorsed By</span></span>
-              <div class="ref-switcher" role="tablist" aria-label="Institutional references">
-                <button type="button" class="ref-tab active" data-ref="dean" role="tab" aria-selected="true">Assoc. Prof. Dr. Norjansalika</button>
-                <button type="button" class="ref-tab" data-ref="principal" role="tab" aria-selected="false">Hj. Izuan Izzaidi</button>
-              </div>
-            </div>
-            <div class="ref-active-card" id="refActiveCard">
-              <div class="ref-avatar" id="refActiveIcon"><i class="fa-solid fa-user-graduate"></i></div>
-              <div class="ref-details">
-                <h4 id="refActiveName">Associate Prof. Dr. Norjansalika Janom</h4>
-                <p class="ref-role" id="refActiveRole">Faculty Dean • FSKM, UiTM Shah Alam</p>
-              </div>
-              <a href="mailto:norjan@fskm.uitm.edu.my" class="btn btn-sm btn-secondary ref-mail-btn" id="refActiveEmail">
-                <i class="fa-regular fa-envelope"></i> <span>norjan@fskm.uitm.edu.my</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK EXPERIENCE — Interactive Split Role Switcher -->
-    <section class="section experience-section" id="experience">
-      <!-- Ambient Work-Experience Video Backdrop -->
-      <div class="video-bg-wrapper exp-video-bg" aria-hidden="true">
-        <video id="expBgVideo" class="bg-video" autoplay muted loop playsinline disablePictureInPicture preload="metadata"
-          poster="assets/experience_bg_poster.jpg?v=2">
-          <source src="assets/experience_bg.mp4?v=2" type="video/mp4">
-        </video>
-        <div class="video-bg-scrim exp-video-scrim"></div>
-      </div>
-
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="exp.tag">INDUSTRY RECORD</span>
-          <h2 class="section-title" data-i18n="exp.title">Work Experience</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="exp-console glass-card">
-          <!-- Left Role Selector Rail -->
-          <div class="exp-role-tabs" role="tablist" aria-label="Select work experience role">
-            <button type="button" class="exp-role-btn active" data-exp-role="sa" role="tab" aria-selected="true">
-              <div class="exp-role-top">
-                <span class="exp-company-tag">Simple Advantage Sdn. Bhd.</span>
-                <span class="exp-date-pill current">Aug 2026 – Present</span>
-              </div>
-              <h3 class="exp-btn-title">Junior Systems Engineer</h3>
-              <span class="exp-btn-sub">Software Developer • System Integration &amp; IoT</span>
+              <strong>Junior Systems Engineer</strong>
+              <small>Software Developer • Ipoh, Perak</small>
             </button>
 
-            <button type="button" class="exp-role-btn" data-exp-role="mbi" role="tab" aria-selected="false">
-              <div class="exp-role-top">
-                <span class="exp-company-tag">Majlis Bandaraya Ipoh</span>
-                <span class="exp-date-pill">Sep – Dec 2025</span>
+            <button type="button" class="px-exp-tab" data-exp-role="mbi" role="tab" aria-selected="false">
+              <div class="px-exp-tab-top">
+                <span class="px-company">Majlis Bandaraya Ipoh (MBI)</span>
+                <span class="px-pill-muted">Sep – Dec 2025</span>
               </div>
-              <h3 class="exp-btn-title">Software Developer Intern</h3>
-              <span class="exp-btn-sub">Municipal Web &amp; GIS Dashboards</span>
+              <strong>Software Developer Intern</strong>
+              <small>Municipal Web &amp; GIS • Ipoh, Perak</small>
             </button>
           </div>
 
-          <!-- Right Visual Impact Cards -->
-          <div class="exp-stage" id="expStage">
-            <!-- Panel A: Simple Advantage -->
-            <div class="exp-panel active" id="expPanelSa" role="tabpanel">
-              <div class="exp-impact-grid">
-                <div class="impact-card">
-                  <div class="impact-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="px-exp-panels">
+            <!-- Simple Advantage Panel -->
+            <div class="px-exp-panel active" id="expPanelSa" role="tabpanel">
+              <div class="px-impact-grid">
+                <div class="px-mini-card">
+                  <div class="px-mini-ico blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                   <h4 data-i18n="exp.saCard1Title">Agency PoC Prototypes</h4>
-                  <p data-i18n="exp.saCard1Desc">Government &amp; regulatory prototypes built via Antigravity IDE.</p>
+                  <p data-i18n="exp.saCard1Desc">Built working government &amp; regulatory PoC systems via modern web stacks &amp; Antigravity IDE.</p>
                 </div>
-                <div class="impact-card">
-                  <div class="impact-icon emerald"><i class="fa-solid fa-tower-broadcast"></i></div>
+                <div class="px-mini-card">
+                  <div class="px-mini-ico meadow"><i class="fa-solid fa-tower-broadcast"></i></div>
                   <h4 data-i18n="exp.saCard2Title">Smart Agri IoT Fieldwork</h4>
-                  <p data-i18n="exp.saCard2Desc">IoT sensors, on-site field hardware &amp; device-to-device links.</p>
+                  <p data-i18n="exp.saCard2Desc">Deployed, configured &amp; tested IoT sensors, on-site field hardware, and device-to-device links.</p>
                 </div>
-                <div class="impact-card">
-                  <div class="impact-icon violet"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="px-mini-card">
+                  <div class="px-mini-ico violet"><i class="fa-solid fa-network-wired"></i></div>
                   <h4 data-i18n="exp.saCard3Title">Multi-Site Network Rollout</h4>
-                  <p data-i18n="exp.saCard3Desc">Requirements, stakeholder updates &amp; technical docs for agencies.</p>
+                  <p data-i18n="exp.saCard3Desc">Coordinated system requirements, stakeholder updates, and technical docs for government agencies.</p>
                 </div>
-              </div>
-              <div class="exp-panel-footer">
-                <div class="exp-skills-inline">
-                  <span class="skill-mini-pill">Antigravity IDE</span>
-                  <span class="skill-mini-pill">System Integration</span>
-                  <span class="skill-mini-pill">IoT Deployment</span>
-                  <span class="skill-mini-pill">Network Rollout</span>
-                </div>
-                <a href="#liveLab" class="btn btn-sm btn-primary" data-jump-lab="poc">
-                  <i class="fa-solid fa-play"></i> <span data-i18n="exp.tryDemo">Try Live Demo</span>
-                </a>
               </div>
             </div>
 
-            <!-- Panel B: Majlis Bandaraya Ipoh -->
-            <div class="exp-panel" id="expPanelMbi" role="tabpanel">
-              <div class="exp-impact-grid">
-                <div class="impact-card">
-                  <div class="impact-icon cyan"><i class="fa-solid fa-table-columns"></i></div>
-                  <h4 data-i18n="exp.mbiCard1Title">3 Full-Cycle Web Apps</h4>
-                  <p data-i18n="exp.mbiCard1Desc">Municipal dashboards from wireframes to stakeholder demo.</p>
+            <!-- MBI Panel -->
+            <div class="px-exp-panel" id="expPanelMbi" role="tabpanel">
+              <div class="px-impact-grid">
+                <div class="px-mini-card">
+                  <div class="px-mini-ico sky"><i class="fa-solid fa-table-columns"></i></div>
+                  <h4 data-i18n="exp.mbiCard1Title">3 Municipal Web &amp; GIS Apps</h4>
+                  <p data-i18n="exp.mbiCard1Desc">Designed and built 3 interactive web dashboards using HTML5, CSS3, JS, PHP &amp; SQL from Figma to demo.</p>
                 </div>
-                <div class="impact-card">
-                  <div class="impact-icon amber"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <div class="px-mini-card">
+                  <div class="px-mini-ico amber"><i class="fa-solid fa-fire-flame-curved"></i></div>
                   <h4 data-i18n="exp.mbiCard2Title">Multi-Layer GIS Maps</h4>
-                  <p data-i18n="exp.mbiCard2Desc">Heatmaps, color-coded pins, dynamic search &amp; routing.</p>
+                  <p data-i18n="exp.mbiCard2Desc">Created color-coded pins, heatmaps, multi-criteria search &amp; Google Maps API routing for field teams.</p>
                 </div>
-                <div class="impact-card">
-                  <div class="impact-icon emerald"><i class="fa-solid fa-gauge-high"></i></div>
-                  <h4 data-i18n="exp.mbiCard3Title">Optimized REST APIs</h4>
-                  <p data-i18n="exp.mbiCard3Desc">Faster DB queries &amp; high-volume coordinate rendering.</p>
-                </div>
-              </div>
-              <div class="exp-panel-footer">
-                <div class="exp-skills-inline">
-                  <span class="skill-mini-pill">REST APIs</span>
-                  <span class="skill-mini-pill">Google Maps API</span>
-                  <span class="skill-mini-pill">Heatmaps</span>
-                  <span class="skill-mini-pill">Query Optimization</span>
-                </div>
-                <a href="#liveLab" class="btn btn-sm btn-primary" data-jump-lab="gis">
-                  <i class="fa-solid fa-play"></i> <span data-i18n="exp.tryGisDemo">Try GIS Map Demo</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE SOLUTIONS LAB (Visual-First Hands-On Playground) -->
-    <section class="section live-lab-section" id="liveLab">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="lab.tag">INTERACTIVE PLAYGROUND</span>
-          <h2 class="section-title" data-i18n="lab.title">Experience My Work Live</h2>
-          <div class="section-divider"></div>
-          <p class="section-desc" data-i18n="lab.subtitle">
-            Click, drag, and ping live simulations of what I build.
-          </p>
-        </div>
-
-        <div class="lab-shell glass-card">
-          <!-- Window Chrome + Interactive Mode Switcher -->
-          <div class="lab-topbar">
-            <div class="lab-window-dots" aria-hidden="true">
-              <span class="win-dot red"></span>
-              <span class="win-dot amber"></span>
-              <span class="win-dot green"></span>
-            </div>
-
-            <div class="lab-mode-tabs" role="tablist" aria-label="Interactive work experience demos">
-              <button type="button" class="lab-tab active" data-lab-tab="poc" role="tab" aria-selected="true">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span data-i18n="lab.tabPoc">AI PoC Studio</span>
-              </button>
-              <button type="button" class="lab-tab" data-lab-tab="iot" role="tab" aria-selected="false">
-                <i class="fa-solid fa-tower-broadcast"></i>
-                <span data-i18n="lab.tabIot">IoT Field Monitor</span>
-              </button>
-              <button type="button" class="lab-tab" data-lab-tab="gis" role="tab" aria-selected="false">
-                <i class="fa-solid fa-map-location-dot"></i>
-                <span data-i18n="lab.tabGis">Municipal GIS Map</span>
-              </button>
-            </div>
-
-            <div class="lab-status-pill">
-              <span class="lab-pulse"></span>
-              <span data-i18n="lab.liveBadge">Interactive</span>
-            </div>
-          </div>
-
-          <!-- PANEL 1: AI-ASSISTED POC STUDIO -->
-          <div class="lab-panel active" id="labPanelPoc" role="tabpanel">
-            <div class="lab-poc-grid">
-              <div class="lab-poc-controls">
-                <p class="lab-micro-heading" data-i18n="lab.pocSelectLabel">1. Pick a Blueprint:</p>
-                <div class="poc-preset-list">
-                  <button type="button" class="poc-preset-btn active" data-preset="regulatory">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <div>
-                      <strong data-i18n="lab.presetRegTitle">Regulatory Compliance PoC</strong>
-                      <small data-i18n="lab.presetRegSub">Agency specs → Portal UI</small>
-                    </div>
-                  </button>
-                  <button type="button" class="poc-preset-btn" data-preset="network">
-                    <i class="fa-solid fa-network-wired"></i>
-                    <div>
-                      <strong data-i18n="lab.presetNetTitle">Network Hardware Rollout</strong>
-                      <small data-i18n="lab.presetNetSub">Site readiness &amp; docs</small>
-                    </div>
-                  </button>
-                  <button type="button" class="poc-preset-btn" data-preset="agri">
-                    <i class="fa-solid fa-seedling"></i>
-                    <div>
-                      <strong data-i18n="lab.presetAgriTitle">Smart Agri Telemetry</strong>
-                      <small data-i18n="lab.presetAgriSub">Sensors → Live dashboard</small>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              <div class="lab-poc-stage">
-                <p class="lab-micro-heading" data-i18n="lab.pocPipelineLabel">2. Live Build Pipeline &amp; Preview:</p>
-                <div class="poc-pipeline" id="pocPipeline">
-                  <div class="pipe-node active" data-step="0">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                    <span>Specs</span>
-                  </div>
-                  <div class="pipe-connector"><span class="pipe-signal"></span></div>
-                  <div class="pipe-node active" data-step="1">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Antigravity</span>
-                  </div>
-                  <div class="pipe-connector"><span class="pipe-signal"></span></div>
-                  <div class="pipe-node active" data-step="2">
-                    <i class="fa-solid fa-plug"></i>
-                    <span>REST API</span>
-                  </div>
-                  <div class="pipe-connector"><span class="pipe-signal"></span></div>
-                  <div class="pipe-node active" data-step="3">
-                    <i class="fa-solid fa-desktop"></i>
-                    <span>Live PoC</span>
-                  </div>
-                </div>
-
-                <!-- Visual Mini UI Mockup Preview (Show, Don't Tell!) -->
-                <div class="poc-output-card" id="pocOutputCard">
-                  <div class="poc-output-head">
-                    <span class="poc-out-badge" id="pocOutTag">Antigravity IDE</span>
-                    <span class="poc-out-metric" id="pocOutSpeed">● Prototype Live</span>
-                  </div>
-                  <h4 id="pocOutTitle">Regulatory Compliance Portal</h4>
-                  <div class="poc-wireframe-preview" id="pocWireframePreview">
-                    <div class="wf-kpi-strip">
-                      <div class="wf-kpi"><strong id="wfStat1">128</strong><span id="wfLbl1">Cases</span></div>
-                      <div class="wf-kpi"><strong id="wfStat2">98.4%</strong><span id="wfLbl2">SLA</span></div>
-                      <div class="wf-kpi"><strong id="wfStat3">12</strong><span id="wfLbl3">Agencies</span></div>
-                    </div>
-                    <div class="wf-bars" id="wfBars">
-                      <span style="height: 55%;"></span><span style="height: 82%;"></span><span style="height: 68%;"></span><span style="height: 94%;"></span><span style="height: 76%;"></span><span style="height: 88%;"></span>
-                    </div>
-                  </div>
-                  <div class="poc-out-stack" id="pocOutStack">
-                    <span class="tech-tag">Antigravity IDE</span>
-                    <span class="tech-tag">React / Next.js</span>
-                    <span class="tech-tag">REST APIs</span>
-                    <span class="tech-tag">PostgreSQL</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 2: SMART AGRICULTURE IOT FIELD MONITOR -->
-          <div class="lab-panel" id="labPanelIot" role="tabpanel">
-            <div class="lab-iot-grid">
-              <div class="iot-node-column">
-                <p class="lab-micro-heading" data-i18n="lab.iotSelectLabel">Select Field Sensor Node:</p>
-                <div class="iot-node-list">
-                  <button type="button" class="iot-node-btn active" data-iot-node="north">
-                    <span class="iot-dot online"></span>
-                    <div>
-                      <strong>Node A-01 • Paddy North</strong>
-                      <small>Solar Unit • Online</small>
-                    </div>
-                  </button>
-                  <button type="button" class="iot-node-btn" data-iot-node="gate">
-                    <span class="iot-dot online"></span>
-                    <div>
-                      <strong>Node B-02 • Irrigation Gate</strong>
-                      <small>Water Level • Online</small>
-                    </div>
-                  </button>
-                  <button type="button" class="iot-node-btn" data-iot-node="south">
-                    <span class="iot-dot warn"></span>
-                    <div>
-                      <strong>Node C-03 • South Plot</strong>
-                      <small>Field Link Check</small>
-                    </div>
-                  </button>
-                </div>
-
-                <button type="button" class="btn btn-primary w-full iot-ping-btn" id="iotPingBtn">
-                  <i class="fa-solid fa-satellite-dish"></i>
-                  <span data-i18n="lab.iotPingBtn">Ping Field Sensor</span>
-                </button>
-              </div>
-
-              <div class="iot-telemetry-stage">
-                <div class="iot-metrics-row">
-                  <div class="iot-metric-box">
-                    <span class="iot-metric-label">Soil Moisture</span>
-                    <span class="iot-metric-val" id="iotMoisture">78%</span>
-                    <div class="iot-bar"><div class="iot-bar-fill" id="iotMoistureBar" style="width: 78%;"></div></div>
-                  </div>
-                  <div class="iot-metric-box">
-                    <span class="iot-metric-label">Water Level</span>
-                    <span class="iot-metric-val" id="iotWater">14.5 cm</span>
-                    <div class="iot-bar"><div class="iot-bar-fill cyan" id="iotWaterBar" style="width: 72%;"></div></div>
-                  </div>
-                  <div class="iot-metric-box">
-                    <span class="iot-metric-label">Signal RSSI</span>
-                    <span class="iot-metric-val" id="iotSignal">-76 dBm</span>
-                    <div class="iot-bar"><div class="iot-bar-fill violet" id="iotSignalBar" style="width: 88%;"></div></div>
-                  </div>
-                </div>
-
-                <!-- Live Animated Telemetry Sparkline -->
-                <div class="iot-spark-box">
-                  <div class="iot-spark-head">
-                    <span>LIVE TELEMETRY STREAM</span>
-                    <span class="iot-spark-status" id="iotSparkStatus">● 42ms ACK</span>
-                  </div>
-                  <svg class="iot-spark-svg" viewBox="0 0 460 72" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
-                        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-                      </linearGradient>
-                    </defs>
-                    <path id="iotSparkArea" d="M0,45 L65,38 L130,42 L195,26 L260,31 L325,20 L390,28 L460,18 L460,72 L0,72 Z" fill="url(#sparkFill)"/>
-                    <path id="iotSparkLine" d="M0,45 L65,38 L130,42 L195,26 L260,31 L325,20 L390,28 L460,18" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-
-                <div class="iot-console" id="iotConsole" aria-live="polite">
-                  <div class="iot-console-line"><span class="log-time">[FIELD]</span> Node A-01 verified • Battery 94% • HEALTHY</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 3: MUNICIPAL GIS MAP WITH BEFORE / AFTER DRAG SLIDER -->
-          <div class="lab-panel" id="labPanelGis" role="tabpanel">
-            <div class="lab-gis-grid">
-              <div class="gis-controls-col">
-                <p class="lab-micro-heading" data-i18n="lab.gisLayersLabel">Map Layers &amp; Speed:</p>
-                <div class="gis-toggle-list">
-                  <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-fire text-amber"></i> <span data-i18n="lab.gisHeatmap">Heatmap</span></span>
-                    <input type="checkbox" id="toggleGisHeatmap" checked>
-                    <span class="gis-slider"></span>
-                  </label>
-                  <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-location-dot text-accent"></i> <span data-i18n="lab.gisPins">Spatial Pins</span></span>
-                    <input type="checkbox" id="toggleGisPins" checked>
-                    <span class="gis-slider"></span>
-                  </label>
-                  <label class="gis-switch-row">
-                    <span><i class="fa-solid fa-route text-mint"></i> <span data-i18n="lab.gisRoute">Google Route</span></span>
-                    <input type="checkbox" id="toggleGisRoute" checked>
-                    <span class="gis-slider"></span>
-                  </label>
-                </div>
-
-                <!-- Interactive Before / After Reveal Control -->
-                <div class="gis-perf-box">
-                  <div class="gis-perf-row">
-                    <span data-i18n="lab.gisCompare">Before / After Reveal</span>
-                    <strong class="gis-latency-val" id="gisLatencyVal">260 ms (-82%)</strong>
-                  </div>
-                  <input type="range" id="gisCompareRange" class="gis-compare-range" min="0" max="100" value="72" aria-label="Drag to compare raw map vs optimized GIS layers">
-                  <div class="gis-compare-labels">
-                    <span>Raw Data (1.4s)</span>
-                    <span>Optimized GIS (260ms)</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="gis-map-stage">
-                <div class="gis-compare-frame" id="gisCompareFrame">
-                  <!-- Base Raw Unoptimized Layer (Left of Slider) -->
-                  <svg class="gis-svg-map" viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Ipoh municipal geospatial dashboard preview">
-                    <rect width="560" height="280" rx="14" fill="rgba(7,11,20,0.72)"/>
-                    <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
-                      <line x1="0" y1="56" x2="560" y2="56"/><line x1="0" y1="112" x2="560" y2="112"/>
-                      <line x1="0" y1="168" x2="560" y2="168"/><line x1="0" y1="224" x2="560" y2="224"/>
-                      <line x1="90" y1="0" x2="90" y2="280"/><line x1="180" y1="0" x2="180" y2="280"/>
-                      <line x1="270" y1="0" x2="270" y2="280"/><line x1="360" y1="0" x2="360" y2="280"/>
-                      <line x1="450" y1="0" x2="450" y2="280"/>
-                    </g>
-                    <!-- River & Roads -->
-                    <path d="M 150 0 C 175 80, 130 155, 165 280" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round"/>
-                    <path d="M 20 210 L 185 150 L 340 165 L 540 88" stroke="rgba(148,163,184,0.22)" stroke-width="3"/>
-                    <path d="M 70 35 L 245 112 L 420 230" stroke="rgba(148,163,184,0.18)" stroke-width="2.5"/>
-
-                    <!-- Raw grey unclustered dots (visible where slider hides optimized layer) -->
-                    <g fill="rgba(148,163,184,0.38)">
-                      <circle cx="195" cy="110" r="3"/><circle cx="204" cy="118" r="3"/><circle cx="188" cy="122" r="3"/>
-                      <circle cx="330" cy="160" r="3"/><circle cx="342" cy="168" r="3"/><circle cx="326" cy="174" r="3"/>
-                      <circle cx="428" cy="112" r="3"/><circle cx="436" cy="122" r="3"/><circle cx="110" cy="195" r="3"/>
-                    </g>
-
-                    <!-- Optimized Multi-Layer Group (Clipped dynamically by Before/After slider!) -->
-                    <defs>
-                      <clipPath id="gisOptClip">
-                        <rect id="gisClipRect" x="0" y="0" width="403" height="280"/>
-                      </clipPath>
-                      <radialGradient id="heatHot" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.72"/>
-                        <stop offset="55%" stop-color="#ef4444" stop-opacity="0.28"/>
-                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-                      </radialGradient>
-                      <radialGradient id="heatCool" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
-                        <stop offset="60%" stop-color="#2563eb" stop-opacity="0.22"/>
-                        <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-                      </radialGradient>
-                    </defs>
-
-                    <g clip-path="url(#gisOptClip)">
-                      <g id="gisLayerHeatmap" class="gis-layer">
-                        <circle cx="335" cy="162" r="66" fill="url(#heatHot)"/>
-                        <circle cx="195" cy="110" r="52" fill="url(#heatCool)"/>
-                        <circle cx="430" cy="114" r="46" fill="url(#heatHot)"/>
-                      </g>
-
-                      <g id="gisLayerRoute" class="gis-layer">
-                        <path d="M 110 195 L 195 110 L 335 162 L 430 114" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" class="gis-route-anim"/>
-                      </g>
-
-                      <g id="gisLayerPins" class="gis-layer">
-                        <g class="gis-pin active" data-gis-pin="greentown" transform="translate(335,162)">
-                          <circle r="14" fill="rgba(245,158,11,0.25)"/>
-                          <circle r="6.5" fill="#f59e0b" stroke="#070b14" stroke-width="2"/>
-                        </g>
-                        <g class="gis-pin" data-gis-pin="oldtown" transform="translate(195,110)">
-                          <circle r="13" fill="rgba(56,189,248,0.25)"/>
-                          <circle r="6.5" fill="#38bdf8" stroke="#070b14" stroke-width="2"/>
-                        </g>
-                        <g class="gis-pin" data-gis-pin="canning" transform="translate(430,114)">
-                          <circle r="13" fill="rgba(16,185,129,0.25)"/>
-                          <circle r="6.5" fill="#10b981" stroke="#070b14" stroke-width="2"/>
-                        </g>
-                        <g class="gis-pin" data-gis-pin="station" transform="translate(110,195)">
-                          <circle r="13" fill="rgba(139,92,246,0.25)"/>
-                          <circle r="6.5" fill="#8b5cf6" stroke="#070b14" stroke-width="2"/>
-                        </g>
-                      </g>
-                    </g>
-
-                    <!-- Divider Line -->
-                    <line id="gisDividerLine" x1="403" y1="0" x2="403" y2="280" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
-                  </svg>
-                </div>
-
-                <div class="gis-inspector-bar" id="gisInspectorBar">
-                  <span class="gis-zone-badge" id="gisZoneBadge">Greentown Zone</span>
-                  <span class="gis-zone-info" id="gisZoneInfo">42 records • Route ETA 9 min • Drag slider or click pins</span>
+                <div class="px-mini-card">
+                  <div class="px-mini-ico meadow"><i class="fa-solid fa-gauge-high"></i></div>
+                  <h4 data-i18n="exp.mbiCard3Title">Optimized REST APIs &amp; SQL</h4>
+                  <p data-i18n="exp.mbiCard3Desc">Connected front-end dashboards to internal DBs, optimizing SQL queries &amp; coordinate rendering.</p>
                 </div>
               </div>
             </div>
@@ -1017,428 +330,29 @@
       </div>
     </section>
 
-    <!-- PROJECTS & SYSTEMS SHOWCASE (Punchy Visual Cards, Deep Details in Modal) -->
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="proj.tag">SELECTED WORK</span>
-          <h2 class="section-title" data-i18n="proj.title">Featured Systems</h2>
-          <div class="section-divider"></div>
+    <!-- ==================== SKILLS & TECH ARSENAL (40 SKILLS WITH LOGOS) ==================== -->
+    <section class="px-section" id="skills">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="skills.tag">TECHNICAL ARSENAL</span>
+          <h2 class="px-heading" data-i18n="skills.title">tools &amp; stack.</h2>
         </div>
 
-        <!-- Projects Grid -->
-        <div class="projects-grid" id="projectsGrid">
-
-          <!-- Project 1: eProjek360 — Jabatan Pertanian Sarawak -->
-          <div class="project-card glass-card" data-category="iot">
-            <div class="project-media">
-              <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System" class="project-img">
-              <div class="project-overlay">
-                <button class="btn btn-sm btn-primary view-project-btn" data-project="eprojek360">
-                  <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
-                </button>
-              </div>
-              <span class="project-type-badge"><i class="fa-solid fa-seedling"></i> Jabatan Pertanian Sarawak • 2026</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.eprojekTitle">eProjek360 — Integrated Project Management</h3>
-              <p class="project-description" data-i18n="proj.eprojekDesc">
-                14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D GIS, 5-tier RBAC &amp; EVM tracking.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">ASP.NET Core</span>
-                <span class="tech-tag">PostGIS</span>
-                <span class="tech-tag">Leaflet &amp; Three.js</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-text view-project-btn" data-project="eprojek360">
-                  <span data-i18n="proj.exploreArchitecture">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: LAUT — Lembaga Sumber Air Terengganu -->
-          <div class="project-card glass-card" data-category="gis">
-            <div class="project-media">
-              <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management and Licensing System" class="project-img">
-              <div class="project-overlay">
-                <button class="btn btn-sm btn-primary view-project-btn" data-project="laut">
-                  <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
-                </button>
-              </div>
-              <span class="project-type-badge intl-badge"><i class="fa-solid fa-ship"></i> Lembaga Sumber Air Terengganu • 2026</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.lautTitle">LAUT — Maritime Vessel &amp; Licensing System</h3>
-              <p class="project-description" data-i18n="proj.lautDesc">
-                8-phase maritime platform with live Leaflet vessel tracking, geofencing alerts, QR LNAV passes &amp; FPX payments.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">React / Vite</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Leaflet GIS</span>
-                <span class="tech-tag">RBAC</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-text view-project-btn" data-project="laut">
-                  <span data-i18n="proj.exploreArchitecture">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: SPIN 2.0 — PDRM JSJN -->
-          <div class="project-card glass-card" data-category="web">
-            <div class="project-media">
-              <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence and Case Management Portal" class="project-img">
-              <div class="project-overlay">
-                <button class="btn btn-sm btn-primary view-project-btn" data-project="spin2">
-                  <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
-                </button>
-              </div>
-              <span class="project-type-badge community-badge"><i class="fa-solid fa-shield-halved"></i> PDRM JSJN • 2026</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.spinTitle">SPIN 2.0 — Narcotics Intelligence Portal</h3>
-              <p class="project-description" data-i18n="proj.spinDesc">
-                25-module intelligence prototype with Leaflet radar views, syndicate link-analysis graphs, RBAC &amp; ChatSPIN AI.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">React / Vite</span>
-                <span class="tech-tag">Leaflet Radar</span>
-                <span class="tech-tag">Link Graphs</span>
-                <span class="tech-tag">ChatSPIN AI</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-text view-project-btn" data-project="spin2">
-                  <span data-i18n="proj.exploreArchitecture">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: Majlis Bandaraya Ipoh Dashboards -->
-          <div class="project-card glass-card" data-category="dashboards">
-            <div class="project-media">
-              <img src="assets/project_mbi.jpg" alt="MBI Interactive Web Dashboards and Mapping Applications"
-                class="project-img">
-              <div class="project-overlay">
-                <button class="btn btn-sm btn-primary view-project-btn" data-project="mbi">
-                  <i class="fa-solid fa-eye"></i> <span data-i18n="proj.viewDetails">View Case Study</span>
-                </button>
-              </div>
-              <span class="project-type-badge intl-badge"><i class="fa-solid fa-map-location-dot"></i> Majlis Bandaraya Ipoh • 2025</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title" data-i18n="proj.mbiTitle">MBI Geospatial Dashboards &amp; Routing</h3>
-              <p class="project-description" data-i18n="proj.mbiDesc">
-                Three municipal web dashboards with color-coded pins, heatmaps, Google Maps routing &amp; optimized REST APIs.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">HTML5 / PHP / SQL</span>
-                <span class="tech-tag">REST APIs</span>
-                <span class="tech-tag">Google Maps API</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-text view-project-btn" data-project="mbi">
-                  <span data-i18n="proj.exploreMbi">Open Case Study</span> <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION SECTION (UiTM Shah Alam) -->
-    <section class="section education-section" id="education">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="edu.tag">ACADEMIC FOUNDATION</span>
-          <h2 class="section-title" data-i18n="edu.title">Education & Relevant Coursework</h2>
-          <div class="section-divider"></div>
+        <div class="px-skill-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="skillSearchInput" placeholder="search 40 skills (react, vite, postgis, leaflet, asp.net core)..." aria-label="Search skills">
+          <span class="px-skill-count" id="skillMatchCount">40 skills</span>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 24px;">
-          <!-- Degree Card -->
-          <div class="education-card glass-card">
-            <div class="edu-header">
-              <div class="edu-logo-badge edu-logo-uitm">
-                <img src="assets/uitm_logo.png" alt="Universiti Teknologi MARA (UiTM) Official Logo">
-              </div>
-              <div class="edu-main-info">
-                <div class="edu-title-row">
-                  <h3 data-i18n="edu.degree">Bachelor of Information Systems (Hons.) Business Computing</h3>
-                  <span class="timeline-badge">July 2022 – Dec 2025</span>
-                </div>
-                <p class="edu-institution">UiTM Shah Alam — Universiti Teknologi MARA, Malaysia</p>
-                <div class="cgpa-pill">
-                  <span class="cgpa-label">Final CGPA:</span>
-                  <span class="cgpa-val">3.30 / 4.00</span>
-                  <span class="cgpa-honors">(Business Computing)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="edu-coursework-container">
-              <h4 class="coursework-heading" data-i18n="edu.courseworkTitle">Relevant Courses:</h4>
-              <div class="coursework-tags">
-                <span class="tag-pill"><i class="fa-solid fa-gears"></i> Information Systems Engineering</span>
-                <span class="tag-pill"><i class="fa-solid fa-cubes"></i> Enterprise Information Systems</span>
-                <span class="tag-pill"><i class="fa-solid fa-database"></i> Database Management Systems</span>
-                <span class="tag-pill"><i class="fa-solid fa-code"></i> Web Programming</span>
-                <span class="tag-pill"><i class="fa-solid fa-network-wired"></i> Data Communication & Networking</span>
-                <span class="tag-pill"><i class="fa-solid fa-list-check"></i> Computing Project Management</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- LEADERSHIP — Horizontal Executive Banner + Interactive Tabbed 2x2 Grid -->
-    <section class="section leadership-section" id="leadership">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="lead.tag">EXECUTIVE LEADERSHIP</span>
-          <h2 class="section-title" data-i18n="lead.title">Student Governance &amp; Leadership</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <!-- Full-Width Executive Hero Banner -->
-        <div class="lead-banner-card glass-card">
-          <div class="lead-banner-left">
-            <div class="lead-hero-badge">
-              <i class="fa-solid fa-crown text-amber"></i>
-              <span data-i18n="lead.ydpBadge">PRESIDENT • 2024–2025</span>
-            </div>
-            <h3 class="lead-hero-title" data-i18n="lead.ydpTitle">President, College Representative Committee</h3>
-            <p class="lead-hero-sub">Jawatankuasa Perwakilan Kolej (JPK), Kolej Kediaman Teratai, UiTM Shah Alam</p>
-            <p class="lead-hero-text" data-i18n="lead.ydpDesc">
-              Led Kolej Kediaman Teratai's student committee to execute 60+ programmes, managing budgets, welfare, and inter-university partnerships.
-            </p>
-          </div>
-          <div class="lead-banner-metrics">
-            <div class="lead-metric-box">
-              <span class="num">60+</span>
-              <span class="label" data-i18n="lead.programsCompleted">Programmes Led</span>
-            </div>
-            <div class="lead-metric-box">
-              <span class="num">4</span>
-              <span class="label" data-i18n="lead.countriesEngaged">Countries</span>
-            </div>
-            <div class="lead-metric-box">
-              <span class="num">100%</span>
-              <span class="label" data-i18n="lead.auditCompliance">Governance</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Category Switcher -->
-        <div class="lead-tabs-bar">
-          <div class="lead-tabs" role="tablist" aria-label="Leadership categories">
-            <button type="button" class="lead-tab active" data-lead-tab="directorships" role="tab" aria-selected="true">
-              <i class="fa-solid fa-compass"></i>
-              <span data-i18n="lead.directorRoles">Strategic Directorships</span>
-            </button>
-            <button type="button" class="lead-tab" data-lead-tab="international" role="tab" aria-selected="false">
-              <i class="fa-solid fa-earth-americas"></i>
-              <span data-i18n="lead.intlRoles">International Missions</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tab Panel 1: 2x2 Strategic Directorships -->
-        <div class="lead-cards-grid active" id="leadPanelDirectorships" role="tabpanel">
-          <div class="lead-item-card glass-card">
-            <span class="role-badge">Director</span>
-            <h4>Bengkel Perancangan Strategik 2025</h4>
-            <p>Formulated 5-year KPIs and residential college roadmaps.</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge">Director</span>
-            <h4>Asean Educational Expedition 2024: MY × ID</h4>
-            <p>Bilateral cultural &amp; academic exchange across universities.</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge">Director</span>
-            <h4>SMART Teratai &amp; YAKIN Teratai</h4>
-            <p>Academic excellence &amp; holistic student character programmes.</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge deputy">Deputy Director</span>
-            <h4>1 Hari 1 Hadis &amp; Jejak Hikmah @ UTeM</h4>
-            <p>Spiritual enrichment &amp; cross-campus intellectual discourse.</p>
-          </div>
-        </div>
-
-        <!-- Tab Panel 2: 2x2 International Diplomatic Missions -->
-        <div class="lead-cards-grid" id="leadPanelInternational" role="tabpanel">
-          <div class="lead-item-card glass-card">
-            <span class="role-badge intl">UiTM Representative</span>
-            <h4>Signing Ceremony of Letter of Intent (LOI)</h4>
-            <p>Official signatory representative for UiTM with UIB, UNI &amp; USI (Indonesia).</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge intl">Protocol Lead</span>
-            <h4>Jejak Diaspora Melayu @ Singapura 2024</h4>
-            <p>Cultural heritage preservation &amp; bilateral networking in Singapore.</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge intl">Program Unit</span>
-            <h4>Project Beyond Boundaries: Hong Kong</h4>
-            <p>Academic benchmarking with premier universities in Hong Kong.</p>
-          </div>
-          <div class="lead-item-card glass-card">
-            <span class="role-badge emcee">Host / Emcee</span>
-            <h4>Karnival Smart Desa &amp; BizComp Events</h4>
-            <p>Bilingual emcee for large-scale faculty and community audiences.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH & PUBLICATIONS (MyCite Indexed) -->
-    <section class="section publications-section" id="publications">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="pub.tag">ACADEMIC RIGOR</span>
-          <h2 class="section-title" data-i18n="pub.title">Published Research & Academic Papers</h2>
-          <div class="section-divider"></div>
-          <p class="section-desc" data-i18n="pub.subtitle">
-            Co-author of 3 peer-reviewed articles indexed in the Malaysian Citation Index (MyCite) with dual Best Paper
-            Awards at ISDev 2024.
-          </p>
-        </div>
-
-        <div class="publications-grid">
-          <!-- Paper 1 -->
-          <div class="pub-card glass-card">
-            <div class="pub-badge-row">
-              <span class="pub-status-pill mycite"><i class="fa-solid fa-book-bookmark"></i> MyCite Journal</span>
-              <span class="pub-year">JISED (2024)</span>
-            </div>
-            <h3 class="pub-title">
-              Peranan Program Pengantarabangsaan Sebagai Penanda Aras Dalam Pengukuhan Kemampanan Pengurusan Organisasi:
-              Asean Educational Expedition 2024
-            </h3>
-            <p class="pub-authors">
-              <strong>Mohd Akram, M. N. A.-A.</strong>, Azmi, I. I., Sulaiman, F. C., Hanim, A. L. M., & Putra Darwish,
-              P.D.
-            </p>
-            <p class="pub-journal">
-              <em>Journal of Islamic, Social, Economics and Development (JISED)</em>, 9(66), 283–290.
-            </p>
-            <div class="pub-footer">
-              <a href="https://academicinspired.com/jised/article/view/2521" target="_blank" rel="noopener noreferrer"
-                class="btn btn-sm btn-outline">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="pub.readArticle">Read Journal
-                  Article</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Paper 2 -->
-          <div class="pub-card glass-card">
-            <div class="pub-badge-row">
-              <span class="pub-status-pill award"><i class="fa-solid fa-trophy"></i> Best Paper Award</span>
-              <span class="pub-year">ISDev 2024 • JISED</span>
-            </div>
-            <h3 class="pub-title">
-              Pelaksanaan Program Panglima Subuh Ke Arah Pembentukan Sahsiah Mahasiswa: Kajian Di Kolej Kediaman
-              Teratai, Universiti Teknologi MARA (UiTM) Shah Alam
-            </h3>
-            <p class="pub-authors">
-              Hanim, A. L. M., Azmi, I. I., Sulaiman, F. C., Mohd Kamil, P. D., & <strong>Akram, M. N. A.-A.</strong>
-            </p>
-            <p class="pub-journal">
-              <em>Journal of Islamic, Social, Economics and Development</em>, 9(66), 273–282. • <strong>Winner: Best
-                Paper Sub Theme: Religion (ISDev 2024)</strong>
-            </p>
-            <div class="pub-footer">
-              <a href="https://academicinspired.com/jised/article/view/2520" target="_blank" rel="noopener noreferrer"
-                class="btn btn-sm btn-outline">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="pub.readArticle">Read Journal
-                  Article</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Paper 3 -->
-          <div class="pub-card glass-card">
-            <div class="pub-badge-row">
-              <span class="pub-status-pill award"><i class="fa-solid fa-trophy"></i> Best Paper Award</span>
-              <span class="pub-year">ISDev 2024 • JISED</span>
-            </div>
-            <h3 class="pub-title">
-              Program Minggu Destini Siswa (Mds): Kaji Selidik Keberkesanan Program Secara Hibrid
-            </h3>
-            <p class="pub-authors">
-              Mohd Kamil, P. D., Azmi, I. I., Sulaiman, F. C., Hanim, A. L. M., <strong>Akram, M. N.-A. A.</strong>,
-              Baba, N., & Mohamad, F.
-            </p>
-            <p class="pub-journal">
-              <em>Journal of Islamic, Social, Economics and Development</em>, 9(66), 261–272. • <strong>Winner: Best
-                Paper Sub Theme: University (ISDev 2024)</strong>
-            </p>
-            <div class="pub-footer">
-              <a href="https://academicinspired.com/jised/article/view/2519" target="_blank" rel="noopener noreferrer"
-                class="btn btn-sm btn-outline">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="pub.readArticle">Read Journal
-                  Article</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS MATRIX & TOOLING -->
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="skills.tag">TECHNICAL ARSENAL</span>
-          <h2 class="section-title" data-i18n="skills.title">Technical Stack, Tools & Competencies</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <!-- Instant Skill Finder -->
-        <div class="skill-search-wrap">
-          <div class="skill-search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="skillSearchInput" placeholder="Quick-find a skill (e.g. React, Vite, ASP.NET Core, PostGIS, Leaflet, Three.js)..." aria-label="Filter skills">
-            <span class="skill-match-count" id="skillMatchCount">40 skills</span>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <!-- Languages & Databases -->
-          <div class="skill-category-card glass-card">
-            <div class="cat-header">
-              <i class="fa-solid fa-code text-accent"></i>
-              <h3 data-i18n="skills.catLangDb">Languages &amp; Databases</h3>
-            </div>
-            <div class="skill-chips">
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="skill-logo" loading="lazy">
-                <span>Python</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-logo" loading="lazy">
-                <span>JavaScript</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" class="skill-logo" loading="lazy">
-                <span>PHP</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" class="skill-logo" loading="lazy">
-                <span>SQL</span>
-              </div>
+        <div class="px-skills-grid">
+          <!-- Card 1: Languages & Databases -->
+          <div class="px-card px-skill-card">
+            <h3 class="px-skill-cat"><i class="fa-solid fa-code"></i> <span data-i18n="skills.catLangDb">Languages &amp; Databases</span></h3>
+            <div class="px-chips">
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="skill-logo" loading="lazy"><span>Python</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-logo" loading="lazy"><span>JavaScript</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" class="skill-logo" loading="lazy"><span>PHP</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" class="skill-logo" loading="lazy"><span>SQL</span></div>
               <div class="skill-chip">
                 <span class="skill-logo-pair">
                   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" class="skill-logo" loading="lazy">
@@ -1446,108 +360,57 @@
                 </span>
                 <span>HTML5 / CSS3</span>
               </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C / C++" class="skill-logo" loading="lazy">
-                <span>C / C++</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-logo" loading="lazy">
-                <span>Java</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-logo" loading="lazy">
-                <span>MySQL</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-logo" loading="lazy">
-                <span>PostgreSQL</span>
-              </div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C / C++" class="skill-logo" loading="lazy"><span>C / C++</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-logo" loading="lazy"><span>Java</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-logo" loading="lazy"><span>MySQL</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-logo" loading="lazy"><span>PostgreSQL</span></div>
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9.5" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="1.6"/>
-                  <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="#60A5FA" stroke-width="1.4"/>
-                  <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="#34D399" stroke-width="1.4"/>
-                  <circle cx="12" cy="12" r="2.2" fill="#34D399"/>
+                  <circle cx="12" cy="12" r="9.5" fill="rgba(46,139,192,0.16)" stroke="#0284C7" stroke-width="1.6"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="#2563EB" stroke-width="1.4"/>
+                  <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="#16A34A" stroke-width="1.4"/>
+                  <circle cx="12" cy="12" r="2.2" fill="#16A34A"/>
                 </svg>
                 <span>PostGIS</span>
               </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="skill-logo" loading="lazy">
-                <span>MongoDB</span>
-              </div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="skill-logo" loading="lazy"><span>MongoDB</span></div>
             </div>
           </div>
 
-          <!-- Frameworks & Libraries -->
-          <div class="skill-category-card glass-card">
-            <div class="cat-header">
-              <i class="fa-solid fa-layer-group text-accent"></i>
-              <h3 data-i18n="skills.catFrameworks">Frameworks &amp; Libraries</h3>
-            </div>
-            <div class="skill-chips">
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-logo" loading="lazy">
-                <span>React</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="Vite" class="skill-logo" loading="lazy">
-                <span>Vite</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js" class="skill-logo logo-invert-dark" loading="lazy">
-                <span>Next.js</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" class="skill-logo" loading="lazy">
-                <span>Node.js</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="Express.js" class="skill-logo logo-invert-dark" loading="lazy">
-                <span>Express.js</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt="ASP.NET Core" class="skill-logo" loading="lazy">
-                <span>ASP.NET Core</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel" class="skill-logo" loading="lazy">
-                <span>Laravel</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" class="skill-logo" loading="lazy">
-                <span>Tailwind CSS</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" class="skill-logo" loading="lazy">
-                <span>Bootstrap</span>
-              </div>
+          <!-- Card 2: Frameworks & Libraries -->
+          <div class="px-card px-skill-card">
+            <h3 class="px-skill-cat"><i class="fa-solid fa-layer-group"></i> <span data-i18n="skills.catFrameworks">Frameworks &amp; Libraries</span></h3>
+            <div class="px-chips">
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-logo" loading="lazy"><span>React</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="Vite" class="skill-logo" loading="lazy"><span>Vite</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js" class="skill-logo" loading="lazy"><span>Next.js</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" class="skill-logo" loading="lazy"><span>Node.js</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="Express.js" class="skill-logo" loading="lazy"><span>Express.js</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt="ASP.NET Core" class="skill-logo" loading="lazy"><span>ASP.NET Core</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel" class="skill-logo" loading="lazy"><span>Laravel</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" class="skill-logo" loading="lazy"><span>Tailwind CSS</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" class="skill-logo" loading="lazy"><span>Bootstrap</span></div>
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M19.5 3.5C12.5 3.8 5.5 8.5 5 17.2C4.9 18.8 5.5 20 5.5 20C5.5 20 14.5 20.4 18.4 14.8C20.5 11.8 20.5 7 19.5 3.5Z" fill="#77B900"/>
-                  <path d="M5.6 19.8C8.2 15.6 12.2 11.4 18.4 6.2" stroke="#E7F9C7" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M19.5 3.5C12.5 3.8 5.5 8.5 5 17.2C4.9 18.8 5.5 20 5.5 20C5.5 20 14.5 20.4 18.4 14.8C20.5 11.8 20.5 7 19.5 3.5Z" fill="#65A30D"/>
+                  <path d="M5.6 19.8C8.2 15.6 12.2 11.4 18.4 6.2" stroke="#ECFCCB" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
                 <span>Leaflet</span>
               </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg" alt="Three.js" class="skill-logo logo-invert-dark" loading="lazy">
-                <span>Three.js</span>
-              </div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg" alt="Three.js" class="skill-logo" loading="lazy"><span>Three.js</span></div>
             </div>
           </div>
 
-          <!-- Tools & APIs -->
-          <div class="skill-category-card glass-card">
-            <div class="cat-header">
-              <i class="fa-solid fa-screwdriver-wrench text-accent"></i>
-              <h3 data-i18n="skills.catTools">Tools &amp; APIs</h3>
-            </div>
-            <div class="skill-chips">
+          <!-- Card 3: Tools & APIs -->
+          <div class="px-card px-skill-card">
+            <h3 class="px-skill-cat"><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="skills.catTools">Tools &amp; APIs</span></h3>
+            <div class="px-chips">
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="1.4"/>
-                  <path d="M8.5 7.5C7 7.5 6.8 8.6 6.8 9.8C6.8 11 6.1 11.7 5.2 12C6.1 12.3 6.8 13 6.8 14.2C6.8 15.4 7 16.5 8.5 16.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M15.5 7.5C17 7.5 17.2 8.6 17.2 9.8C17.2 11 17.9 11.7 18.8 12C17.9 12.3 17.2 13 17.2 14.2C17.2 15.4 17 16.5 15.5 16.5" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="12" cy="12" r="1.6" fill="#34D399"/>
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="rgba(2,132,199,0.12)" stroke="#0284C7" stroke-width="1.5"/>
+                  <path d="M8.5 7.5C7 7.5 6.8 8.6 6.8 9.8C6.8 11 6.1 11.7 5.2 12C6.1 12.3 6.8 13 6.8 14.2C6.8 15.4 7 16.5 8.5 16.5" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M15.5 7.5C17 7.5 17.2 8.6 17.2 9.8C17.2 11 17.9 11.7 18.8 12C17.9 12.3 17.2 13 17.2 14.2C17.2 15.4 17 16.5 15.5 16.5" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="1.6" fill="#16A34A"/>
                 </svg>
                 <span>REST APIs</span>
               </div>
@@ -1563,36 +426,27 @@
               </div>
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <polygon points="4,8 12,3 20,8 20,16 12,21 4,16" fill="rgba(16,185,129,0.16)" stroke="#34D399" stroke-width="1.6"/>
-                  <circle cx="12" cy="3" r="2" fill="#38BDF8"/><circle cx="20" cy="16" r="2" fill="#34D399"/><circle cx="4" cy="16" r="2" fill="#818CF8"/>
+                  <polygon points="4,8 12,3 20,8 20,16 12,21 4,16" fill="rgba(22,163,74,0.14)" stroke="#16A34A" stroke-width="1.6"/>
+                  <circle cx="12" cy="3" r="2" fill="#0284C7"/><circle cx="20" cy="16" r="2" fill="#16A34A"/><circle cx="4" cy="16" r="2" fill="#4F46E5"/>
                 </svg>
                 <span>GeoJSON</span>
               </div>
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="2.5" y="4" width="19" height="16" rx="4" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="1.5"/>
-                  <path d="M7.5 9L5.2 12L7.5 15M16.5 9L18.8 12L16.5 15" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="12" cy="12" r="2.2" fill="#38BDF8"/>
+                  <rect x="2.5" y="4" width="19" height="16" rx="4" fill="rgba(217,119,6,0.14)" stroke="#D97706" stroke-width="1.5"/>
+                  <path d="M7.5 9L5.2 12L7.5 15M16.5 9L18.8 12L16.5 15" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.2" fill="#0284C7"/>
                 </svg>
                 <span>KML</span>
               </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="skill-logo" loading="lazy">
-                <span>Git</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" class="skill-logo logo-invert-dark" loading="lazy">
-                <span>GitHub</span>
-              </div>
-              <div class="skill-chip">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" class="skill-logo" loading="lazy">
-                <span>Figma</span>
-              </div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="skill-logo" loading="lazy"><span>Git</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" class="skill-logo" loading="lazy"><span>GitHub</span></div>
+              <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" class="skill-logo" loading="lazy"><span>Figma</span></div>
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="4" y="13" width="4" height="8" rx="1.4" fill="#F59E0B"/>
-                  <rect x="10" y="8.5" width="4" height="12.5" rx="1.4" fill="#FBBF24"/>
-                  <rect x="16" y="3.5" width="4" height="17.5" rx="1.4" fill="#FDE047"/>
+                  <rect x="4" y="13" width="4" height="8" rx="1.2" fill="#D97706"/>
+                  <rect x="10" y="8.5" width="4" height="12.5" rx="1.2" fill="#F59E0B"/>
+                  <rect x="16" y="3.5" width="4" height="17.5" rx="1.2" fill="#EAB308"/>
                 </svg>
                 <span>Power BI</span>
               </div>
@@ -1608,52 +462,39 @@
               <div class="skill-chip">
                 <svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <defs>
-                    <linearGradient id="agyGrad" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#4285F4"/><stop offset="0.5" stop-color="#34A853"/><stop offset="1" stop-color="#8B5CF6"/>
+                    <linearGradient id="agyGradPx" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2563EB"/><stop offset="0.5" stop-color="#16A34A"/><stop offset="1" stop-color="#7C3AED"/>
                     </linearGradient>
                   </defs>
-                  <path d="M12 2.5L21 20.5H16.4L12 11.4L7.6 20.5H3L12 2.5Z" fill="url(#agyGrad)"/>
-                  <circle cx="12" cy="17.5" r="2.2" fill="#FBBC05"/>
+                  <path d="M12 2.5L21 20.5H16.4L12 11.4L7.6 20.5H3L12 2.5Z" fill="url(#agyGradPx)"/>
+                  <circle cx="12" cy="17.5" r="2.2" fill="#EAB308"/>
                 </svg>
                 <span>Antigravity IDE</span>
               </div>
             </div>
           </div>
 
-          <!-- Core Competencies & Spoken Languages -->
-          <div class="skill-category-card glass-card">
-            <div class="cat-header">
-              <i class="fa-solid fa-user-check text-accent"></i>
-              <h3 data-i18n="skills.catOther">Core Competencies &amp; Spoken Languages</h3>
+          <!-- Card 4: Core Competencies & Spoken Languages -->
+          <div class="px-card px-skill-card">
+            <h3 class="px-skill-cat"><i class="fa-solid fa-user-check"></i> <span data-i18n="skills.catOther">Core Competencies &amp; Languages</span></h3>
+            <div class="px-chips" style="margin-bottom: 18px;">
+              <div class="skill-chip"><i class="fa-solid fa-cubes skill-ico blue"></i><span>System Integration</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-microchip skill-ico meadow"></i><span>Network &amp; IoT Hardware</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-wand-magic-sparkles skill-ico violet"></i><span>AI-Assisted Dev</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-map-location-dot skill-ico sky"></i><span>2D &amp; 3D GIS Mapping</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-rocket skill-ico amber"></i><span>PoC Prototyping</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-shield-halved skill-ico meadow"></i><span>RBAC Security</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-clipboard-check skill-ico violet"></i><span>Requirements Gathering</span></div>
+              <div class="skill-chip"><i class="fa-solid fa-file-lines skill-ico amber"></i><span>Technical Docs</span></div>
             </div>
-            <div class="skill-chips" style="margin-bottom: 20px;">
-              <div class="skill-chip"><i class="fa-solid fa-cubes skill-ico blue"></i> <span>System Integration</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-microchip skill-ico emerald"></i> <span>Network &amp; IoT Hardware</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-wand-magic-sparkles skill-ico violet"></i> <span>AI-Assisted Dev</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-map-location-dot skill-ico blue"></i> <span>2D &amp; 3D GIS Mapping</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-rocket skill-ico amber"></i> <span>PoC Prototyping</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-shield-halved skill-ico emerald"></i> <span>RBAC Security</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-clipboard-check skill-ico violet"></i> <span>Requirements Gathering</span></div>
-              <div class="skill-chip"><i class="fa-solid fa-file-lines skill-ico amber"></i> <span>Technical Docs</span></div>
-            </div>
-            <div class="lang-bars">
-              <div class="lang-bar-item">
-                <div class="lang-info">
-                  <span class="lang-name">English</span>
-                  <span class="lang-level" data-i18n="skills.fluentEng">Fluent (Professional)</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 95%;"></div>
-                </div>
+            <div class="px-lang-bars">
+              <div class="px-lang-row">
+                <div class="px-lang-meta"><strong>English</strong><span data-i18n="skills.fluentEng">Professional</span></div>
+                <div class="px-bar"><span style="width: 95%;"></span></div>
               </div>
-              <div class="lang-bar-item">
-                <div class="lang-info">
-                  <span class="lang-name">Malay (Bahasa Melayu)</span>
-                  <span class="lang-level" data-i18n="skills.fluentMalay">Fluent / Native</span>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 100%;"></div>
-                </div>
+              <div class="px-lang-row">
+                <div class="px-lang-meta"><strong>Malay (Bahasa Melayu)</strong><span data-i18n="skills.fluentMalay">Native</span></div>
+                <div class="px-bar"><span style="width: 100%;"></span></div>
               </div>
             </div>
           </div>
@@ -1661,94 +502,239 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION — 4-Card Quick-Connect Strip + Balanced Compact Composer -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag" data-i18n="contact.tag">GET IN TOUCH</span>
-          <h2 class="section-title" data-i18n="contact.title">Let's Connect</h2>
-          <div class="section-divider"></div>
-          <p class="section-desc" data-i18n="contact.subtitle">
-            Open for solutions engineering, AI-assisted development, IoT &amp; web collaborations.
+    <!-- ==================== CREDENTIALS (EDUCATION • LEADERSHIP • PUBLICATIONS) ==================== -->
+    <section class="px-section px-section-tint" id="credentials">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="cred.tag">CREDENTIALS &amp; TRACK RECORD</span>
+          <h2 class="px-heading" data-i18n="cred.title">education, leadership &amp; papers.</h2>
+        </div>
+
+        <div class="px-cred-tabs" role="tablist" aria-label="Credential categories">
+          <button type="button" class="px-cred-tab active" data-cred="edu" role="tab" aria-selected="true">
+            <i class="fa-solid fa-graduation-cap"></i> <span data-i18n="cred.tabEdu">UiTM Degree</span>
+          </button>
+          <button type="button" class="px-cred-tab" data-cred="lead" role="tab" aria-selected="false">
+            <i class="fa-solid fa-crown"></i> <span data-i18n="cred.tabLead">Leadership (60+)</span>
+          </button>
+          <button type="button" class="px-cred-tab" data-cred="pub" role="tab" aria-selected="false">
+            <i class="fa-solid fa-book-open"></i> <span data-i18n="cred.tabPub">MyCite Papers (3)</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Education -->
+        <div class="px-cred-panel active" id="credPanelEdu" role="tabpanel">
+          <div class="px-card px-edu-card">
+            <div class="px-edu-top">
+              <div class="px-uitm-box">
+                <img src="assets/uitm_logo.png" alt="Universiti Teknologi MARA (UiTM) Official Logo">
+              </div>
+              <div>
+                <span class="px-pill-muted">Jul 2022 – Dec 2025</span>
+                <h3 data-i18n="edu.degree">Bachelor of Information Systems (Hons.) Business Computing</h3>
+                <p>Universiti Teknologi MARA (UiTM), Shah Alam, Selangor • <strong>Final CGPA: 3.30 / 4.00</strong></p>
+              </div>
+            </div>
+            <div class="px-tag-row">
+              <span class="px-tag">Information Systems Engineering</span>
+              <span class="px-tag">Enterprise Information Systems</span>
+              <span class="px-tag">Database Management Systems</span>
+              <span class="px-tag">Web Programming</span>
+              <span class="px-tag">Data Communication &amp; Networking</span>
+              <span class="px-tag">Computing Project Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Leadership -->
+        <div class="px-cred-panel" id="credPanelLead" role="tabpanel">
+          <div class="px-card px-lead-banner">
+            <div>
+              <span class="px-pill-live">PRESIDENT (YDP) • 2024–2025</span>
+              <h3 data-i18n="lead.ydpTitle">President, College Representative Committee (JPK)</h3>
+              <p data-i18n="lead.ydpDesc">
+                Led Kolej Kediaman Teratai (UiTM Shah Alam) to organize 60+ programmes and represent the university across 4 countries.
+              </p>
+            </div>
+            <div class="px-lead-stats">
+              <div><strong>60+</strong><span>Programmes</span></div>
+              <div><strong>4</strong><span>Countries</span></div>
+            </div>
+          </div>
+
+          <div class="px-lead-grid">
+            <div class="px-card px-lead-item">
+              <span class="px-role-tag">Director</span>
+              <h4>Bengkel Perancangan Strategik 2025</h4>
+              <p>Formulated 5-year KPIs and residential college roadmaps.</p>
+            </div>
+            <div class="px-card px-lead-item">
+              <span class="px-role-tag">Director</span>
+              <h4>Asean Educational Expedition 2024: MY × ID</h4>
+              <p>Bilateral cultural &amp; academic exchange across universities.</p>
+            </div>
+            <div class="px-card px-lead-item">
+              <span class="px-role-tag">UiTM Representative</span>
+              <h4>Signing Ceremony of Letter of Intent (LOI)</h4>
+              <p>Official signatory representative for UiTM with UIB, UNI &amp; USI (Indonesia).</p>
+            </div>
+            <div class="px-card px-lead-item">
+              <span class="px-role-tag">Protocol Lead</span>
+              <h4>Jejak Diaspora Melayu @ Singapura &amp; Hong Kong</h4>
+              <p>International academic benchmarking &amp; cultural diplomacy missions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Publications -->
+        <div class="px-cred-panel" id="credPanelPub" role="tabpanel">
+          <div class="px-pub-grid">
+            <article class="px-card px-pub-card">
+              <span class="px-pill-muted">MyCite • JISED 2024</span>
+              <h4>Peranan Program Pengantarabangsaan Sebagai Penanda Aras: Asean Educational Expedition 2024</h4>
+              <p><strong>Mohd Akram, M. N. A.-A.</strong> et al. • JISED, 9(66), 283–290.</p>
+              <a href="https://academicinspired.com/jised/article/view/2521" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-cream px-btn-sm">
+                <span data-i18n="pub.readArticle">read paper</span> ↗
+              </a>
+            </article>
+
+            <article class="px-card px-pub-card">
+              <span class="px-pill-live">★ Best Paper Award • ISDev 2024</span>
+              <h4>Pelaksanaan Program Panglima Subuh Ke Arah Pembentukan Sahsiah Mahasiswa (UiTM)</h4>
+              <p>Hanim, A. L. M., ..., &amp; <strong>Akram, M. N. A.-A.</strong> • JISED, 9(66), 273–282.</p>
+              <a href="https://academicinspired.com/jised/article/view/2520" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-cream px-btn-sm">
+                <span data-i18n="pub.readArticle">read paper</span> ↗
+              </a>
+            </article>
+
+            <article class="px-card px-pub-card">
+              <span class="px-pill-live">★ Best Paper Award • ISDev 2024</span>
+              <h4>Program Minggu Destini Siswa (MDS): Kaji Selidik Keberkesanan Secara Hibrid</h4>
+              <p>Mohd Kamil, P. D., ..., <strong>Akram, M. N.-A. A.</strong> et al. • JISED, 9(66), 261–272.</p>
+              <a href="https://academicinspired.com/jised/article/view/2519" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-cream px-btn-sm">
+                <span data-i18n="pub.readArticle">read paper</span> ↗
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME & ENDORSEMENTS ==================== -->
+    <section class="px-section" id="about">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="about.tag">ABOUT AKRADEV</span>
+          <h2 class="px-heading" data-i18n="about.title">the person behind the pixel.</h2>
+        </div>
+
+        <div class="px-about-grid">
+          <div class="px-card px-about-profile">
+            <div class="px-portrait-frame">
+              <img src="assets/avatar_square.png" alt="Muhammad Noor Al-Amin bin Mohd Akram" class="px-real-avatar">
+              <span class="px-online-tag"><span class="px-dot"></span> Ipoh, MY</span>
+            </div>
+            <div class="px-about-copy">
+              <h3>Muhammad Noor Al-Amin</h3>
+              <p class="px-about-role">Junior Systems Engineer &amp; Software Developer</p>
+              <p class="px-about-bio" data-i18n="about.bio">
+                25, based in Ipoh, Perak. I build websites, full-stack enterprise web apps, 2D/3D GIS mapping systems, and connected IoT solutions — blending rapid AI-assisted prototyping with solid software engineering.
+              </p>
+              <div class="px-about-meta">
+                <span class="px-tag"><i class="fa-regular fa-clock"></i> <span id="liveMytClock">--:--:-- MYT</span></span>
+                <span class="px-tag"><i class="fa-solid fa-graduation-cap"></i> UiTM CGPA 3.30</span>
+                <span class="px-tag"><i class="fa-solid fa-trophy"></i> 2x Best Paper</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- References Switcher Card -->
+          <div class="px-card px-ref-card">
+            <div class="px-ref-head">
+              <span class="px-kicker" style="margin:0;" data-i18n="about.refTitle">ENDORSED BY</span>
+              <div class="px-ref-tabs" role="tablist">
+                <button type="button" class="ref-tab active" data-ref="dean" role="tab" aria-selected="true">FSKM Dean</button>
+                <button type="button" class="ref-tab" data-ref="principal" role="tab" aria-selected="false">College Principal</button>
+              </div>
+            </div>
+            <div class="px-ref-body">
+              <div class="px-ref-ico" id="refActiveIcon"><i class="fa-solid fa-user-graduate"></i></div>
+              <div>
+                <h4 id="refActiveName">Associate Prof. Dr. Norjansalika Janom</h4>
+                <p id="refActiveRole">Faculty Dean • FSKM, UiTM Shah Alam</p>
+                <a href="mailto:norjan@fskm.uitm.edu.my" class="px-ref-mail" id="refActiveEmail">
+                  <i class="fa-regular fa-envelope"></i> <span>norjan@fskm.uitm.edu.my</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOK A CALL / CONTACT ==================== -->
+    <section class="px-section px-section-tint" id="contact">
+      <div class="px-container">
+        <div class="px-section-head">
+          <span class="px-kicker" data-i18n="contact.tag">GET IN TOUCH</span>
+          <h2 class="px-heading" data-i18n="contact.title">let's build something.</h2>
+          <p class="px-lead" data-i18n="contact.subtitle">
+            need a website, web app, GIS dashboard, or systems engineer? reach out directly.
           </p>
         </div>
 
-        <!-- Top 4-Card Horizontal Quick-Connect Strip -->
-        <div class="contact-quick-strip">
-          <a href="https://wa.me/601123824021?text=Hello%20Al-Amin,%20I%20reviewed%20your%20portfolio%20and%20would%20love%20to%20discuss%20an%20opportunity!"
-            target="_blank" rel="noopener noreferrer" class="contact-tile glass-card">
-            <div class="channel-icon wa"><i class="fa-brands fa-whatsapp"></i></div>
-            <span class="contact-tile-label">WhatsApp</span>
-            <strong class="contact-tile-val">+60 11-2382 4021</strong>
-            <span class="contact-tile-cta">Chat instantly →</span>
+        <div class="px-contact-strip">
+          <a href="mailto:alaminakram21@gmail.com" class="px-card px-contact-tile">
+            <div class="px-tile-ico blue"><i class="fa-regular fa-envelope"></i></div>
+            <span class="px-tile-lbl">Email</span>
+            <strong>alaminakram21@gmail.com</strong>
           </a>
 
-          <a href="mailto:alaminakram21@gmail.com" class="contact-tile glass-card">
-            <div class="channel-icon mail"><i class="fa-regular fa-envelope"></i></div>
-            <span class="contact-tile-label">Email</span>
-            <strong class="contact-tile-val">alaminakram21@gmail.com</strong>
-            <span class="contact-tile-cta">Send email →</span>
+          <a href="https://wa.me/601123824021?text=Hey%20akradev!%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20chat."
+            target="_blank" rel="noopener noreferrer" class="px-card px-contact-tile">
+            <div class="px-tile-ico meadow"><i class="fa-brands fa-whatsapp"></i></div>
+            <span class="px-tile-lbl">WhatsApp</span>
+            <strong>+60 11-2382 4021</strong>
           </a>
 
-          <div class="contact-tile glass-card">
-            <div class="channel-icon loc"><i class="fa-solid fa-location-dot"></i></div>
-            <span class="contact-tile-label">Location</span>
-            <strong class="contact-tile-val">Ipoh, Perak, MY</strong>
-            <span class="contact-tile-cta">Hybrid &amp; On-site</span>
-          </div>
+          <a href="https://www.linkedin.com/in/al-amin-akram-55702b302"
+            target="_blank" rel="noopener noreferrer" class="px-card px-contact-tile">
+            <div class="px-tile-ico sky"><i class="fa-brands fa-linkedin-in"></i></div>
+            <span class="px-tile-lbl">LinkedIn</span>
+            <strong>al-amin-akram</strong>
+          </a>
 
-          <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="contact-tile contact-tile-resume glass-card">
-            <div class="channel-icon in"><i class="fa-solid fa-file-arrow-down"></i></div>
-            <span class="contact-tile-label" data-i18n="contact.cvBoxTitle">Latest Resume</span>
-            <strong class="contact-tile-val">PDF • Updated 2026</strong>
-            <span class="contact-tile-cta">Download CV →</span>
+          <a href="assets/resume.pdf?v=20261214" download="Muhammad_Noor_Al-Amin_ATS_Resume.pdf" class="px-card px-contact-tile">
+            <div class="px-tile-ico amber"><i class="fa-solid fa-file-arrow-down"></i></div>
+            <span class="px-tile-lbl" data-i18n="contact.cvBoxTitle">Latest Resume</span>
+            <strong>ATS PDF • 2026</strong>
           </a>
         </div>
 
-        <!-- Bottom Sleek Balanced Composer Card -->
-        <div class="contact-composer-card glass-card">
-          <div class="composer-head">
-            <div>
-              <h3 class="contact-card-title" data-i18n="contact.formHeading">Send a Direct Inquiry</h3>
-              <p class="composer-sub" data-i18n="contact.infoSub">Replies typically within 24 hours via email or WhatsApp.</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-secondary copy-action-pill" data-copy="alaminakram21@gmail.com">
-              <i class="fa-regular fa-copy"></i> <span data-i18n="hero.copyEmail">Copy Email</span>
-            </button>
-          </div>
-
-          <form id="contactForm" class="contact-form">
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="contactName" data-i18n="contact.nameLabel">Your Name / Organization</label>
-                <input type="text" id="contactName" required placeholder="e.g. Hiring Manager / Tech Lead">
+        <!-- Clean Pixel Message Form -->
+        <div class="px-card px-form-card">
+          <form id="contactForm" class="px-form">
+            <div class="px-form-row">
+              <div class="px-field">
+                <label for="contactName" data-i18n="contact.nameLabel">your name</label>
+                <input type="text" id="contactName" required placeholder="e.g. Sarah / Company">
               </div>
-
-              <div class="form-group">
-                <label for="contactEmail" data-i18n="contact.emailLabel">Your Email Address</label>
-                <input type="email" id="contactEmail" required placeholder="e.g. manager@company.com">
+              <div class="px-field">
+                <label for="contactEmail" data-i18n="contact.emailLabel">your email</label>
+                <input type="email" id="contactEmail" required placeholder="you@company.com">
               </div>
             </div>
-
-            <div class="form-group">
-              <label for="contactSubject" data-i18n="contact.subjectLabel">Subject</label>
-              <select id="contactSubject">
-                <option value="Solutions Engineer / Software Developer Role">Solutions Engineer / Software Developer Opportunity</option>
-                <option value="AI-Assisted PoC & Hardware-Software Integration">AI-Assisted PoC &amp; IoT / Hardware Integration</option>
-                <option value="Web Dashboard & Geospatial Development">Interactive Web Dashboard &amp; Mapping Project</option>
-                <option value="Speaking / Emcee Request">Speaking / Emcee Engagement</option>
-                <option value="General Professional Inquiry">General Professional Inquiry</option>
-              </select>
+            <div class="px-field">
+              <label for="contactSubject" data-i18n="contact.subjectLabel">what are we building?</label>
+              <input type="text" id="contactSubject" required placeholder="Website, Web App, GIS Map, or Full-Time Role">
             </div>
-
-            <div class="form-group">
-              <label for="contactMessage" data-i18n="contact.messageLabel">Your Message</label>
-              <textarea id="contactMessage" rows="3" required placeholder="Briefly describe the role or project scope..."></textarea>
+            <div class="px-field">
+              <label for="contactMessage" data-i18n="contact.messageLabel">message</label>
+              <textarea id="contactMessage" rows="3" required placeholder="Tell me about your project or idea..."></textarea>
             </div>
-
-            <button type="submit" class="btn btn-primary w-full" id="submitFormBtn">
-              <i class="fa-regular fa-paper-plane"></i>
-              <span data-i18n="contact.sendBtn">Send Message</span>
+            <button type="submit" class="px-btn px-btn-meadow" id="submitFormBtn">
+              <span data-i18n="contact.sendBtn">send message</span>
+              <span class="px-arrow" aria-hidden="true">→</span>
             </button>
           </form>
         </div>
@@ -1756,136 +742,49 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <h4>Muhammad Noor Al-Amin bin Mohd Akram</h4>
-          <p>Junior Systems Engineer | Software Developer • B.IS (Hons.) Business Computing UiTM</p>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="px-footer">
+    <div class="px-container px-footer-row">
+      <div class="px-footer-brand">
+        <img src="assets/akradev_head_icon.png" alt="akradev" class="px-brand-avatar" width="32" height="32">
+        <div>
+          <strong>akradev</strong>
+          <small>Muhammad Noor Al-Amin • Junior Systems Engineer &amp; Software Developer • Ipoh, Perak</small>
         </div>
       </div>
-
-      <div class="footer-copy">
-        <p>© 2026 Muhammad Noor Al-Amin. Portfolio: <a href="https://aminakram00.github.io/my-portfolio/" target="_blank"
-            style="color: var(--accent-emerald);">aminakram00.github.io/my-portfolio</a></p>
-        <p class="footer-quote" data-i18n="footer.quote">"Engineering Intelligent Systems, IoT Architectures, and
-          Purposeful Leadership."</p>
+      <div class="px-footer-copy">
+        <span>© 2026 akradev</span>
+        <a href="https://github.com/aminakram00" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/al-amin-akram-55702b302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- CASE STUDY MODAL -->
-  <div class="modal-backdrop" id="caseStudyModal" aria-hidden="true" role="dialog">
-    <div class="modal-card glass-card">
-      <div class="modal-header">
-        <div class="modal-title-box">
-          <span class="modal-tag" id="modalTag">Case Study</span>
-          <h3 class="modal-title" id="modalTitle">Project Title</h3>
-        </div>
-        <button class="modal-close-btn" id="closeCaseStudyModal" aria-label="Close dialog">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="modal-body" id="modalBody">
-        <!-- Content injected dynamically via script.js -->
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" id="closeCaseStudyModalBtn" data-i18n="modal.close">Close</button>
-        <a href="#contact" class="btn btn-primary" id="modalContactBtn" data-i18n="modal.discuss">Discuss with
-          Al-Amin</a>
-      </div>
-    </div>
-  </div>
-
-
-
-  <!-- FREE DOMAIN & HOSTING OPTIONS GUIDE MODAL -->
-  <div class="modal-backdrop" id="hostingGuideModal" aria-hidden="true" role="dialog">
-    <div class="modal-card hosting-modal glass-card">
-      <div class="modal-header">
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div class="px-modal-backdrop" id="caseStudyModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="px-modal px-card">
+      <div class="px-modal-head">
         <div>
-          <span class="modal-tag">Free Deployment & Domain Guide</span>
-          <h3 class="modal-title" data-i18n="hosting.title">How to Publish This Portfolio for FREE</h3>
+          <span class="px-kicker" id="modalTag" style="margin-bottom:4px;">Case Study</span>
+          <h3 id="modalTitle">Project Title</h3>
         </div>
-        <button class="modal-close-btn" id="closeHostingModal" aria-label="Close dialog">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" class="px-close-btn" id="closeCaseStudyModal" aria-label="Close modal">✕</button>
       </div>
-      <div class="modal-body hosting-guide-content">
-        <p class="hosting-intro" data-i18n="hosting.intro">
-          This portfolio is connected with GitHub (<a href="https://github.com/aminakram00/my-portfolio" target="_blank"
-            style="color: var(--accent-emerald);">aminakram00/my-portfolio</a>) and can be deployed with 1-click on
-          Netlify:
-        </p>
-
-        <div class="hosting-options-grid">
-          <!-- Option 1: Netlify -->
-          <div class="hosting-card glass-card">
-            <div class="hosting-card-head">
-              <span class="hosting-badge recommended">Configured on Resume</span>
-              <h4>1. Netlify (Live at alaminakram.netlify.app)</h4>
-            </div>
-            <p>Your target domain: <code>https://alaminakram.netlify.app</code></p>
-            <ol>
-              <li>Go to <a href="https://app.netlify.com" target="_blank" rel="noopener">app.netlify.com</a>.</li>
-              <li>Import repository <code>aminakram00/my-portfolio</code>.</li>
-              <li>Change site name to <code>alaminakram</code>.</li>
-            </ol>
-          </div>
-
-          <!-- Option 2: Vercel -->
-          <div class="hosting-card glass-card">
-            <div class="hosting-card-head">
-              <span class="hosting-badge">Alternative</span>
-              <h4>2. Vercel</h4>
-            </div>
-            <p>Free URL: <code>alaminakram.vercel.app</code></p>
-            <ol>
-              <li>Log in to <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> with GitHub.</li>
-              <li>Import <code>aminakram00/my-portfolio</code> and deploy.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" id="closeHostingModalBtn" data-i18n="modal.gotIt">Understood, Close
-          Guide</button>
+      <div class="px-modal-body" id="modalBody"></div>
+      <div class="px-modal-foot">
+        <button type="button" class="px-btn px-btn-cream px-btn-sm" id="closeCaseStudyModalBtn" data-i18n="modal.close">close</button>
+        <a href="#contact" class="px-btn px-btn-meadow px-btn-sm" id="modalDiscussBtn">
+          <span data-i18n="modal.discuss">book a call</span> →
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- Command Palette Modal (⌘K / Ctrl+K Quick Navigation & Actions) -->
-  <div class="cmd-backdrop" id="cmdPaletteModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick Jump Command Palette">
-    <div class="cmd-card glass-card">
-      <div class="cmd-search-row">
-        <i class="fa-solid fa-terminal text-accent"></i>
-        <input type="text" id="cmdSearchInput" placeholder="Jump to section, open project, or run action..." autocomplete="off" aria-label="Search portfolio sections and actions">
-        <kbd class="cmd-esc">ESC</kbd>
-      </div>
-      <div class="cmd-results" id="cmdResults" role="listbox">
-        <!-- Populated dynamically by script.js -->
-      </div>
-      <div class="cmd-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmd.navigate">Navigate</span></span>
-        <span><kbd>↵</kbd> <span data-i18n="cmd.select">Select</span></span>
-        <span><kbd>⌘K</kbd> <span data-i18n="cmd.toggle">Toggle</span></span>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="px-toast-container" aria-live="polite"></div>
 
-  <!-- Back to Top Floating Button -->
-  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <!-- Toast Notification Box -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- Main JavaScript Logic -->
-  <script src="script.js"></script>
+  <!-- Interaction & Strolling Avatar Engine -->
+  <script src="script.js?v=pixel1"></script>
 </body>
 
 </html>
