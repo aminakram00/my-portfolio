@@ -21,29 +21,29 @@
       'nav.modules': 'Modules',
       'nav.safe': 'Mockup Data Only',
       'hero.kicker': 'INTEGRATED PROJECT MANAGEMENT PLATFORM • MOCKUP SHOWCASE',
-      'hero.title': 'eProjek360 — Executive Dashboard, Analytics Graphs & 3D GIS',
+      'hero.title': 'eProjek360: Executive Dashboard, Analytics Graphs and 3D GIS',
       'hero.desc':
-        "A faithful visual overview of eProjek360's executive dashboard, 10-plot budget tracker, S-Curve & EVM financial graphs, resource capacity analytics, real 2D/3D Earth & Terrain GIS maps, and all 9 operational modules — powered entirely by sanitized mockup data with zero real project or agency info exposed.",
+        'An interactive overview of the eProjek360 executive dashboard, 10 plot budget tracker, S Curve and EVM financial charts, resource capacity tracking, real 2D and 3D Earth maps, and all 9 operational modules using sample mockup data with no real project or agency details shown.',
       'hero.stat1Label': 'Operational Modules',
-      'hero.stat1Sub': '4 core groups (Tadbir & Sistem excluded)',
+      'hero.stat1Sub': '4 core groups (Admin and System excluded)',
       'hero.stat2Label': 'Mockup Pilot Scale',
       'hero.stat2Sub': '10 plots × 5 Ha · RM 5.0M cap',
       'hero.stat3Label': 'Analytics & GIS',
-      'hero.stat3Sub': 'S-Curve, BQ/PO, Cashflow, 3D',
+      'hero.stat3Sub': 'S Curve, BQ/PO, Cashflow, 3D',
       'hero.stat4Label': 'Language Support',
       'hero.stat4Sub': 'Full bilingual interface',
       'dash.kicker': '01 • EXECUTIVE DASHBOARD (MOCKUP)',
-      'dash.title': '5-KPI Cockpit, S-Curve & 10-Plot Budget Tracker',
-      'dash.scenM6': 'Month 6 (Mid-Build)',
-      'dash.scenM9': 'Month 9 (Near-Complete)',
+      'dash.title': '5 KPI Overview, S Curve and 10 Plot Budget Tracker',
+      'dash.scenM6': 'Month 6 (Midway)',
+      'dash.scenM9': 'Month 9 (Near Complete)',
       'dash.scenM12': 'Month 12 (Handover)',
-      'dash.scurveTitle': 'Project Progress S-Curve (Baseline vs Verified Actual vs Forecast)',
-      'dash.scurveSub': 'Hover or tap any month node to inspect weighted mockup progress percentages.',
+      'dash.scurveTitle': 'Project Progress S Curve (Baseline vs Verified Actual vs Forecast)',
+      'dash.scurveSub': 'Hover any month to inspect Planned, Verified Actual, and Forecast progress.',
       'dash.legPlan': 'Planned (Baseline)',
       'dash.legAct': 'Verified Actual',
       'dash.legFore': 'Forecast',
       'dash.legCur': 'Current Reporting Month',
-      'dash.plotsTitle': '10-Plot Field Progress & RM 5,000,000 Budget Tracker (Mockup)',
+      'dash.plotsTitle': '10 Plot Field Progress and RM 5,000,000 Budget Tracker',
       'dash.btnBase': 'Baseline',
       'dash.btnCpm': 'CPM Only',
       'gr.kicker': '02 • FINANCIAL, SCHEDULE & CAPACITY GRAPHS',
@@ -54,14 +54,14 @@
       'gr.legInv': 'Actual Invoice',
       'gr.legPo': 'Open PO Committed',
       'gr.cfTitle': 'Cumulative Cashflow Curve',
-      'gr.cfSub': '12-month planned cashflow vs certified drawdown (RM Millions).',
+      'gr.cfSub': '12 month planned cashflow vs certified drawdown (RM Millions).',
       'gr.legCfPlan': 'Planned Cashflow',
       'gr.legCfAct': 'Certified Drawdown',
       'gr.resTitle': 'Fleet & Crew Capacity Utilization',
       'gr.resSub': 'Machinery & teams monitored against the 90% overload threshold.',
       'gr.limitBadge': '90% Limit Line',
       'gr.ganttTitle': 'WBS Schedule & Critical Path (CPM)',
-      'gr.ganttSub': '12-month baseline (ΣW = 100.0%) with Baseline & CPM toggles.',
+      'gr.ganttSub': '12 month baseline (ΣW = 100.0%) with Baseline and CPM toggles.',
       'map.kicker': '03 • INTERACTIVE 2D / 3D EARTH & TERRAIN GIS MAP (MOCKUP)',
       'map.title': 'Split 2D Earth Map & 3D Extruded Terrain Model (50 Ha)',
       'map.viewSplit': 'Split View',
@@ -69,8 +69,8 @@
       'map.view3d': '3D View',
       'map.measure': 'Measure',
       'map.dusk': 'Dusk',
-      'map.spin': 'Auto-Orbit',
-      'map.layPlots': 'Plots (P1–P10)',
+      'map.spin': 'Auto Orbit',
+      'map.layPlots': 'Plots (P1 to P10)',
       'map.layCanals': 'Drainage & River',
       'map.layRoads': 'Farm Roads',
       'map.layIot': 'IoT Beacons',
@@ -79,21 +79,21 @@
       'map.baseSat': 'Satellite',
       'map.baseTerrain': 'Terrain',
       'map.camIso': '3D Iso',
-      'map.camTop': 'Top-Down',
+      'map.camTop': 'Top Down',
       'map.camLow': 'Low Flyover',
       'map.pane2d': '2D Interactive Earth Map (Leaflet GIS)',
       'map.pane3d': '3D Earth Terrain & Extruded Plots (Three.js)',
       'map.hint': 'Drag to orbit • Click plot',
       'map.st100': '100% Complete',
-      'map.st60': '60–99% Advanced',
-      'map.st1': '1–59% In Progress',
+      'map.st60': '60 to 99% Advanced',
+      'map.st1': '1 to 59% In Progress',
       'map.st0': '0% Scheduled',
-      'map.disclaimer': 'Generic public agricultural demo area with synthetic plots — zero real client KML or site coordinates exposed.',
-      'mod.kicker': '04 • SYSTEM ARCHITECTURE (EXCLUDING TADBIR & SISTEM)',
+      'map.disclaimer': 'Public agricultural demo area with sample plots. No real client KML or site coordinates are shown.',
+      'mod.kicker': '04 • SYSTEM ARCHITECTURE (ADMIN AND SYSTEM EXCLUDED)',
       'mod.title': 'All 9 Operational Modules at a Glance',
-      'mod.excludedNote': 'Tadbir & Sistem Excluded',
+      'mod.excludedNote': 'Admin and System Excluded',
       'foot.note':
-        "All KPIs, charts, 2D/3D GIS overlays, and plot figures shown on this page are 100% synthetic mockup data representing eProjek360's architecture. No client or agency records are exposed.",
+        'All KPIs, charts, 2D and 3D GIS overlays, and plot figures shown on this page use sample mockup data to demonstrate how eProjek360 works. No real client or agency records are exposed.',
       'foot.cta': 'book a call →',
     },
     bm: {
@@ -105,23 +105,23 @@
       'nav.modules': 'Modul',
       'nav.safe': 'Data Mockup Sahaja',
       'hero.kicker': 'SISTEM PENGURUSAN PROJEK BERSEPADU • PAPARAN MOCKUP',
-      'hero.title': 'eProjek360 — Dashboard Eksekutif, Graf Analitik & GIS 3D',
+      'hero.title': 'eProjek360: Dashboard Eksekutif, Graf Analitik & GIS 3D',
       'hero.desc':
-        'Paparan ringkas yang menonjolkan reka bentuk sebenar dashboard eksekutif eProjek360, penjejak bajet 10 plot, graf Keluk-S & EVM, graf kapasiti jentera, peta GIS 2D/3D bumi & rupa bumi sebenar dan semua 9 modul operasi — menggunakan 100% data mockup tanpa maklumat sebenar.',
+        'Paparan ringkas dashboard eksekutif eProjek360, penjejak bajet 10 plot, graf Keluk S & EVM, graf kapasiti jentera, peta GIS 2D dan 3D bumi sebenar serta semua 9 modul operasi menggunakan data mockup sahaja tanpa maklumat sebenar.',
       'hero.stat1Label': 'Modul Operasi',
       'hero.stat1Sub': '4 kumpulan teras (tanpa Tadbir & Sistem)',
       'hero.stat2Label': 'Skala Mockup',
       'hero.stat2Sub': '10 plot × 5 Ha · Had RM 5.0M',
       'hero.stat3Label': 'Analitik & GIS',
-      'hero.stat3Sub': 'Keluk-S, BQ/PO, Aliran Tunai, 3D',
+      'hero.stat3Sub': 'Keluk S, BQ/PO, Aliran Tunai, 3D',
       'hero.stat4Label': 'Sokongan Bahasa',
       'hero.stat4Sub': 'Antaramuka dwibahasa penuh',
       'dash.kicker': '01 • DASHBOARD EKSEKUTIF (MOCKUP)',
-      'dash.title': 'Kokpit 5-KPI, Keluk-S & Penjejak Bajet 10 Plot',
+      'dash.title': 'Kokpit 5 KPI, Keluk S & Penjejak Bajet 10 Plot',
       'dash.scenM6': 'Bulan 6 (Pertengahan)',
       'dash.scenM9': 'Bulan 9 (Hampir Siap)',
       'dash.scenM12': 'Bulan 12 (Penyerahan)',
-      'dash.scurveTitle': 'Keluk-S Kemajuan Projek (Dirancang vs Sebenar Disahkan vs Ramalan)',
+      'dash.scurveTitle': 'Keluk S Kemajuan Projek (Dirancang vs Sebenar Disahkan vs Ramalan)',
       'dash.scurveSub': 'Halakan tetikus atau klik mana-mana bulan untuk bacaan mockup.',
       'dash.legPlan': 'Dirancang (Baseline)',
       'dash.legAct': 'Sebenar Disahkan',
@@ -154,7 +154,7 @@
       'map.measure': 'Ukur Jarak',
       'map.dusk': 'Senja',
       'map.spin': 'Pusing Auto',
-      'map.layPlots': 'Plot (P1–P10)',
+      'map.layPlots': 'Plot (P1 ke P10)',
       'map.layCanals': 'Saliran & Sungai',
       'map.layRoads': 'Jalan Ladang',
       'map.layIot': 'Menara IoT',
@@ -169,10 +169,10 @@
       'map.pane3d': 'Rupa Bumi 3D & Poligon Plot (Three.js)',
       'map.hint': 'Seret untuk pusing • Klik plot',
       'map.st100': '100% Siap',
-      'map.st60': '60–99% Maju',
-      'map.st1': '1–59% Berjalan',
+      'map.st60': '60 hingga 99% Maju',
+      'map.st1': '1 hingga 59% Berjalan',
       'map.st0': '0% Belum Mula',
-      'map.disclaimer': 'Kawasan sawah umum untuk demonstrasi dengan plot sintetik — tiada fail KML atau koordinat klien sebenar.',
+      'map.disclaimer': 'Kawasan sawah umum untuk demonstrasi dengan plot contoh. Tiada fail KML atau koordinat klien sebenar.',
       'mod.kicker': '04 • SENI BINA SISTEM (TANPA TADBIR & SISTEM)',
       'mod.title': 'Ringkasan Semua 9 Modul Operasi',
       'mod.excludedNote': 'Tadbir & Sistem Dikecualikan',
@@ -191,15 +191,15 @@
           icon: 'fa-solid fa-chart-pie',
           name: { en: 'Executive Dashboard & 3D', bm: 'Dashboard & 3D' },
           desc: {
-            en: '5-KPI executive cockpit combining Budget Ready to Release, weighted S-Curve progress, 10-plot budget tracker, and 3D terrain overview.',
-            bm: 'Kokpit eksekutif 5-KPI menggabungkan Pelepasan Bajet, kemajuan Keluk-S berwajaran, penjejak bajet 10 plot dan pratonton 3D.',
+            en: '5 KPI executive overview combining Budget Ready to Release, weighted S Curve progress, 10 plot budget tracker, and a 3D terrain view.',
+            bm: 'Paparan eksekutif 5 KPI menggabungkan Pelepasan Bajet, kemajuan Keluk S berwajaran, penjejak bajet 10 plot dan pratonton 3D.',
           },
         },
         {
           icon: 'fa-solid fa-stamp',
           name: { en: 'Approvals & Budget Release', bm: 'Kelulusan & Bajet' },
           desc: {
-            en: 'Multi-tier role-based review pipeline (Submit → Technical Review → Digital Sign-Off → Budget Release) with resubmit audit flow.',
+            en: 'Multi tier role based review pipeline (Submit → Technical Review → Digital Sign Off → Budget Release) with resubmit tracking.',
             bm: 'Aliran kelulusan berperingkat mengikut peranan (Hantar → Semakan Teknikal → Tandatangan Digital → Pelepasan Bajet).',
           },
         },
@@ -213,7 +213,7 @@
           icon: 'fa-solid fa-briefcase',
           name: { en: 'Portfolio & Industry Templates', bm: 'Portfolio & Template' },
           desc: {
-            en: 'Multi-project portfolio engine powered by 4 reusable templates (Smart Agriculture, Construction, Engineering, IT Delivery).',
+            en: 'Multi project portfolio engine powered by 4 reusable templates for Smart Agriculture, Construction, Engineering, and IT Delivery.',
             bm: 'Enjin portfolio pelbagai projek disokong 4 template industri (Pertanian Pintar, Pembinaan, Kejuruteraan, Penyampaian IT).',
           },
         },
@@ -221,7 +221,7 @@
           icon: 'fa-solid fa-bars-staggered',
           name: { en: 'WBS, Gantt & Milestones', bm: 'WBS, Gantt & Milestone' },
           desc: {
-            en: '100% weighted Work Breakdown Structure with locked baseline ghosts, Critical Path Method (CPM) highlights, and milestone gating.',
+            en: '100% weighted Work Breakdown Structure with locked baselines, Critical Path Method (CPM) highlights, and milestone tracking.',
             bm: 'Struktur Pecahan Kerja berwajaran 100% dengan baseline terkunci, sorotan Laluan Kritikal (CPM) dan kawalan milestone.',
           },
         },
@@ -243,16 +243,16 @@
           icon: 'fa-solid fa-clipboard-check',
           name: { en: 'Site Reports & Field Media', bm: 'Laporan Tapak & Foto' },
           desc: {
-            en: 'Offline-first PWA daily logs capturing weather, crew, machinery, geotagged site photos, and SHA-256 verification checksums.',
-            bm: 'Laporan harian tapak PWA mod offline merekod cuaca, tenaga kerja, jentera, foto bergeotag dan checksum SHA-256.',
+            en: 'Offline ready PWA daily logs capturing weather, crew, machinery, geotagged site photos, and SHA 256 verification checksums.',
+            bm: 'Laporan harian tapak PWA mod offline merekod cuaca, tenaga kerja, jentera, foto bergeotag dan checksum SHA 256.',
           },
         },
         {
           icon: 'fa-solid fa-earth-asia',
           name: { en: 'GIS Map & 3D Terrain', bm: 'Peta GIS & Tapak 3D' },
           desc: {
-            en: 'Split 2D/3D geospatial console with Earth Satellite/Terrain basemaps, extruded polygons, drainage, roads, IoT beacons, and distance measurement.',
-            bm: 'Konsol spatial 2D/3D bersepadu dengan peta Satelit/Rupa Bumi, poligon 3D, saliran, jalan ladang, menara IoT dan ukuran jarak.',
+            en: 'Split 2D and 3D geospatial console with Earth Satellite and Terrain basemaps, extruded plots, drainage, roads, IoT beacons, and distance measurement.',
+            bm: 'Konsol spatial 2D dan 3D bersepadu dengan peta Satelit dan Rupa Bumi, poligon 3D, saliran, jalan ladang, menara IoT dan ukuran jarak.',
           },
         },
       ],
@@ -265,16 +265,16 @@
           icon: 'fa-solid fa-wallet',
           name: { en: 'Budget, BQ & Contracts', bm: 'Bajet, BQ & Kontrak' },
           desc: {
-            en: 'Earned Value Management (CPI/SPI), BQ budget vs PO & invoice matching, cumulative cashflow charts, and IPC/PO/VO tracking.',
-            bm: 'Analitik Nilai Diperoleh (CPI/SPI), padanan bajet BQ vs PO & invois, graf aliran tunai dan penjejakan IPC/PO/VO.',
+            en: 'Earned Value Management (CPI and SPI), BQ budget vs PO and invoice matching, cumulative cashflow charts, and IPC, PO, and VO tracking.',
+            bm: 'Analitik Nilai Diperoleh (CPI dan SPI), padanan bajet BQ vs PO dan invois, graf aliran tunai dan penjejakan IPC, PO serta VO.',
           },
         },
         {
           icon: 'fa-solid fa-tractor',
           name: { en: 'Resources, Fleet & Stock', bm: 'Sumber & Jentera' },
           desc: {
-            en: 'Machinery & field-crew utilization monitoring with 90% overload alerts, downtime tracking, and low-stock reorder alerts.',
-            bm: 'Pemantauan penggunaan jentera & pasukan dengan amaran beban lampau 90%, rekod masa rosak dan amaran stok rendah.',
+            en: 'Machinery and field crew utilization monitoring with 90% overload alerts, downtime tracking, and low stock reorder alerts.',
+            bm: 'Pemantauan penggunaan jentera dan pasukan dengan amaran beban lampau 90%, rekod masa rosak dan amaran stok rendah.',
           },
         },
       ],
@@ -370,16 +370,16 @@
   };
 
   const WBS_BASE = [
-    { code: 'BQ-01', wbs: '01.0', name: { en: 'Preliminaries & Survey', bm: 'Kerja Awalan & Ukur' }, start: 1, dur: 2, budgetK: 500, cpm: false },
-    { code: 'BQ-02', wbs: '02.0', name: { en: '50-Ha Land Levelling', bm: 'Perataan Tanah 50 Ha' }, start: 2, dur: 4, budgetK: 1150, cpm: true },
-    { code: 'BQ-03', wbs: '03.0', name: { en: 'Drainage & Sluice Gates', bm: 'Saliran & Pintu Air' }, start: 4, dur: 4, budgetK: 1450, cpm: true },
-    { code: 'BQ-04', wbs: '04.0', name: { en: 'Farm Access Roads', bm: 'Jalan Akses Ladang' }, start: 5, dur: 4, budgetK: 850, cpm: false },
-    { code: 'BQ-05', wbs: '05.0', name: { en: 'IoT Towers & Telemetry', bm: 'Menara IoT & Telemetri' }, start: 7, dur: 4, budgetK: 700, cpm: true },
-    { code: 'BQ-06', wbs: '06.0', name: { en: 'Testing & Handover', bm: 'Pengujian & Penyerahan' }, start: 10, dur: 3, budgetK: 350, cpm: true },
+    { code: 'BQ 01', wbs: '01.0', name: { en: 'Preliminaries & Survey', bm: 'Kerja Awalan & Ukur' }, start: 1, dur: 2, budgetK: 500, cpm: false },
+    { code: 'BQ 02', wbs: '02.0', name: { en: '50 Ha Land Levelling', bm: 'Perataan Tanah 50 Ha' }, start: 2, dur: 4, budgetK: 1150, cpm: true },
+    { code: 'BQ 03', wbs: '03.0', name: { en: 'Drainage & Sluice Gates', bm: 'Saliran & Pintu Air' }, start: 4, dur: 4, budgetK: 1450, cpm: true },
+    { code: 'BQ 04', wbs: '04.0', name: { en: 'Farm Access Roads', bm: 'Jalan Akses Ladang' }, start: 5, dur: 4, budgetK: 850, cpm: false },
+    { code: 'BQ 05', wbs: '05.0', name: { en: 'IoT Towers & Telemetry', bm: 'Menara IoT & Telemetri' }, start: 7, dur: 4, budgetK: 700, cpm: true },
+    { code: 'BQ 06', wbs: '06.0', name: { en: 'Testing & Handover', bm: 'Pengujian & Penyerahan' }, start: 10, dur: 3, budgetK: 350, cpm: true },
   ];
 
   const RESOURCES_LABELS = [
-    { en: 'Excavator A–B', bm: 'Jengkaut A–B' },
+    { en: 'Excavator A & B', bm: 'Jengkaut A & B' },
     { en: 'Laser Grader', bm: 'Perata Laser' },
     { en: 'Drainage Crew', bm: 'Pasukan Saliran' },
     { en: 'Road Roller', bm: 'Penggelek Jalan' },
@@ -518,7 +518,13 @@
             <span class="ep-kpi-ico ${variance < 0 ? 'rose' : 'green'}"><i class="fa-solid ${variance < 0 ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i></span>
           </div>
           <div class="ep-kpi-val-row">
-            <span class="ep-kpi-val" style="color:${variance < 0 ? '#e11d48' : '#059669'};">${variance > 0 ? '+' : ''}${variance} pp</span>
+            <span class="ep-kpi-val" style="color:${variance < 0 ? '#e11d48' : '#059669'};">${
+              variance < 0
+                ? `${Math.abs(variance)} pp ${state.lang === 'bm' ? 'lewat' : 'behind'}`
+                : variance > 0
+                  ? `${variance} pp ${state.lang === 'bm' ? 'awal' : 'ahead'}`
+                  : (state.lang === 'bm' ? 'Tepat' : 'On track')
+            }</span>
           </div>
           <div>
             <span class="ep-mini-badge ${variance < 0 ? 'rose' : 'green'}">${variance < 0 ? (state.lang === 'bm' ? 'Pelan Pemulihan Aktif' : 'Recovery Plan Active') : (state.lang === 'bm' ? 'Mengikut Jadual' : 'On Schedule')}</span>
@@ -550,7 +556,7 @@
             <span class="ep-kpi-val">${s.milestonesDone}/9</span>
             <span class="ep-kpi-unit" style="color:${s.risksHigh > 0 ? '#e11d48' : '#059669'};font-weight:700;">${s.risksOpen} ${state.lang === 'bm' ? 'risiko' : 'risks'}</span>
           </div>
-          <div class="ep-kpi-sub"><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> ${s.milestonesDone === 9 ? (state.lang === 'bm' ? 'Semua milestone selesai' : 'All milestones signed off') : (state.lang === 'bm' ? `Seterusnya: MS-0${s.milestonesDone + 1} (${s.monthLabel})` : `Next: MS-0${s.milestonesDone + 1} (${s.monthLabel})`)}</div>
+          <div class="ep-kpi-sub"><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> ${s.milestonesDone === 9 ? (state.lang === 'bm' ? 'Semua milestone selesai' : 'All milestones signed off') : (state.lang === 'bm' ? `Seterusnya: MS 0${s.milestonesDone + 1} (${s.monthLabel})` : `Next: MS 0${s.milestonesDone + 1} (${s.monthLabel})`)}</div>
         </div>
       `;
     }
@@ -840,7 +846,7 @@
                 callbacks: {
                   title: (items) => {
                     const w = WBS_BASE[items[0].dataIndex];
-                    return `${w.code} — ${pick(w.name)}`;
+                    return `${w.code}: ${pick(w.name)}`;
                   },
                   label: (c) => ` ${c.dataset.label}: RM ${(c.parsed.y * 1000).toLocaleString()}`,
                 },
@@ -1031,7 +1037,7 @@
                 callbacks: {
                   label: (c) => {
                     const v = c.parsed.y;
-                    const flag = v >= 90 ? (state.lang === 'bm' ? ' — Melebihi Had 90%' : ' — Over 90% Limit') : (state.lang === 'bm' ? ' — Normal' : ' — Optimal');
+                    const flag = v >= 90 ? (state.lang === 'bm' ? ' (Melebihi Had 90%)' : ' (Over 90% Limit)') : (state.lang === 'bm' ? ' (Normal)' : ' (Optimal)');
                     return ` ${v}%${flag}`;
                   },
                 },
@@ -1081,7 +1087,7 @@
           const fillWidth = pct > 0 ? Math.max(3.5, width * (pct / 100)) : 0;
           const dim = state.highlightCpm && !w.cpm;
           return `
-            <div class="ep-gantt-row ${dim ? 'is-dim' : ''}" title="WBS ${w.wbs} · ${pick(w.name)} (M${w.start}–M${w.start + w.dur - 1}) · ${pct}%">
+            <div class="ep-gantt-row ${dim ? 'is-dim' : ''}" title="WBS ${w.wbs} · ${pick(w.name)} (M${w.start} to M${w.start + w.dur - 1}) · ${pct}%">
               <div class="ep-gantt-meta">
                 <span class="ep-gantt-code">${w.wbs}</span>
                 <span class="ep-gantt-name">${pick(w.name)}</span>
