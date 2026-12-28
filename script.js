@@ -60,8 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       "proj.tag": "selected work",
       "proj.title": "systems & apps i've built.",
-      "proj.lead": "websites, government platforms, 2D/3D GIS maps, and enterprise apps shipped from ipoh.",
+      "proj.lead": "websites, government platforms, 2D/3D GIS maps, and enterprise apps.",
       "proj.openCase": "case study",
+      "proj.openWebsite": "open website",
       "proj.eprojekTitle": "eProjek360 — Integrated Project Management",
       "proj.eprojekDesc": "14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D Leaflet & Three.js GIS, 5-tier RBAC, and EVM cost tracking.",
       "proj.lautTitle": "LAUT — Maritime Vessel & Licensing",
@@ -141,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.title": "sistem yang saya bina.",
       "proj.lead": "laman web, platform kerajaan, peta GIS 2D/3D, dan aplikasi perusahaan dari ipoh.",
       "proj.openCase": "kajian kes",
+      "proj.openWebsite": "buka laman web",
       "proj.eprojekTitle": "eProjek360 — Pengurusan Projek Bersepadu",
       "proj.eprojekDesc": "Platform dwibahasa 14 modul mengurus projek rintis padi 50 hektar (RM 5J) dengan GIS 2D/3D Leaflet & Three.js, RBAC 5 tahap, dan EVM.",
       "proj.lautTitle": "LAUT — Sistem Vesel & Lesen Maritim",
@@ -242,12 +244,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (strollMeadow && strollActor && strollSpriteWrap && strollSprite) {
     // Expressive gestures mapped to sprite frames 4..7 + playful dialogue
     const gesturePresets = [
-      { type: 'wave',   text: "hi! i'm akradev" },
+      { type: 'wave', text: "hi! i'm akradev" },
       { type: 'thumbs', text: "i build websites & apps" },
-      { type: 'idea',   text: "got a project idea?" },
-      { type: 'wave',   text: "welcome to ipoh!" },
+      { type: 'idea', text: "got a project idea?" },
+      { type: 'wave', text: "welcome to ipoh!" },
       { type: 'thumbs', text: "let's ship something cool" },
-      { type: 'idea',   text: "click the grass to walk!" }
+      { type: 'idea', text: "click the grass to walk!" }
     ];
     let gesturePresetIdx = 0;
 
