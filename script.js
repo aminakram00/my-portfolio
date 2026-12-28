@@ -403,13 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
       strollSpriteWrap.classList.toggle('facing-left', facingLeft);
       strollActor.style.transform = `translate3d(${posX.toFixed(1)}px, ${offsetY}px, 0)`;
 
-      // Scenic horizontal parallax on Ipoh mountains
-      if (ipohBgImg && !prefersReducedMotion) {
-        const norm = (posX - minX) / Math.max(1, maxX - minX) - 0.5;
-        const parallaxX = (-norm * 2.4).toFixed(3);
-        ipohBgImg.style.transform = `translate3d(${parallaxX}%, 0, 0)`;
-      }
-
       requestAnimationFrame(tickStroll);
     }
 
