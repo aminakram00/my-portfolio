@@ -49,7 +49,7 @@
       'gr.kicker': '02 • FINANCIAL, SCHEDULE & CAPACITY GRAPHS',
       'gr.title': 'BQ Budget vs PO/Invoice, Monthly Cashflow & Resource Capacity',
       'gr.bqTitle': 'BQ Budget vs Actual Invoice & Open PO',
-      'gr.bqSub': "Stacked Certified Invoice + Open PO against BQ budget (RM '000).",
+      'gr.bqSub': 'Stacked Certified Invoice + Open PO against BQ budget (RM).',
       'gr.legBq': 'BQ Budget',
       'gr.legInv': 'Actual Invoice',
       'gr.legPo': 'Open PO Committed',
@@ -133,7 +133,7 @@
       'gr.kicker': '02 • GRAF KEWANGAN, JADUAL & KAPASITI',
       'gr.title': 'Bajet BQ vs PO/Invois, Aliran Tunai & Kapasiti Sumber',
       'gr.bqTitle': 'Bajet BQ vs Invois Sebenar & PO Aktif',
-      'gr.bqSub': "Invois disahkan + PO aktif berbanding bajet BQ (RM '000).",
+      'gr.bqSub': 'Invois disahkan + PO aktif berbanding bajet BQ (RM).',
       'gr.legBq': 'Bajet BQ',
       'gr.legInv': 'Invois Sebenar',
       'gr.legPo': 'Komitmen PO Aktif',
@@ -453,6 +453,7 @@
 
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   const pick = (obj) => obj[state.lang] || obj.en;
+  const fmtShortRM = (k) => (k >= 1000 ? `RM ${(k / 1000).toFixed(2)}M` : `RM ${k}k`);
 
   /* ==================== I18N ==================== */
   function applyTranslations() {
@@ -491,7 +492,7 @@
             <span class="ep-kpi-ico white"><i class="fa-solid fa-money-bill-wave"></i></span>
           </div>
           <div class="ep-kpi-val-row">
-            <span class="ep-kpi-val">RM ${s.releasedK.toLocaleString()}k</span>
+            <span class="ep-kpi-val">${fmtShortRM(s.releasedK)}</span>
             <span class="ep-kpi-unit">/ RM 5.00M</span>
           </div>
           <div class="ep-kpi-bar"><span style="width:${releasedPct}%;"></span></div>
@@ -841,7 +842,7 @@
                     const w = WBS_BASE[items[0].dataIndex];
                     return `${w.code} — ${pick(w.name)}`;
                   },
-                  label: (c) => ` ${c.dataset.label}: RM ${c.parsed.y.toLocaleString()}k`,
+                  label: (c) => ` ${c.dataset.label}: RM ${(c.parsed.y * 1000).toLocaleString()}`,
                 },
               },
             },
@@ -855,7 +856,12 @@
                 stacked: true,
                 min: 0,
                 max: 1600,
-                ticks: { stepSize: 400, callback: (v) => (v === 0 ? '0' : `${v.toLocaleString()}k`), font: { family: CHART_FONT, size: 10.5 }, color: '#64748b' },
+                ticks: {
+                  stepSize: 400,
+                  callback: (v) => (v === 0 ? 'RM 0' : v >= 1000 ? `RM ${(v / 1000).toFixed(1)}M` : `RM ${v}k`),
+                  font: { family: CHART_FONT, size: 10.5 },
+                  color: '#64748b',
+                },
                 grid: { color: '#f1f5f9' },
                 border: { display: false },
               },
