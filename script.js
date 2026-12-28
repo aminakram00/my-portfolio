@@ -408,9 +408,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const birds = [
-      { x: 90, y: 66, v: 7.5, phase: 0 },
-      { x: 102, y: 71, v: 7.2, phase: 1.4 },
-      { x: 270, y: 58, v: -6.2, phase: 2.6 }
+      { x: 90, y: 26, v: 6.5, phase: 0 },
+      { x: 102, y: 31, v: 6.2, phase: 1.4 },
+      { x: 270, y: 24, v: -5.6, phase: 2.6 }
     ];
 
     const drops = Array.from({ length: 18 }, (_, i) => ({
