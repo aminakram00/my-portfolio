@@ -1,5 +1,5 @@
 /**
- * AKRADEV — 16-BIT PIXEL IPOH PORTFOLIO ENGINE
+ * AMINDEV — 16-BIT PIXEL IPOH PORTFOLIO ENGINE
  * Strolling Pixel Avatar + Parallax Ipoh Mountains + Live Pixel FX + Full Portfolio Interactivity
  */
 
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.about": "about",
       "nav.bookCall": "book a call",
 
-      "hero.title": "hey, i'm akradev.",
+      "hero.title": "hey, i'm amindev.",
       "hero.subtitle": "25, ipoh. i build websites and apps.",
       "hero.seeWork": "see my work",
       "hero.bookCall": "book a call",
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "nav.about": "tentang",
       "nav.bookCall": "hubungi saya",
 
-      "hero.title": "hey, i'm akradev.",
+      "hero.title": "hey, i'm amindev.",
       "hero.subtitle": "25, ipoh. saya membina laman web dan aplikasi.",
       "hero.seeWork": "lihat projek",
       "hero.bookCall": "hubungi saya",
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (strollMeadow && strollActor && strollSpriteWrap && strollSprite) {
     // Expressive gestures mapped to sprite frames 4..7 + playful dialogue
     const gesturePresets = [
-      { type: 'wave', text: "hi! i'm akradev" },
+      { type: 'wave', text: "hi! i'm amindev" },
       { type: 'thumbs', text: "i build websites & apps" },
       { type: 'idea', text: "got a project idea?" },
       { type: 'wave', text: "welcome to ipoh!" },
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Click anywhere on the Ipoh meadow to walk akradev directly there, then wave/gesture!
+    // Click anywhere on the Ipoh meadow to walk amindev directly there, then wave/gesture!
     strollMeadow.addEventListener('click', (e) => {
       const rect = strollMeadow.getBoundingClientRect();
       const clickX = e.clientX - rect.left - actorW / 2;
