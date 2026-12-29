@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.openCase": "case study",
       "proj.liveDemo": "live showcase",
       "proj.eprojekTitle": "eProjek360 — Integrated Project Management",
-      "proj.eprojekDesc": "14-module bilingual platform managing a RM 5M, 50-hectare paddy pilot with 2D/3D Leaflet & Three.js GIS, 5-tier RBAC, and EVM cost tracking.",
+      "proj.eprojekDesc": "Bilingual project management platform with interactive 2D and 3D Leaflet & Three.js GIS maps, role based approval workflows, and EVM cost tracking.",
       "proj.lautTitle": "LAUT — Maritime Vessel & Licensing",
       "proj.lautDesc": "8-phase maritime platform covering vessel registration, digital inspections, QR-verified LNAV passes, FPX payments, and Leaflet geofencing.",
       "proj.spinTitle": "SPIN 2.0 — Narcotics Intelligence Portal",
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.openCase": "kajian kes",
       "proj.liveDemo": "paparan sistem",
       "proj.eprojekTitle": "eProjek360 — Pengurusan Projek Bersepadu",
-      "proj.eprojekDesc": "Platform dwibahasa 14 modul mengurus projek rintis padi 50 hektar (RM 5J) dengan GIS 2D/3D Leaflet & Three.js, RBAC 5 tahap, dan EVM.",
+      "proj.eprojekDesc": "Platform pengurusan projek dwibahasa dengan peta GIS 2D dan 3D Leaflet & Three.js, aliran kelulusan mengikut peranan, dan penjejakan kos EVM.",
       "proj.lautTitle": "LAUT — Sistem Vesel & Lesen Maritim",
       "proj.lautDesc": "Platform maritim 8 fasa merangkumi pendaftaran vesel, pemeriksaan digital, pas QR LNAV, pembayaran FPX, dan geofencing Leaflet.",
       "proj.spinTitle": "SPIN 2.0 — Portal Risikan Narkotik",
@@ -695,21 +695,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projectDetails = {
     eprojek360: {
-      tag: "Jabatan Pertanian Sarawak • 2026",
+      tag: "Smart Agriculture • 2026 (Confidential Client)",
       title: "eProjek360 — Integrated Project Management System",
       html: `
         <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System" class="px-modal-img">
         <h4>Platform Overview</h4>
-        <p>Delivered a 14-module bilingual (English &amp; Malay) integrated project management platform built with <strong>React, Tailwind CSS, ASP.NET Core, PostgreSQL, and PostGIS</strong> managing a RM 5M, 50-hectare paddy pilot across 10 agricultural plots.</p>
+        <p>Delivered a bilingual (English &amp; Malay) integrated project management platform built with <strong>React, Tailwind CSS, ASP.NET Core, PostgreSQL, and PostGIS</strong> for large scale agricultural site monitoring, progress analytics, and digital approval workflows.</p>
         <h4>Key Highlights</h4>
         <ul>
-          <li><strong>5-Tier RBAC &amp; Digital Claims:</strong> Multi-role approval workflows for digital contractor claims, milestones, and executive oversight.</li>
-          <li><strong>2D &amp; 3D GIS Mapping:</strong> Interactive 2D/3D site maps powered by <strong>Leaflet, Three.js, KML, and GeoJSON</strong> across all 10 paddy plots.</li>
-          <li><strong>EVM Cost Tracking &amp; GPS Field Photos:</strong> Real-time site monitoring with Earned Value Management analytics and geotagged photo reporting.</li>
+          <li><strong>Role Based Approvals &amp; Digital Claims:</strong> Multi tier review and approval workflows for contractor claims, milestones, and executive oversight.</li>
+          <li><strong>2D &amp; 3D GIS Mapping:</strong> Interactive 2D and 3D site maps powered by <strong>Leaflet, Three.js, KML, and GeoJSON</strong> for parcel level spatial progress monitoring.</li>
+          <li><strong>EVM Cost Tracking &amp; GPS Field Photos:</strong> Real time site monitoring with Earned Value Management analytics and geotagged field reporting.</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: Client identity, contract values, and actual site records are kept private and confidential.</em></p>
         <div class="px-tag-row">
-          <span class="px-tag">14 Bilingual Modules</span>
-          <span class="px-tag">RM 5M / 50-Ha Pilot</span>
+          <span class="px-tag">Bilingual Platform</span>
+          <span class="px-tag">EVM &amp; Digital Claims</span>
           <span class="px-tag">PostGIS + Three.js</span>
         </div>
         <div style="margin-top:16px;">
@@ -722,7 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     },
     laut: {
-      tag: "Lembaga Sumber Air Terengganu • 2026",
+      tag: "Maritime Sector • 2026 (Confidential Client)",
       title: "LAUT — Maritime Vessel Management & Licensing System",
       html: `
         <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management System" class="px-modal-img">
@@ -734,6 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <li><strong>QR-Verified LNAV Licensing:</strong> End-to-end digital inspection &amp; QR licensing workflow integrated with FPX payments.</li>
           <li><strong>Enforcement Audit &amp; Analytics:</strong> Role-Based Access Control (RBAC), enforcement audit trails, and executive compliance dashboards.</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: Client identity and operational records are kept private and confidential.</em></p>
         <div class="px-tag-row">
           <span class="px-tag">8-Phase Workflow</span>
           <span class="px-tag">QR LNAV &amp; FPX</span>
@@ -742,20 +744,21 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     },
     spin2: {
-      tag: "PDRM JSJN • 2026",
+      tag: "Enforcement Sector • 2026 (Confidential Client)",
       title: "SPIN 2.0 — Narcotics Intelligence & Case Management Portal",
       html: `
         <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence Portal" class="px-modal-img">
         <h4>Platform Overview</h4>
-        <p>Engineered a 25-module web prototype (<strong>React, Vite, Tailwind CSS</strong>) spanning executive analytics, intelligence surveillance, field enforcement, investigation, and court dossier workflows with RBAC.</p>
+        <p>Engineered a modular web prototype (<strong>React, Vite, Tailwind CSS</strong>) spanning executive analytics, intelligence surveillance, field enforcement, investigation, and case dossier workflows with RBAC.</p>
         <h4>Key Highlights</h4>
         <ul>
-          <li><strong>Geospatial Radar &amp; Link Analysis:</strong> Interactive Leaflet radar views paired with visual syndicate link-analysis graphs.</li>
+          <li><strong>Geospatial Radar &amp; Link Analysis:</strong> Interactive Leaflet radar views paired with visual link-analysis graphs.</li>
           <li><strong>Built-In ChatSPIN AI Assistant:</strong> Conversational intelligence helper for rapid case triage and executive briefing summaries.</li>
-          <li><strong>Inter-Agency Workflows:</strong> Simulated inter-agency integrations and role-restricted access across 25 operational modules.</li>
+          <li><strong>Inter-Agency Workflows:</strong> Simulated inter-agency integrations and role-restricted access across operational modules.</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: Agency identity and sensitive workflow details are kept private and confidential.</em></p>
         <div class="px-tag-row">
-          <span class="px-tag">25 Modules</span>
+          <span class="px-tag">Modular Prototype</span>
           <span class="px-tag">Leaflet Radar</span>
           <span class="px-tag">ChatSPIN AI</span>
         </div>
