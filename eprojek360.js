@@ -763,19 +763,7 @@
           }
         },
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              usePointStyle: true,
-              pointStyle: 'circle',
-              boxWidth: 7,
-              boxHeight: 7,
-              pointStyleWidth: 16,
-              padding: 22,
-              font: { family: CHART_FONT, size: 12, weight: '600' },
-              color: '#475569',
-            },
-          },
+          legend: { display: false },
           tooltip: {
             backgroundColor: '#0f172a',
             titleFont: { family: CHART_FONT, size: 12, weight: '700' },
@@ -859,19 +847,7 @@
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                position: 'bottom',
-                labels: {
-                  usePointStyle: true,
-                  pointStyle: 'circle',
-                  boxWidth: 7,
-                  boxHeight: 7,
-                  pointStyleWidth: 16,
-                  padding: 22,
-                  font: { family: CHART_FONT, size: 11.5, weight: '600' },
-                  color: '#475569',
-                },
-              },
+              legend: { display: false },
               tooltip: {
                 backgroundColor: '#0f172a',
                 padding: 10,
@@ -960,19 +936,7 @@
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                position: 'bottom',
-                labels: {
-                  usePointStyle: true,
-                  pointStyle: 'circle',
-                  boxWidth: 7,
-                  boxHeight: 7,
-                  pointStyleWidth: 16,
-                  padding: 22,
-                  font: { family: CHART_FONT, size: 11.5, weight: '600' },
-                  color: '#475569',
-                },
-              },
+              legend: { display: false },
               tooltip: {
                 backgroundColor: '#0f172a',
                 padding: 10,

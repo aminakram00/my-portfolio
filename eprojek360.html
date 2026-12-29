@@ -18,7 +18,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="eprojek360.css?v=6">
+  <link rel="stylesheet" href="eprojek360.css?v=7">
 </head>
 
 <body>
@@ -138,6 +138,11 @@
           <div class="ep-chart-canvas-box ep-h-scurve">
             <canvas id="epScurveCanvas" aria-label="Project Progress S Curve"></canvas>
           </div>
+          <div class="ep-legend">
+            <span><i class="dot sky"></i><span data-i18n="dash.legPlan">Planned (Baseline)</span></span>
+            <span><i class="dot emerald"></i><span data-i18n="dash.legAct">Verified Actual</span></span>
+            <span><i class="dot amber"></i><span data-i18n="dash.legFore">Forecast</span></span>
+          </div>
         </article>
 
         <!-- Original Row 2.5: 10-Plot Progress & RM 5,000,000 Budget Tracker -->
@@ -180,6 +185,11 @@
             <div class="ep-chart-canvas-box">
               <canvas id="epBqCanvas" aria-label="BQ Budget vs Actual Invoice and Open PO"></canvas>
             </div>
+            <div class="ep-legend">
+              <span><i class="dot muted"></i><span data-i18n="gr.legBq">BQ Budget</span></span>
+              <span><i class="dot emerald"></i><span data-i18n="gr.legInv">Actual Invoice</span></span>
+              <span><i class="dot sky-light"></i><span data-i18n="gr.legPo">Open PO Committed</span></span>
+            </div>
           </article>
 
           <!-- Chart B: Cumulative Cashflow Forecast vs Drawdown -->
@@ -193,6 +203,10 @@
             </div>
             <div class="ep-chart-canvas-box">
               <canvas id="epCashflowCanvas" aria-label="Cumulative Cashflow Curve"></canvas>
+            </div>
+            <div class="ep-legend">
+              <span><i class="dot sky"></i><span data-i18n="gr.legCfPlan">Planned Cashflow</span></span>
+              <span><i class="dot teal"></i><span data-i18n="gr.legCfAct">Certified Drawdown</span></span>
             </div>
           </article>
 
@@ -351,7 +365,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="eprojek360.js?v=9"></script>
+  <script src="eprojek360.js?v=10"></script>
 </body>
 
 </html>
