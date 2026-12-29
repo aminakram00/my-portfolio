@@ -387,53 +387,72 @@
     { en: 'Survey Unit', bm: 'Unit Ukur' },
   ];
 
-  // Generic public demonstration paddy plain (open Peninsular agricultural plain — zero private client site!)
-  const DEMO_CENTER = { lat: 3.5320, lng: 101.1160 };
-  const DEG_LAT = 0.00185; // ~205 m
-  const DEG_LNG = 0.00215; // ~238 m
+  // Generic public demonstration paddy plain — aligned to the real diagonal paddy crop grid (~31.2 deg ENE)
+  const DEMO_CENTER = { lat: 3.5304, lng: 101.1168 };
+  const FIELD_ANGLE_RAD = (31.2 * Math.PI) / 180; // Matches real SW-to-NE paddy bund orientation
+  const DEG_PER_M = 1 / 111132;
+  const COS_A = Math.cos(FIELD_ANGLE_RAD);
+  const SIN_A = Math.sin(FIELD_ANGLE_RAD);
+
+  // Convert local field-aligned meters (u = SW->NE along road, v = SE->NW across plots) to [lat, lng]
+  function fieldMetersToLatLng(uM, vM) {
+    const eastM = uM * COS_A - vM * SIN_A;
+    const northM = uM * SIN_A + vM * COS_A;
+    return [
+      DEMO_CENTER.lat + northM * DEG_PER_M,
+      DEMO_CENTER.lng + eastM * DEG_PER_M,
+    ];
+  }
 
   function buildDemoPlots() {
-    // 10 synthetic paddy plots (~5 Ha each) cleanly aligned across the generic paddy plain
+    // 10 synthetic paddy plots (~5 Ha each: 185m x 260m) aligned tightly to the real rectangular crop grid
     const specs = [
-      { id: 'P1', code: 'Plot 1', zone: 'A', col: -2, row: 1, iot: true,  pin: true },
-      { id: 'P2', code: 'Plot 2', zone: 'A', col: -1, row: 1, iot: false, pin: false },
-      { id: 'P3', code: 'Plot 3', zone: 'B', col:  0, row: 1, iot: true,  pin: true },
-      { id: 'P4', code: 'Plot 4', zone: 'B', col:  1, row: 1, iot: false, pin: false },
-      { id: 'P5', code: 'Plot 5', zone: 'C', col:  2, row: 1, iot: true,  pin: true },
+      { id: 'P1', code: 'Plot 1', zone: 'A', col: -2, row:  1, iot: true,  pin: true },
+      { id: 'P2', code: 'Plot 2', zone: 'A', col: -1, row:  1, iot: false, pin: false },
+      { id: 'P3', code: 'Plot 3', zone: 'B', col:  0, row:  1, iot: true,  pin: true },
+      { id: 'P4', code: 'Plot 4', zone: 'B', col:  1, row:  1, iot: false, pin: false },
+      { id: 'P5', code: 'Plot 5', zone: 'C', col:  2, row:  1, iot: true,  pin: true },
       { id: 'P6', code: 'Plot 6', zone: 'C', col: -2, row: -1, iot: false, pin: false },
       { id: 'P7', code: 'Plot 7', zone: 'D', col: -1, row: -1, iot: true,  pin: true },
       { id: 'P8', code: 'Plot 8', zone: 'D', col:  0, row: -1, iot: false, pin: false },
       { id: 'P9', code: 'Plot 9', zone: 'E', col:  1, row: -1, iot: true,  pin: true },
       { id: 'P10', code: 'Plot 10', zone: 'E', col: 2, row: -1, iot: false, pin: false },
     ];
+    const plotW = 180; // meters along road axis (u)
+    const plotD = 250; // meters across bund axis (v)
+    const gapU = 14;   // bund gap between adjacent plots
+    const canalHalf = 18; // center irrigation canal half-width
+
     return specs.map((sp) => {
-      const cLat = DEMO_CENTER.lat + sp.row * (DEG_LAT * 0.66);
-      const cLng = DEMO_CENTER.lng + sp.col * (DEG_LNG * 1.06);
-      const hLat = DEG_LAT * 0.46;
-      const hLng = DEG_LNG * 0.47;
-      const skew = (sp.col % 2) * 0.00012;
+      const cu = sp.col * (plotW + gapU);
+      const cv = sp.row * (plotD / 2 + canalHalf);
+      const hu = plotW / 2;
+      const hv = plotD / 2;
+      const [cLat, cLng] = fieldMetersToLatLng(cu, cv);
+      const [iotLat, iotLng] = fieldMetersToLatLng(cu + hu * 0.55, cv + hv * 0.55);
+      const [pinLat, pinLng] = fieldMetersToLatLng(cu - hu * 0.55, cv - hv * 0.55);
       const ring = [
-        [cLat + hLat + skew, cLng - hLng],
-        [cLat + hLat - skew, cLng + hLng],
-        [cLat - hLat - skew, cLng + hLng],
-        [cLat - hLat + skew, cLng - hLng],
+        fieldMetersToLatLng(cu - hu, cv + hv),
+        fieldMetersToLatLng(cu + hu, cv + hv),
+        fieldMetersToLatLng(cu + hu, cv - hv),
+        fieldMetersToLatLng(cu - hu, cv - hv),
       ];
-      return { ...sp, ha: 5.0, lat: cLat, lng: cLng, ring };
+      return { ...sp, ha: 5.0, lat: cLat, lng: cLng, iotPos: [iotLat, iotLng], pinPos: [pinLat, pinLng], ring };
     });
   }
 
   const DEMO_PLOTS = buildDemoPlots();
 
   const DEMO_CANAL = [
-    [DEMO_CENTER.lat + 0.00015, DEMO_CENTER.lng - DEG_LNG * 2.8],
-    [DEMO_CENTER.lat - 0.00005, DEMO_CENTER.lng - DEG_LNG * 0.8],
-    [DEMO_CENTER.lat + 0.00010, DEMO_CENTER.lng + DEG_LNG * 1.0],
-    [DEMO_CENTER.lat - 0.00004, DEMO_CENTER.lng + DEG_LNG * 2.8],
+    fieldMetersToLatLng(-520, 0),
+    fieldMetersToLatLng(-170, 0),
+    fieldMetersToLatLng(170, 0),
+    fieldMetersToLatLng(520, 0),
   ];
 
   const DEMO_ROAD = [
-    [DEMO_CENTER.lat - DEG_LAT * 1.24, DEMO_CENTER.lng - DEG_LNG * 2.75],
-    [DEMO_CENTER.lat - DEG_LAT * 1.24, DEMO_CENTER.lng + DEG_LNG * 2.75],
+    fieldMetersToLatLng(-510, -290),
+    fieldMetersToLatLng(510, -290),
   ];
 
   const state = {
@@ -443,7 +462,7 @@
     showBaseline: true,
     highlightCpm: false,
     gisView: 'split',
-    basemap: 'hybrid', // 'hybrid' | 'satellite' | 'terrain'
+    basemap: 'satellite', // Clean pure Earth Satellite by default (toggle Hybrid or Terrain anytime)
     selectedPlotId: 'P3',
     duskMode: false,
     measureMode: false,
@@ -1165,7 +1184,7 @@
 
     leafMap = L.map(el, {
       center: [DEMO_CENTER.lat, DEMO_CENTER.lng],
-      zoom: 15,
+      zoom: 16,
       zoomControl: true,
       attributionControl: false,
     });
@@ -1174,6 +1193,10 @@
     leafMeasureGroup = L.layerGroup().addTo(leafMap);
 
     setLeafletBasemap(state.basemap);
+
+    // Frame all 10 aligned paddy plots cleanly inside the 2D viewport
+    const allPts = DEMO_PLOTS.flatMap((p) => p.ring);
+    leafMap.fitBounds(L.latLngBounds(allPts), { padding: [26, 26], maxZoom: 16 });
 
     leafMap.on('click', (e) => {
       if (!state.measureMode) return;
@@ -1257,7 +1280,7 @@
           fillOpacity: isSel ? 0.62 : 0.36,
         }).addTo(leafOverlayGroup);
 
-        poly.bindTooltip(`${p.id} · ${pct}%`, {
+        poly.bindTooltip(`<span>${p.id}</span><br><small>${pct}%</small>`, {
           permanent: true,
           direction: 'center',
           className: 'ep-leaflet-label',
@@ -1272,8 +1295,8 @@
 
     if (state.layers.iot) {
       DEMO_PLOTS.filter((p) => p.iot).forEach((p) => {
-        L.circleMarker([p.lat + 0.00042, p.lng + 0.00052], {
-          radius: 6,
+        L.circleMarker(p.iotPos, {
+          radius: 5.5,
           color: '#ffffff',
           weight: 2,
           fillColor: '#f59e0b',
@@ -1286,8 +1309,8 @@
 
     if (state.layers.pins) {
       DEMO_PLOTS.filter((p) => p.pin).forEach((p) => {
-        L.circleMarker([p.lat - 0.00038, p.lng - 0.00052], {
-          radius: 5,
+        L.circleMarker(p.pinPos, {
+          radius: 4.8,
           color: '#ffffff',
           weight: 1.8,
           fillColor: '#2563eb',
@@ -1479,16 +1502,17 @@
     }
     scene.add(canalGroup);
 
-    // 3. Farm Access Road Ribbon
+    // 3. Farm Access Road Ribbon (rotated cleanly parallel to the diagonal paddy field road)
     const roadGroup = new THREE.Group();
     const rA = project(DEMO_ROAD[0][0], DEMO_ROAD[0][1]);
     const rB = project(DEMO_ROAD[1][0], DEMO_ROAD[1][1]);
     const rLen = Math.hypot(rB.x - rA.x, rB.z - rA.z);
     const roadMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(rLen, 0.04, 0.22),
+      new THREE.BoxGeometry(rLen, 0.04, 0.24),
       new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 })
     );
     roadMesh.position.set((rA.x + rB.x) / 2, 0.03, (rA.z + rB.z) / 2);
+    roadMesh.rotation.y = -Math.atan2(rB.z - rA.z, rB.x - rA.x);
     roadGroup.add(roadMesh);
     scene.add(roadGroup);
 
@@ -1539,30 +1563,31 @@
       scene.add(mesh);
       plotMeshes.push(mesh);
 
-      const c = project(plot.lat, plot.lng);
       if (plot.iot) {
+        const ic = project(plot.iotPos[0], plot.iotPos[1]);
         const pole = new THREE.Mesh(
           new THREE.CylinderGeometry(0.035, 0.045, 1.05, 8),
           new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.3 })
         );
-        pole.position.set(c.x + 0.35, 0.55, c.z - 0.3);
+        pole.position.set(ic.x, 0.55, ic.z);
         iotGroup.add(pole);
 
         const beacon = new THREE.Mesh(
           new THREE.SphereGeometry(0.14, 14, 14),
           new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 })
         );
-        beacon.position.set(c.x + 0.35, 1.12, c.z - 0.3);
+        beacon.position.set(ic.x, 1.12, ic.z);
         iotGroup.add(beacon);
         beacons.push(beacon);
       }
 
       if (plot.pin) {
+        const pc = project(plot.pinPos[0], plot.pinPos[1]);
         const pin = new THREE.Mesh(
           new THREE.SphereGeometry(0.11, 12, 12),
           new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.5 })
         );
-        pin.position.set(c.x - 0.35, 0.52, c.z + 0.28);
+        pin.position.set(pc.x, 0.52, pc.z);
         pinGroup.add(pin);
       }
     });

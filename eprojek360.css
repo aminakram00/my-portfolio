@@ -990,11 +990,19 @@ a {
   border: 1px solid rgba(103, 232, 249, 0.6) !important;
   color: #ffffff !important;
   font-family: var(--ep-mono) !important;
-  font-size: 10.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
-  padding: 2px 6px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  padding: 2px 5px !important;
   border-radius: 6px !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.3) !important;
+}
+
+.ep-leaflet-label small {
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.9;
 }
 
 .ep-leaflet-label::before {
