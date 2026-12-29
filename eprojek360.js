@@ -92,8 +92,7 @@
       'mod.kicker': '04 • SYSTEM ARCHITECTURE (ADMIN AND SYSTEM EXCLUDED)',
       'mod.title': 'All 9 Operational Modules at a Glance',
       'mod.excludedNote': 'Admin and System Excluded',
-      'foot.note':
-        'All KPIs, charts, 2D and 3D GIS overlays, and plot figures shown on this page use sample mockup data to demonstrate how eProjek360 works. No real client or agency records are exposed.',
+      'foot.note': 'Sample mockup data only. No real client or agency information is shown.',
       'foot.cta': 'book a call →',
     },
     bm: {
@@ -176,8 +175,7 @@
       'mod.kicker': '04 • SENI BINA SISTEM (TANPA TADBIR & SISTEM)',
       'mod.title': 'Ringkasan Semua 9 Modul Operasi',
       'mod.excludedNote': 'Tadbir & Sistem Dikecualikan',
-      'foot.note':
-        'Semua KPI, graf, lapisan GIS 2D/3D dan angka plot di halaman ini adalah 100% data mockup bagi memaparkan seni bina eProjek360 tanpa mendedahkan rekod sebenar.',
+      'foot.note': 'Data mockup sahaja. Tiada maklumat sebenar klien atau agensi dipaparkan.',
       'foot.cta': 'hubungi saya →',
     },
   };
