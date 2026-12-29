@@ -748,7 +748,16 @@
         plugins: {
           legend: {
             position: 'bottom',
-            labels: { usePointStyle: true, boxWidth: 8, padding: 16, font: { family: CHART_FONT, size: 12, weight: '600' }, color: '#475569' },
+            labels: {
+              usePointStyle: true,
+              pointStyle: 'circle',
+              boxWidth: 7,
+              boxHeight: 7,
+              pointStyleWidth: 16,
+              padding: 22,
+              font: { family: CHART_FONT, size: 12, weight: '600' },
+              color: '#475569',
+            },
           },
           tooltip: {
             backgroundColor: '#0f172a',
@@ -835,7 +844,16 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { usePointStyle: true, boxWidth: 8, padding: 14, font: { family: CHART_FONT, size: 11.5, weight: '600' }, color: '#475569' },
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 7,
+                  boxHeight: 7,
+                  pointStyleWidth: 16,
+                  padding: 22,
+                  font: { family: CHART_FONT, size: 11.5, weight: '600' },
+                  color: '#475569',
+                },
               },
               tooltip: {
                 backgroundColor: '#0f172a',
@@ -927,7 +945,16 @@
             plugins: {
               legend: {
                 position: 'bottom',
-                labels: { usePointStyle: true, boxWidth: 8, padding: 14, font: { family: CHART_FONT, size: 11.5, weight: '600' }, color: '#475569' },
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 7,
+                  boxHeight: 7,
+                  pointStyleWidth: 16,
+                  padding: 22,
+                  font: { family: CHART_FONT, size: 11.5, weight: '600' },
+                  color: '#475569',
+                },
               },
               tooltip: {
                 backgroundColor: '#0f172a',
