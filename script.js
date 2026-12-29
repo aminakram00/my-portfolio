@@ -741,6 +741,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="px-tag">QR LNAV &amp; FPX</span>
           <span class="px-tag">Leaflet Geofencing</span>
         </div>
+        <div style="margin-top:16px;">
+          <a href="laut.html" class="px-btn-wrap px-corners-2">
+            <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
+              open LAUT showcase page →
+            </span>
+          </a>
+        </div>
       `
     },
     spin2: {
@@ -761,6 +768,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="px-tag">Modular Prototype</span>
           <span class="px-tag">Leaflet Radar</span>
           <span class="px-tag">ChatSPIN AI</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="spin2.html" class="px-btn-wrap px-corners-2">
+            <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
+              open SPIN 2.0 showcase page →
+            </span>
+          </a>
         </div>
       `
     },

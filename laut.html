@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284c7">
+  <title>LAUT: Maritime Vessel Management, Licensing and GIS Map | amindev</title>
+  <meta name="description"
+    content="Interactive overview of LAUT featuring the maritime executive dashboard, LNAV licensing analytics, FPX revenue graphs, coastal Leaflet geofencing map, and operational modules using sample mockup data.">
+  <link rel="icon" type="image/png" href="assets/amindev_favicon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/amindev_favicon.png?v=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="laut.css?v=1">
+</head>
+
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="lt-header">
+    <div class="lt-container lt-header-row">
+      <div class="lt-header-left">
+        <a href="index.html#projects" class="lt-back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span data-i18n="nav.back">back to portfolio</span>
+        </a>
+        <div class="lt-brand">
+          <span class="lt-logo-mark"><i class="fa-solid fa-anchor"></i></span>
+          <div>
+            <strong>LAUT</strong>
+            <small data-i18n="nav.sub">Maritime System Showcase</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="lt-anchor-nav" aria-label="Page sections">
+        <a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#graphs" data-i18n="nav.graphs">Analytics Graphs</a>
+        <a href="#map" data-i18n="nav.map">Maritime GIS Map</a>
+        <a href="#modules" data-i18n="nav.modules">Modules</a>
+      </nav>
+
+      <div class="lt-header-right">
+        <span class="lt-safe-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="nav.safe">Mockup Data Only</span>
+        </span>
+        <div class="lt-lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lt-lang-btn" data-lang-btn="bm">BM</button>
+          <button type="button" class="lt-lang-btn is-active" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="lt-hero">
+      <div class="lt-container lt-hero-inner">
+        <div class="lt-hero-copy">
+          <span class="lt-kicker">
+            <i class="fa-solid fa-ship"></i>
+            <span data-i18n="hero.kicker">MARITIME VESSEL MANAGEMENT AND LICENSING • MOCKUP SHOWCASE</span>
+          </span>
+          <h1 data-i18n="hero.title">LAUT: Maritime Dashboard, LNAV Licensing and Geofencing GIS</h1>
+          <p class="lt-hero-desc" data-i18n="hero.desc">
+            An interactive overview of the LAUT maritime platform covering vessel registration, digital safety
+            inspections, QR verified navigation licensing, FPX fee analytics, live coastal geofencing maps, and all
+            8 operational modules using sample mockup data with no real agency records shown.
+          </p>
+          <div class="lt-hero-tags">
+            <span><i class="fa-brands fa-react"></i> React + Vite</span>
+            <span><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
+            <span><i class="fa-solid fa-map-location-dot"></i> Leaflet Geofencing</span>
+            <span><i class="fa-solid fa-qrcode"></i> QR LNAV Pass</span>
+            <span><i class="fa-solid fa-lock"></i> Sample Mockup Data</span>
+          </div>
+        </div>
+
+        <div class="lt-hero-stats">
+          <div class="lt-stat-card accent">
+            <span data-i18n="hero.stat1Label">Operational Modules</span>
+            <strong>8</strong>
+            <small data-i18n="hero.stat1Sub">4 core groups (Admin and Audit excluded)</small>
+          </div>
+          <div class="lt-stat-card">
+            <span data-i18n="hero.stat2Label">Mockup Fleet Scale</span>
+            <strong>460 Vessels</strong>
+            <small data-i18n="hero.stat2Sub">3 monitored maritime zones</small>
+          </div>
+          <div class="lt-stat-card">
+            <span data-i18n="hero.stat3Label">Digital Workflow</span>
+            <strong>QR + FPX</strong>
+            <small data-i18n="hero.stat3Sub">End to end inspection and pass</small>
+          </div>
+          <div class="lt-stat-card">
+            <span data-i18n="hero.stat4Label">Language Support</span>
+            <strong>BM / EN</strong>
+            <small data-i18n="hero.stat4Sub">Full bilingual interface</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. MARITIME EXECUTIVE DASHBOARD ==================== -->
+    <section class="lt-section" id="dashboard">
+      <div class="lt-container">
+        <div class="lt-sec-head">
+          <div>
+            <span class="lt-sec-kicker" data-i18n="dash.kicker">01 • MARITIME EXECUTIVE DASHBOARD (MOCKUP)</span>
+            <h2 data-i18n="dash.title">5 KPI Overview, Fleet Telemetry and LNAV Status</h2>
+          </div>
+          <div class="lt-scenario-switch" role="group" aria-label="Quarter selector">
+            <button type="button" class="lt-pill-btn is-active" data-scenario="q1" data-i18n="dash.q1">Q1 2026</button>
+            <button type="button" class="lt-pill-btn" data-scenario="q2" data-i18n="dash.q2">Q2 2026</button>
+            <button type="button" class="lt-pill-btn" data-scenario="q3" data-i18n="dash.q3">Q3 2026</button>
+          </div>
+        </div>
+
+        <div class="lt-kpi-grid-5" id="ltKpiGrid"></div>
+
+        <!-- Sample Monitored Fleet Strip -->
+        <article class="lt-card">
+          <div class="lt-card-head">
+            <div>
+              <h3 data-i18n="dash.fleetTitle">Active Sample Fleet and LNAV Permit Status</h3>
+              <p data-i18n="dash.fleetSub">Click any sample vessel to highlight its live position on the Maritime GIS Map below.</p>
+            </div>
+            <span class="lt-chip ocean" id="ltFleetBadge">6 Sample Vessels</span>
+          </div>
+          <div class="lt-fleet-grid" id="ltFleetGrid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MARITIME ANALYTICS GRAPHS ==================== -->
+    <section class="lt-section lt-section-tint" id="graphs">
+      <div class="lt-container">
+        <div class="lt-sec-head">
+          <div>
+            <span class="lt-sec-kicker" data-i18n="gr.kicker">02 • LICENSING, REVENUE AND COMPLIANCE GRAPHS</span>
+            <h2 data-i18n="gr.title">LNAV Issuance Trends, FPX Fee Revenue and Inspection Compliance</h2>
+          </div>
+          <span class="lt-chip emerald" id="ltCompBadge">94.2% Compliance</span>
+        </div>
+
+        <div class="lt-charts-grid">
+          <!-- Chart A: Monthly LNAV License Issuance vs Renewals -->
+          <article class="lt-card lt-chart-card">
+            <div class="lt-card-head">
+              <div>
+                <h3 data-i18n="gr.lnavTitle">Monthly LNAV Licensing Activity</h3>
+                <p data-i18n="gr.lnavSub">New navigation permits issued vs annual renewals across the year.</p>
+              </div>
+              <span class="lt-chip ocean" id="ltLnavReadout">428 Active</span>
+            </div>
+            <div class="lt-chart-canvas-box">
+              <canvas id="ltLnavCanvas" aria-label="Monthly LNAV Licensing Activity"></canvas>
+            </div>
+            <div class="lt-legend">
+              <span><i class="dot ocean"></i><span data-i18n="gr.legNew">New Permits</span></span>
+              <span><i class="dot emerald"></i><span data-i18n="gr.legRenew">Renewals</span></span>
+            </div>
+          </article>
+
+          <!-- Chart B: FPX Online vs Counter Revenue -->
+          <article class="lt-card lt-chart-card">
+            <div class="lt-card-head">
+              <div>
+                <h3 data-i18n="gr.revTitle">Fee Collection Revenue by Channel</h3>
+                <p data-i18n="gr.revSub">Online FPX settlement vs counter collection across licensing tiers (RM).</p>
+              </div>
+              <span class="lt-chip emerald" id="ltRevReadout">RM 1.48M</span>
+            </div>
+            <div class="lt-chart-canvas-box">
+              <canvas id="ltRevCanvas" aria-label="Fee Collection Revenue by Channel"></canvas>
+            </div>
+            <div class="lt-legend">
+              <span><i class="dot navy"></i><span data-i18n="gr.legFpx">Online FPX</span></span>
+              <span><i class="dot sky"></i><span data-i18n="gr.legCounter">Counter Settlement</span></span>
+            </div>
+          </article>
+
+          <!-- Chart C: Physical Vessel Inspection Compliance -->
+          <article class="lt-card lt-chart-card">
+            <div class="lt-card-head">
+              <div>
+                <h3 data-i18n="gr.inspTitle">Inspection Pass Rate by Vessel Category</h3>
+                <p data-i18n="gr.inspSub">Seaworthiness and safety equipment pass rates against the 85% benchmark.</p>
+              </div>
+              <span class="lt-chip amber" data-i18n="gr.targetBadge">85% Target</span>
+            </div>
+            <div class="lt-chart-canvas-box">
+              <canvas id="ltInspCanvas" aria-label="Inspection Pass Rate by Vessel Category"></canvas>
+            </div>
+          </article>
+
+          <!-- Chart D: Digital LNAV Workflow Funnel -->
+          <article class="lt-card lt-chart-card">
+            <div class="lt-card-head">
+              <div>
+                <h3 data-i18n="gr.pipeTitle">Digital Licensing and QR Pass Pipeline</h3>
+                <p data-i18n="gr.pipeSub">Sample progression from online submission through verified QR certificate issuance.</p>
+              </div>
+              <span class="lt-chip slate" data-i18n="gr.pipeBadge">5 Stage Flow</span>
+            </div>
+            <div class="lt-pipeline" id="ltPipeline"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MARITIME GIS & GEOFENCING MAP ==================== -->
+    <section class="lt-section" id="map">
+      <div class="lt-container">
+        <div class="lt-sec-head">
+          <div>
+            <span class="lt-sec-kicker" data-i18n="map.kicker">03 • LIVE COASTAL GIS AND GEOFENCING MAP (MOCKUP)</span>
+            <h2 data-i18n="map.title">Interactive Maritime Zones, AIS Vessel Tracking and Jetties</h2>
+          </div>
+
+          <div class="lt-inline-controls">
+            <div class="lt-seg-group" role="group" aria-label="Earth basemap">
+              <button type="button" class="lt-seg-btn is-active" data-basemap="satellite"><i class="fa-solid fa-satellite"></i> <span data-i18n="map.baseSat">Satellite</span></button>
+              <button type="button" class="lt-seg-btn" data-basemap="hybrid"><i class="fa-solid fa-earth-asia"></i> <span data-i18n="map.baseHybrid">Earth Hybrid</span></button>
+              <button type="button" class="lt-seg-btn" data-basemap="terrain"><i class="fa-solid fa-mountain"></i> <span data-i18n="map.baseTerrain">Terrain</span></button>
+            </div>
+            <button type="button" class="lt-pill-btn" id="ltMeasureBtn"><i class="fa-solid fa-ruler"></i> <span data-i18n="map.measure">Measure</span></button>
+          </div>
+        </div>
+
+        <div class="lt-map-toolbar">
+          <div class="lt-layer-bar">
+            <button type="button" class="lt-layer-btn is-on" data-layer="zones"><i class="fa-solid fa-draw-polygon"></i> <span data-i18n="map.layZones">Operating Zones</span></button>
+            <button type="button" class="lt-layer-btn is-on" data-layer="vessels"><i class="fa-solid fa-ship"></i> <span data-i18n="map.layVessels">Live Vessels</span></button>
+            <button type="button" class="lt-layer-btn is-on" data-layer="routes"><i class="fa-solid fa-route"></i> <span data-i18n="map.layRoutes">Patrol Routes</span></button>
+            <button type="button" class="lt-layer-btn is-on" data-layer="jetties"><i class="fa-solid fa-anchor"></i> <span data-i18n="map.layJetties">Jetty Checkpoints</span></button>
+          </div>
+          <span class="lt-chip amber" id="ltMeasureReadout" style="display:none;">0 m</span>
+        </div>
+
+        <div class="lt-map-shell">
+          <div class="lt-card lt-viewport-card">
+            <div class="lt-2d-stage" id="ltMap"></div>
+          </div>
+
+          <aside class="lt-card lt-inspector" id="ltVesselInspector"></aside>
+        </div>
+
+        <div class="lt-gis-legend">
+          <span><i class="dot ocean"></i> <span data-i18n="map.legZoneA">Zone A: Commercial Navigation</span></span>
+          <span><i class="dot emerald"></i> <span data-i18n="map.legZoneB">Zone B: Tourism Corridor</span></span>
+          <span><i class="dot rose"></i> <span data-i18n="map.legZoneC">Zone C: Restricted Conservation</span></span>
+          <span class="lt-gis-disclaimer"><i class="fa-solid fa-circle-info"></i> <span data-i18n="map.disclaimer">Public coastal demo bay with sample vessels. No real agency tracking feeds are exposed.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ALL 8 OPERATIONAL MODULES ==================== -->
+    <section class="lt-section lt-section-tint" id="modules">
+      <div class="lt-container">
+        <div class="lt-sec-head">
+          <div>
+            <span class="lt-sec-kicker" data-i18n="mod.kicker">04 • SYSTEM ARCHITECTURE (ADMIN AND AUDIT EXCLUDED)</span>
+            <h2 data-i18n="mod.title">All 8 Operational Modules at a Glance</h2>
+          </div>
+          <span class="lt-chip slate">
+            <i class="fa-solid fa-eye-slash"></i>
+            <span data-i18n="mod.excludedNote">Admin and System Settings Excluded</span>
+          </span>
+        </div>
+
+        <div class="lt-module-groups" id="ltModuleGroups"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="lt-footer">
+    <div class="lt-container lt-footer-row">
+      <div class="lt-footer-note">
+        <i class="fa-solid fa-lock"></i>
+        <span data-i18n="foot.note">Sample mockup data only. No real client or agency information is shown.</span>
+      </div>
+      <div class="lt-footer-actions">
+        <a href="index.html#projects" class="lt-btn-outline" data-i18n="nav.back">back to portfolio</a>
+        <a href="index.html#contact" class="lt-btn-primary" data-i18n="foot.cta">book a call →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="laut.js?v=1"></script>
+</body>
+
+</html>

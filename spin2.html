@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1B2A80">
+  <title>SPIN 2.0: Intelligence Portal, Radar GIS and Link Analysis | amindev</title>
+  <meta name="description"
+    content="Interactive overview of SPIN 2.0 featuring the executive analytics dashboard, operational trend charts, geospatial radar map, interactive network link analysis, and modular architecture using sample mockup data.">
+  <link rel="icon" type="image/png" href="assets/amindev_favicon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/amindev_favicon.png?v=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="spin2.css?v=1">
+</head>
+
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sp-header">
+    <div class="sp-container sp-header-row">
+      <div class="sp-header-left">
+        <a href="index.html#projects" class="sp-back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span data-i18n="nav.back">back to portfolio</span>
+        </a>
+        <div class="sp-brand">
+          <span class="sp-logo-mark"><i class="fa-solid fa-radar"></i><i class="fa-solid fa-shield-halved"></i></span>
+          <div>
+            <strong>SPIN 2.0</strong>
+            <small data-i18n="nav.sub">Intelligence System Showcase</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sp-anchor-nav" aria-label="Page sections">
+        <a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#graphs" data-i18n="nav.graphs">Analytics Graphs</a>
+        <a href="#visuals" data-i18n="nav.visuals">Radar &amp; Link Graph</a>
+        <a href="#modules" data-i18n="nav.modules">Modules</a>
+      </nav>
+
+      <div class="sp-header-right">
+        <span class="sp-safe-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="nav.safe">Mockup Data Only</span>
+        </span>
+        <div class="sp-lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="sp-lang-btn" data-lang-btn="bm">BM</button>
+          <button type="button" class="sp-lang-btn is-active" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="sp-hero">
+      <div class="sp-container sp-hero-inner">
+        <div class="sp-hero-copy">
+          <span class="sp-kicker">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span data-i18n="hero.kicker">INTELLIGENCE AND CASE MANAGEMENT PORTAL • MOCKUP SHOWCASE</span>
+          </span>
+          <h1 data-i18n="hero.title">SPIN 2.0: Executive Analytics, Radar GIS and Network Link Graph</h1>
+          <p class="sp-hero-desc" data-i18n="hero.desc">
+            An interactive overview of the SPIN 2.0 command portal covering executive operational statistics,
+            regional analytics, geospatial radar hotspot mapping, interactive entity link analysis, and modular
+            enforcement workflows using sample mockup data with no real agency records shown.
+          </p>
+          <div class="sp-hero-tags">
+            <span><i class="fa-brands fa-react"></i> React + Vite</span>
+            <span><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
+            <span><i class="fa-solid fa-location-crosshairs"></i> Leaflet Radar</span>
+            <span><i class="fa-solid fa-circle-nodes"></i> Link Analysis</span>
+            <span><i class="fa-solid fa-lock"></i> Sample Mockup Data</span>
+          </div>
+        </div>
+
+        <div class="sp-hero-stats">
+          <div class="sp-stat-card accent">
+            <span data-i18n="hero.stat1Label">Operational Clusters</span>
+            <strong>4 Pillars</strong>
+            <small data-i18n="hero.stat1Sub">Core workflows (Admin excluded)</small>
+          </div>
+          <div class="sp-stat-card">
+            <span data-i18n="hero.stat2Label">Visual Intelligence</span>
+            <strong>Radar + Graph</strong>
+            <small data-i18n="hero.stat2Sub">Geospatial &amp; link mapping</small>
+          </div>
+          <div class="sp-stat-card">
+            <span data-i18n="hero.stat3Label">Analytics Engine</span>
+            <strong>4 Live Charts</strong>
+            <small data-i18n="hero.stat3Sub">Trends, regions, mix &amp; assets</small>
+          </div>
+          <div class="sp-stat-card">
+            <span data-i18n="hero.stat4Label">Language Support</span>
+            <strong>BM / EN</strong>
+            <small data-i18n="hero.stat4Sub">Full bilingual interface</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. EXECUTIVE COMMAND DASHBOARD ==================== -->
+    <section class="sp-section" id="dashboard">
+      <div class="sp-container">
+        <div class="sp-sec-head">
+          <div>
+            <span class="sp-sec-kicker" data-i18n="dash.kicker">01 • EXECUTIVE COMMAND DASHBOARD (MOCKUP)</span>
+            <h2 data-i18n="dash.title">5 KPI Overview and Annual Performance Filter</h2>
+          </div>
+          <div class="sp-scenario-switch" role="group" aria-label="Year filter">
+            <button type="button" class="sp-pill-btn" data-scenario="y24">2024</button>
+            <button type="button" class="sp-pill-btn" data-scenario="y25">2025</button>
+            <button type="button" class="sp-pill-btn is-active" data-scenario="y26">2026</button>
+          </div>
+        </div>
+
+        <div class="sp-kpi-grid-5" id="spKpiGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTELLIGENCE ANALYTICS GRAPHS ==================== -->
+    <section class="sp-section sp-section-tint" id="graphs">
+      <div class="sp-container">
+        <div class="sp-sec-head">
+          <div>
+            <span class="sp-sec-kicker" data-i18n="gr.kicker">02 • OPERATIONAL, REGIONAL AND ASSET GRAPHS</span>
+            <h2 data-i18n="gr.title">Monthly Trends, Regional Activity, Category Mix and Asset Valuation</h2>
+          </div>
+          <span class="sp-chip royal" id="spYearChip">FY 2026 Mockup</span>
+        </div>
+
+        <div class="sp-charts-grid">
+          <!-- Chart A: Monthly Operations & Case Clearance -->
+          <article class="sp-card sp-chart-card">
+            <div class="sp-card-head">
+              <div>
+                <h3 data-i18n="gr.trendTitle">Monthly Operations and Case Clearance</h3>
+                <p data-i18n="gr.trendSub">Sample logged operations vs completed dossiers across 12 months.</p>
+              </div>
+              <span class="sp-chip royal" id="spTrendReadout">1,240 Ops</span>
+            </div>
+            <div class="sp-chart-canvas-box">
+              <canvas id="spTrendCanvas" aria-label="Monthly Operations and Case Clearance"></canvas>
+            </div>
+            <div class="sp-legend">
+              <span><i class="dot royal"></i><span data-i18n="gr.legOps">Operations Logged</span></span>
+              <span><i class="dot emerald"></i><span data-i18n="gr.legCleared">Cases Cleared</span></span>
+            </div>
+          </article>
+
+          <!-- Chart B: Regional Activity Comparison -->
+          <article class="sp-card sp-chart-card">
+            <div class="sp-card-head">
+              <div>
+                <h3 data-i18n="gr.regTitle">Regional Activity Distribution</h3>
+                <p data-i18n="gr.regSub">Sample case volume comparison across five generic operating regions.</p>
+              </div>
+              <span class="sp-chip slate" data-i18n="gr.regBadge">5 Regions</span>
+            </div>
+            <div class="sp-chart-canvas-box">
+              <canvas id="spRegCanvas" aria-label="Regional Activity Distribution"></canvas>
+            </div>
+          </article>
+
+          <!-- Chart C: Category Breakdown (Doughnut) -->
+          <article class="sp-card sp-chart-card">
+            <div class="sp-card-head">
+              <div>
+                <h3 data-i18n="gr.catTitle">Case Classification Breakdown</h3>
+                <p data-i18n="gr.catSub">Proportional distribution across five sample operational categories.</p>
+              </div>
+              <span class="sp-chip sky" data-i18n="gr.catBadge">Category Share</span>
+            </div>
+            <div class="sp-chart-canvas-box">
+              <canvas id="spCatCanvas" aria-label="Case Classification Breakdown"></canvas>
+            </div>
+            <div class="sp-legend">
+              <span><i class="dot royal"></i><span>Type A</span></span>
+              <span><i class="dot rose"></i><span>Type B</span></span>
+              <span><i class="dot violet"></i><span>Type C</span></span>
+              <span><i class="dot emerald"></i><span>Type D</span></span>
+              <span><i class="dot sky"></i><span>Type E</span></span>
+            </div>
+          </article>
+
+          <!-- Chart D: Monthly Asset Valuation -->
+          <article class="sp-card sp-chart-card">
+            <div class="sp-card-head">
+              <div>
+                <h3 data-i18n="gr.assetTitle">Monthly Tracked Asset Valuation (RM)</h3>
+                <p data-i18n="gr.assetSub">Sample estimated value of tracked assets logged per month (RM Millions).</p>
+              </div>
+              <span class="sp-chip emerald" id="spAssetReadout">RM 24.60M</span>
+            </div>
+            <div class="sp-chart-canvas-box">
+              <canvas id="spAssetCanvas" aria-label="Monthly Tracked Asset Valuation"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GEOSPATIAL RADAR MAP & NETWORK LINK GRAPH ==================== -->
+    <section class="sp-section" id="visuals">
+      <div class="sp-container">
+        <div class="sp-sec-head">
+          <div>
+            <span class="sp-sec-kicker" data-i18n="vis.kicker">03 • GEOSPATIAL RADAR MAP AND LINK ANALYSIS (MOCKUP)</span>
+            <h2 data-i18n="vis.title">Live Radar Sectors and Interactive Entity Network Graph</h2>
+          </div>
+
+          <div class="sp-inline-controls">
+            <div class="sp-seg-group" role="group" aria-label="Earth basemap">
+              <button type="button" class="sp-seg-btn is-active" data-basemap="satellite"><i class="fa-solid fa-satellite"></i> <span data-i18n="vis.baseSat">Satellite</span></button>
+              <button type="button" class="sp-seg-btn" data-basemap="hybrid"><i class="fa-solid fa-earth-asia"></i> <span data-i18n="vis.baseHybrid">Earth Hybrid</span></button>
+              <button type="button" class="sp-seg-btn" data-basemap="terrain"><i class="fa-solid fa-mountain"></i> <span data-i18n="vis.baseTerrain">Terrain</span></button>
+            </div>
+            <button type="button" class="sp-pill-btn" id="spMeasureBtn"><i class="fa-solid fa-ruler"></i> <span data-i18n="vis.measure">Measure</span></button>
+          </div>
+        </div>
+
+        <div class="sp-visuals-grid">
+          <!-- Left: Real Leaflet Radar Hotspot Map -->
+          <div class="sp-card sp-viewport-card">
+            <div class="sp-vp-head">
+              <span class="sp-vp-title"><i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="vis.radarTitle">Geospatial Radar Sectors (Leaflet GIS)</span></span>
+              <span class="sp-chip amber" id="spMeasureReadout" style="display:none;">0 m</span>
+            </div>
+            <div class="sp-2d-stage" id="spRadarMap"></div>
+            <div class="sp-sector-strip" id="spSectorStrip"></div>
+          </div>
+
+          <!-- Right: Interactive Dark Tactical Link Analysis Canvas -->
+          <div class="sp-card sp-viewport-card sp-link-card">
+            <div class="sp-vp-head">
+              <span class="sp-vp-title" style="color:#f8fafc;"><i class="fa-solid fa-circle-nodes" style="color:#38bdf8;"></i> <span data-i18n="vis.linkTitle">Interactive Network Link Analysis (Sample Entities)</span></span>
+              <div class="sp-link-zoom">
+                <button type="button" id="spLinkZoomIn" aria-label="Zoom in">+</button>
+                <button type="button" id="spLinkZoomOut" aria-label="Zoom out">−</button>
+                <button type="button" id="spLinkReset" aria-label="Reset zoom"><i class="fa-solid fa-rotate-left"></i></button>
+              </div>
+            </div>
+            <div class="sp-link-stage" id="spLinkStage"></div>
+            <div class="sp-entity-panel" id="spEntityPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OPERATIONAL MODULE PILLARS ==================== -->
+    <section class="sp-section sp-section-tint" id="modules">
+      <div class="sp-container">
+        <div class="sp-sec-head">
+          <div>
+            <span class="sp-sec-kicker" data-i18n="mod.kicker">04 • SYSTEM ARCHITECTURE (ADMIN AND USER ACCESS EXCLUDED)</span>
+            <h2 data-i18n="mod.title">Core Operational Module Pillars at a Glance</h2>
+          </div>
+          <span class="sp-chip slate">
+            <i class="fa-solid fa-eye-slash"></i>
+            <span data-i18n="mod.excludedNote">System Admin and Access Control Excluded</span>
+          </span>
+        </div>
+
+        <div class="sp-module-groups" id="spModuleGroups"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="sp-footer">
+    <div class="sp-container sp-footer-row">
+      <div class="sp-footer-note">
+        <i class="fa-solid fa-lock"></i>
+        <span data-i18n="foot.note">Sample mockup data only. No real client or agency information is shown.</span>
+      </div>
+      <div class="sp-footer-actions">
+        <a href="index.html#projects" class="sp-btn-outline" data-i18n="nav.back">back to portfolio</a>
+        <a href="index.html#contact" class="sp-btn-primary" data-i18n="foot.cta">book a call →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="spin2.js?v=1"></script>
+</body>
+
+</html>
