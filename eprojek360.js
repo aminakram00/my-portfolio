@@ -1310,8 +1310,10 @@
     roadGroup: null,
     beacons: [],
     theta: 0.42,
-    phi: 0.86,
-    radius: 17.5,
+    phi: 0.78,
+    radius: 14.5,
+    targetX: 0,
+    targetZ: 0,
     autoRotate: true,
     gridMeta: null,
   };
@@ -1395,24 +1397,25 @@
     fillLight.position.set(-12, 10, -10);
     scene.add(fillLight);
 
-    // Compute exact Web Mercator tile window around DEMO_PLOTS
+    // Compute expanded Web Mercator tile window (+/-3 tiles) so Earth imagery fills 100% edge to edge with zero gaps
     const allLats = DEMO_PLOTS.flatMap((p) => p.ring.map((pt) => pt[0]));
     const allLngs = DEMO_PLOTS.flatMap((p) => p.ring.map((pt) => pt[1]));
     const zoom = 16;
     const nwPx = latLngToMercatorPx(Math.max(...allLats), Math.min(...allLngs), zoom);
     const sePx = latLngToMercatorPx(Math.min(...allLats), Math.max(...allLngs), zoom);
 
-    const minTx = Math.floor(nwPx.x / 256) - 1;
-    const maxTx = Math.floor(sePx.x / 256) + 1;
-    const minTy = Math.floor(nwPx.y / 256) - 1;
-    const maxTy = Math.floor(sePx.y / 256) + 1;
+    const minTx = Math.floor(nwPx.x / 256) - 3;
+    const maxTx = Math.floor(sePx.x / 256) + 3;
+    const minTy = Math.floor(nwPx.y / 256) - 3;
+    const maxTy = Math.floor(sePx.y / 256) + 3;
 
     const gridMinX = minTx * 256;
     const gridMinY = minTy * 256;
     const gridW = (maxTx - minTx + 1) * 256;
     const gridH = (maxTy - minTy + 1) * 256;
 
-    const worldScale = 22 / Math.max(gridW, gridH);
+    // Keep plots at the exact same world scale while surrounding terrain expands 4x wider
+    const worldScale = 22 / (4 * 256);
     const planeW = gridW * worldScale;
     const planeD = gridH * worldScale;
 
@@ -1424,9 +1427,13 @@
       };
     };
 
+    const centerPt = project(DEMO_CENTER.lat, DEMO_CENTER.lng);
+    threeState.targetX = centerPt.x;
+    threeState.targetZ = centerPt.z;
+
     threeState.gridMeta = { minTx, maxTx, minTy, maxTy, zoom, planeW, planeD, project };
 
-    // 1. Stitched Real Earth Satellite / Hybrid / Terrain Ground Plane
+    // 1. Stitched Real Earth Satellite / Hybrid / Terrain Ground Plane (edge-to-edge full coverage)
     const bundle = stitchEarthCanvasTexture(threeState.gridMeta, state.basemap);
     threeState.tileCancel = bundle.cancel;
 
@@ -1440,13 +1447,14 @@
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // Dark Slate 3D Terrain Pedestal Slab (exact match to RumahUnjah3DScene.jsx!)
-    const pedestal = new THREE.Mesh(
-      new THREE.BoxGeometry(planeW + 0.16, 0.72, planeD + 0.16),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 })
+    // Seamless surrounding terrain apron underneath so extreme angles never show empty cutouts
+    const apron = new THREE.Mesh(
+      new THREE.PlaneGeometry(240, 240),
+      new THREE.MeshStandardMaterial({ color: 0x355e41, roughness: 0.98 })
     );
-    pedestal.position.y = -0.37;
-    scene.add(pedestal);
+    apron.rotation.x = -Math.PI / 2;
+    apron.position.y = -0.04;
+    scene.add(apron);
 
     // 2. Irrigation Canal Ribbon
     const canalGroup = new THREE.Group();
@@ -1585,7 +1593,7 @@
       const dx = e.clientX - lx, dy = e.clientY - ly;
       if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
       threeState.theta -= dx * 0.0075;
-      threeState.phi = Math.max(0.14, Math.min(1.38, threeState.phi - dy * 0.0065));
+      threeState.phi = Math.max(0.14, Math.min(1.04, threeState.phi - dy * 0.0065));
       lx = e.clientX; ly = e.clientY;
     });
     dom.addEventListener('pointerup', (e) => {
@@ -1603,7 +1611,7 @@
     });
     dom.addEventListener('wheel', (e) => {
       e.preventDefault();
-      threeState.radius = Math.max(9.5, Math.min(28, threeState.radius + e.deltaY * 0.012));
+      threeState.radius = Math.max(8.5, Math.min(19.5, threeState.radius + e.deltaY * 0.012));
     }, { passive: false });
 
     // Responsive resize observer
@@ -1618,13 +1626,13 @@
       if (threeState.autoRotate && !dragging) {
         threeState.theta += 0.0024;
       }
-      const { radius, phi, theta } = threeState;
+      const { radius, phi, theta, targetX, targetZ } = threeState;
       camera.position.set(
-        radius * Math.sin(phi) * Math.sin(theta),
+        targetX + radius * Math.sin(phi) * Math.sin(theta),
         radius * Math.cos(phi),
-        radius * Math.sin(phi) * Math.cos(theta)
+        targetZ + radius * Math.sin(phi) * Math.cos(theta)
       );
-      camera.lookAt(0, 0.1, 0);
+      camera.lookAt(targetX, 0.1, targetZ);
 
       beacons.forEach((b, i) => {
         const sc = 1 + Math.sin(now * 0.005 + i) * 0.22;
@@ -1886,16 +1894,16 @@
     btn.addEventListener('click', () => {
       const mode = btn.getAttribute('data-cam');
       document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (mode === 'iso') { threeState.theta = 0.42; threeState.phi = 0.86; threeState.radius = 17.5; }
-      if (mode === 'top') { threeState.theta = 0.001; threeState.phi = 0.16; threeState.radius = 20.5; }
-      if (mode === 'low') { threeState.theta = -0.68; threeState.phi = 1.12; threeState.radius = 14.5; }
+      if (mode === 'iso') { threeState.theta = 0.42; threeState.phi = 0.78; threeState.radius = 14.5; }
+      if (mode === 'top') { threeState.theta = 0.001; threeState.phi = 0.16; threeState.radius = 17.0; }
+      if (mode === 'low') { threeState.theta = -0.68; threeState.phi = 1.02; threeState.radius = 12.0; }
     });
   });
 
-  document.getElementById('epZoomIn')?.addEventListener('click', () => { threeState.radius = Math.max(9.5, threeState.radius - 2); });
-  document.getElementById('epZoomOut')?.addEventListener('click', () => { threeState.radius = Math.min(28, threeState.radius + 2); });
+  document.getElementById('epZoomIn')?.addEventListener('click', () => { threeState.radius = Math.max(8.5, threeState.radius - 1.8); });
+  document.getElementById('epZoomOut')?.addEventListener('click', () => { threeState.radius = Math.min(19.5, threeState.radius + 1.8); });
   document.getElementById('epCamReset')?.addEventListener('click', () => {
-    threeState.theta = 0.42; threeState.phi = 0.86; threeState.radius = 17.5;
+    threeState.theta = 0.42; threeState.phi = 0.78; threeState.radius = 14.5;
   });
 
   const params = new URLSearchParams(window.location.search);
