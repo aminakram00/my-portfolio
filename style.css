@@ -659,72 +659,233 @@ button {
 }
 
 /* ==========================================================================
-   6. PROJECTS GRID
+   6. WORK SECTION — EDITORIAL PIXEL LAPTOP SHOWCASE
    ========================================================================== */
-.px-projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+.px-work-section {
+  padding: 96px 0 92px;
 }
 
-.px-project-card {
+.px-work-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 28px 44px;
+  margin-bottom: 58px;
+}
+
+.px-work-title {
+  font-size: clamp(3rem, 6.2vw, 4.9rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-transform: lowercase;
+}
+
+.px-work-title span {
+  display: block;
+}
+
+.px-work-lead {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  max-width: 440px;
+  padding-bottom: 6px;
+}
+
+.px-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 46px;
+}
+
+.px-work-item {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
-.px-project-media {
+/* Authentic Stepped Pixel-Art Laptop Mockup */
+.px-laptop {
+  display: block;
+  width: 100%;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.px-laptop:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 12px 18px rgba(28, 36, 49, 0.14));
+}
+
+.px-laptop-lid {
   position: relative;
-  aspect-ratio: 16 / 9;
-  background: #0d1628;
-  border-bottom: 3px solid var(--color-ink);
-  overflow: hidden;
+  width: 88%;
+  margin: 0 auto;
+  background: var(--color-ink);
+  padding: 12px 10px 10px;
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% 100%, 0 100%
+  );
 }
 
-.px-project-media img {
+.px-laptop-lid::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: #475569;
+}
+
+.px-laptop-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+  border: 2px solid #111827;
+}
+
+.px-laptop-screen img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.35s ease;
 }
 
-.px-card-hover:hover .px-project-media img {
+.px-laptop:hover .px-laptop-screen img {
   transform: scale(1.03);
 }
 
-.px-media-tag {
+.px-laptop-hover-pill {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border: 2px solid var(--color-ink);
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  background: rgba(28, 36, 49, 0.92);
+  color: var(--color-paper);
+  border: 2px solid var(--color-paper);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
 }
 
-.px-project-body {
-  padding: 20px;
+.px-laptop:hover .px-laptop-hover-pill,
+.px-laptop:focus-visible .px-laptop-hover-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.px-laptop-base {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-items: center;
 }
 
-.px-card-title {
-  font-size: 1.65rem;
-  line-height: 1.05;
+.px-laptop-deck {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #b8c1d1 0%, #8f9aae 100%);
+  border: 3px solid var(--color-ink);
+  border-top-width: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%,
+    3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px)
+  );
+}
+
+.px-laptop-notch {
+  width: 16%;
+  height: 4px;
+  background: #475569;
+  display: block;
+}
+
+.px-laptop-foot {
+  width: 93%;
+  height: 5px;
+  background: var(--color-ink);
+}
+
+/* Minimal Editorial Meta Under Laptop */
+.px-work-meta {
+  margin-top: 18px;
+  padding: 0 2px;
+}
+
+.px-work-name {
+  font-size: 1.9rem;
+  line-height: 1.02;
   color: var(--color-ink);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
-.px-card-desc {
-  font-size: 0.92rem;
+.px-work-name a {
+  transition: color 0.16s ease;
+}
+
+.px-work-name a:hover {
+  color: var(--color-grass-dark);
+}
+
+.px-work-sub {
+  font-size: 0.93rem;
+  line-height: 1.48;
   color: var(--color-ink-soft);
-  margin-bottom: 16px;
 }
 
+.px-work-links {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.px-work-link {
+  cursor: pointer;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.px-work-link.is-primary {
+  color: var(--color-grass-dark);
+}
+
+.px-work-link:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-ink);
+}
+
+.px-work-link.is-primary:hover {
+  color: var(--color-grass-dark);
+  border-bottom-color: var(--color-grass-dark);
+}
+
+.px-work-sep {
+  color: var(--color-line);
+  font-weight: 700;
+}
+
+/* Shared Tag Chips (used in Modals & Skills) */
 .px-tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -743,14 +904,6 @@ button {
   font-size: 0.73rem;
   font-weight: 600;
   color: var(--color-ink);
-}
-
-.px-card-foot {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
 }
 
 /* ==========================================================================
@@ -1636,11 +1789,22 @@ button {
     display: inline-block;
   }
 
+  .px-work-head,
   .px-exp-shell,
   .px-impact-grid,
   .px-about-grid,
   .px-pub-grid {
     grid-template-columns: 1fr;
+  }
+
+  .px-work-head {
+    gap: 16px;
+    margin-bottom: 42px;
+  }
+
+  .px-work-lead {
+    max-width: 100%;
+    padding-bottom: 0;
   }
 
   .px-contact-strip {
@@ -1673,12 +1837,16 @@ button {
     padding: 5px 11px;
   }
 
-  .px-projects-grid,
+  .px-work-grid,
   .px-skills-grid,
   .px-lead-grid,
   .px-form-row,
   .px-contact-strip {
     grid-template-columns: 1fr;
+  }
+
+  .px-work-grid {
+    gap: 44px;
   }
 
   .px-about-profile,

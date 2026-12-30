@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="spHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070e21"/>
+      <stop offset="55%" stop-color="#112554"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <radialGradient id="spRadarBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="#f1f5f9"/>
+
+  <!-- Top Navbar -->
+  <rect width="800" height="44" fill="#0b1324"/>
+  <rect x="24" y="11" width="22" height="22" rx="6" fill="#2563eb"/>
+  <circle cx="35" cy="22" r="5" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+  <circle cx="35" cy="22" r="2" fill="#ffffff"/>
+  <text x="54" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">SPIN 2.0</text>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8">
+    <text x="292" y="26">Command</text>
+    <text x="372" y="26">Analytics</text>
+    <text x="448" y="26">Radar &amp; Links</text>
+    <text x="548" y="26">4 Pillars</text>
+  </g>
+  <rect x="692" y="12" width="84" height="20" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+  <text x="734" y="25.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#dbeafe">BM / EN</text>
+
+  <!-- Hero Banner -->
+  <rect x="0" y="44" width="800" height="226" fill="url(#spHero)"/>
+  <circle cx="720" cy="88" r="118" fill="#60a5fa" opacity="0.14"/>
+
+  <rect x="34" y="68" width="226" height="22" rx="11" fill="#ffffff" fill-opacity="0.12" stroke="#93c5fd" stroke-opacity="0.3"/>
+  <text x="147" y="82.5" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#bfdbfe" letter-spacing="0.8">INTELLIGENCE COMMAND PORTAL</text>
+
+  <text x="34" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#ffffff" letter-spacing="-0.6">SPIN 2.0</text>
+  <text x="34" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#bfdbfe">Geospatial Radar &amp; Link Analysis</text>
+  <text x="34" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#dbeafe" opacity="0.9">Modular intelligence cockpit with sector radar overlays, syndicate</text>
+  <text x="34" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#dbeafe" opacity="0.9">network graphs, case dossier tracking, and ChatSPIN AI assistant.</text>
+
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">
+    <rect x="34" y="228" width="82" height="24" rx="7" fill="#070e21" fill-opacity="0.58" stroke="#93c5fd" stroke-opacity="0.24"/>
+    <text x="75" y="244" text-anchor="middle">Leaflet Radar</text>
+    <rect x="124" y="228" width="84" height="24" rx="7" fill="#070e21" fill-opacity="0.58" stroke="#93c5fd" stroke-opacity="0.24"/>
+    <text x="166" y="244" text-anchor="middle">Link Graphs</text>
+    <rect x="216" y="228" width="86" height="24" rx="7" fill="#070e21" fill-opacity="0.58" stroke="#93c5fd" stroke-opacity="0.24"/>
+    <text x="259" y="244" text-anchor="middle">ChatSPIN AI</text>
+  </g>
+
+  <!-- Right KPI Tiles -->
+  <rect x="466" y="70" width="146" height="82" rx="12" fill="#ffffff"/>
+  <text x="480" y="92" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#64748b">RADAR SECTORS</text>
+  <text x="480" y="124" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#1d4ed8">4</text>
+  <text x="480" y="140" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Alpha to Delta live</text>
+
+  <rect x="624" y="70" width="142" height="82" rx="12" fill="#ffffff" fill-opacity="0.12" stroke="#93c5fd" stroke-opacity="0.28"/>
+  <text x="638" y="92" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#bfdbfe">ENTITY LINKS</text>
+  <text x="638" y="124" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">6 Nodes</text>
+  <text x="638" y="140" font-family="system-ui, sans-serif" font-size="10.5" fill="#dbeafe">Interactive graph</text>
+
+  <rect x="466" y="164" width="300" height="86" rx="12" fill="#ffffff" fill-opacity="0.12" stroke="#93c5fd" stroke-opacity="0.28"/>
+  <text x="482" y="186" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#bfdbfe">CHATSPIN AI BRIEFING</text>
+  <text x="482" y="212" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Automated Case Triage &amp; Executive Summary</text>
+  <text x="482" y="232" font-family="system-ui, sans-serif" font-size="10.5" fill="#dbeafe">4 operational pillars · Role restricted access</text>
+
+  <!-- Lower Split: Radar Map + Dark Link Analysis Graph -->
+  <!-- Left: Geospatial Radar -->
+  <rect x="34" y="288" width="356" height="192" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="311" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Geospatial Radar Sectors</text>
+  <rect x="50" y="322" width="324" height="144" rx="8" fill="url(#spRadarBg)"/>
+  <!-- Radar Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.6">
+    <line x1="50" y1="368" x2="374" y2="368"/>
+    <line x1="50" y1="418" x2="374" y2="418"/>
+    <line x1="158" y1="322" x2="158" y2="466"/>
+    <line x1="266" y1="322" x2="266" y2="466"/>
+  </g>
+  <!-- Sector Alpha (High) -->
+  <circle cx="195" cy="390" r="34" fill="#e11d48" fill-opacity="0.24" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="195" cy="390" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+  <rect x="148" y="344" width="94" height="16" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+  <text x="195" y="355" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#ffffff">Alpha · High</text>
+  <!-- Sector Bravo (Medium) -->
+  <circle cx="305" cy="356" r="24" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="305" cy="356" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Sector Charlie (Watch) -->
+  <circle cx="306" cy="432" r="22" fill="#3b82f6" fill-opacity="0.24" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="306" cy="432" r="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Sector Delta (Cleared) -->
+  <circle cx="102" cy="422" r="22" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="102" cy="422" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/>
+
+  <!-- Right: Dark Tactical Link Graph -->
+  <rect x="410" y="288" width="356" height="192" rx="12" fill="#0b1324" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="426" y="311" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Network Link Analysis</text>
+  <rect x="678" y="298" width="72" height="18" rx="9" fill="#1e3a8a"/>
+  <text x="714" y="310" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#93c5fd">6 ENTITIES</text>
+
+  <!-- Edges -->
+  <g stroke="#38bdf8" stroke-width="2">
+    <line x1="588" y1="348" x2="492" y2="394"/>
+    <line x1="588" y1="348" x2="684" y2="394" stroke-dasharray="5 4"/>
+    <line x1="588" y1="348" x2="588" y2="444" stroke-dasharray="5 4"/>
+    <line x1="492" y1="394" x2="492" y2="444" stroke="#475569"/>
+    <line x1="684" y1="394" x2="684" y2="444" stroke="#475569"/>
+    <line x1="588" y1="444" x2="684" y2="444" stroke="#475569"/>
+  </g>
+  <!-- Nodes -->
+  <g font-family="monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="588" cy="348" r="19" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="588" cy="348" r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+    <text x="588" y="352">E1</text>
+
+    <circle cx="492" cy="394" r="13" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+    <text x="492" y="398">E2</text>
+
+    <circle cx="684" cy="394" r="13" fill="#3b82f6" stroke="#ffffff" stroke-width="2"/>
+    <text x="684" y="398">E3</text>
+
+    <circle cx="492" cy="444" r="13" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
+    <text x="492" y="448">E4</text>
+
+    <circle cx="588" cy="444" r="13" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+    <text x="588" y="448">E6</text>
+
+    <circle cx="684" cy="444" r="13" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+    <text x="684" y="448">E5</text>
+  </g>
+</svg>

@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=pixel10">
+  <link rel="stylesheet" href="style.css?v=pixel11">
 </head>
 
 <body>
@@ -164,163 +164,167 @@
     </section>
 
     <!-- ==================== FEATURED WORK / PROJECTS ==================== -->
-    <section class="px-section" id="projects">
+    <section class="px-section px-work-section" id="projects">
       <div class="px-container">
-        <div class="px-section-head">
-          <span class="px-kicker" data-i18n="proj.tag">selected work</span>
-          <h2 class="px-heading font-pixel" data-i18n="proj.title">systems &amp; apps i've built.</h2>
-          <p class="px-lead" data-i18n="proj.lead">
-            websites, government platforms, 2D/3D GIS maps, and enterprise apps.
+        <div class="px-work-head">
+          <h2 class="px-work-title font-pixel">
+            <span data-i18n="proj.titleLine1">4 live systems.</span>
+            <span data-i18n="proj.titleLine2">a few favorites.</span>
+          </h2>
+          <p class="px-work-lead" data-i18n="proj.lead">
+            enterprise dashboards, 2D &amp; 3D GIS maps, and municipal platforms for agencies and teams. react,
+            asp.net core, leaflet and three.js when it makes sense.
           </p>
         </div>
 
-        <div class="px-projects-grid">
-          <!-- Project 1: eProjek360 -->
-          <div class="px-frame px-corners-2 px-card-hover">
-            <article class="px-card-inner px-corners px-project-card">
-              <div class="px-project-media">
-                <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System"
-                  loading="lazy">
-                <span class="px-media-tag px-corners">Smart Agriculture • 2026</span>
-              </div>
-              <div class="px-project-body">
-                <h3 class="px-card-title font-pixel" data-i18n="proj.eprojekTitle">eProjek360 — Integrated Project
-                  Management</h3>
-                <p class="px-card-desc" data-i18n="proj.eprojekDesc">
-                  Bilingual project management platform with interactive 2D and 3D Leaflet &amp; Three.js GIS maps,
-                  role based approval workflows, and EVM cost tracking.
-                </p>
-                <div class="px-tag-row">
-                  <span class="px-tag">React</span>
-                  <span class="px-tag">ASP.NET Core</span>
-                  <span class="px-tag">PostGIS</span>
-                  <span class="px-tag">Three.js</span>
-                </div>
-                <div class="px-card-foot">
-                  <a href="eprojek360.html" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
-                      <span data-i18n="proj.liveDemo">live showcase</span> →
-                    </span>
-                  </a>
-                  <button type="button" class="px-btn-wrap px-corners-2 view-project-btn" data-project="eprojek360">
-                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
-                      <span data-i18n="proj.openCase">case study</span> →
-                    </span>
-                  </button>
+        <div class="px-work-grid">
+          <!-- Work 1: eProjek360 -->
+          <article class="px-work-item">
+            <a href="eprojek360.html" class="px-laptop" aria-label="Open eProjek360 live showcase">
+              <div class="px-laptop-lid">
+                <div class="px-laptop-screen">
+                  <img src="assets/screen_eprojek360.svg?v=1"
+                    alt="eProjek360 executive dashboard and 3D GIS preview" loading="lazy">
+                  <span class="px-laptop-hover-pill">
+                    <span data-i18n="proj.liveDemo">live showcase</span> ↗
+                  </span>
                 </div>
               </div>
-            </article>
-          </div>
+              <div class="px-laptop-base" aria-hidden="true">
+                <div class="px-laptop-deck">
+                  <span class="px-laptop-notch"></span>
+                </div>
+                <div class="px-laptop-foot"></div>
+              </div>
+            </a>
+            <div class="px-work-meta">
+              <h3 class="px-work-name font-pixel">
+                <a href="eprojek360.html" data-i18n="proj.eprojekTitle">eProjek360</a>
+              </h3>
+              <p class="px-work-sub" data-i18n="proj.eprojekDesc">
+                project management, 2D &amp; 3D GIS · react, asp.net core, postgis · 2026
+              </p>
+              <div class="px-work-links">
+                <a href="eprojek360.html" class="px-work-link is-primary">
+                  <span data-i18n="proj.liveDemo">live showcase</span> →
+                </a>
+                <span class="px-work-sep" aria-hidden="true">·</span>
+                <button type="button" class="px-work-link view-project-btn" data-project="eprojek360"
+                  data-i18n="proj.openCase">case study</button>
+              </div>
+            </div>
+          </article>
 
-          <!-- Project 2: LAUT -->
-          <div class="px-frame px-corners-2 px-card-hover">
-            <article class="px-card-inner px-corners px-project-card">
-              <div class="px-project-media">
-                <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management and Licensing System"
-                  loading="lazy">
-                <span class="px-media-tag px-corners">Maritime Sector • 2026</span>
-              </div>
-              <div class="px-project-body">
-                <h3 class="px-card-title font-pixel" data-i18n="proj.lautTitle">LAUT — Maritime Vessel &amp; Licensing
-                </h3>
-                <p class="px-card-desc" data-i18n="proj.lautDesc">
-                  8-phase maritime platform covering vessel registration, digital inspections, QR-verified LNAV passes,
-                  FPX payments, and Leaflet geofencing.
-                </p>
-                <div class="px-tag-row">
-                  <span class="px-tag">React / Vite</span>
-                  <span class="px-tag">Tailwind CSS</span>
-                  <span class="px-tag">Leaflet GIS</span>
-                  <span class="px-tag">RBAC</span>
-                </div>
-                <div class="px-card-foot">
-                  <a href="laut.html" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
-                      <span data-i18n="proj.liveDemo">live showcase</span> →
-                    </span>
-                  </a>
-                  <button type="button" class="px-btn-wrap px-corners-2 view-project-btn" data-project="laut">
-                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
-                      <span data-i18n="proj.openCase">case study</span> →
-                    </span>
-                  </button>
+          <!-- Work 2: LAUT -->
+          <article class="px-work-item">
+            <a href="laut.html" class="px-laptop" aria-label="Open LAUT Maritime Portal live showcase">
+              <div class="px-laptop-lid">
+                <div class="px-laptop-screen">
+                  <img src="assets/screen_laut.svg?v=1"
+                    alt="LAUT maritime vessel and QR licensing portal preview" loading="lazy">
+                  <span class="px-laptop-hover-pill">
+                    <span data-i18n="proj.liveDemo">live showcase</span> ↗
+                  </span>
                 </div>
               </div>
-            </article>
-          </div>
+              <div class="px-laptop-base" aria-hidden="true">
+                <div class="px-laptop-deck">
+                  <span class="px-laptop-notch"></span>
+                </div>
+                <div class="px-laptop-foot"></div>
+              </div>
+            </a>
+            <div class="px-work-meta">
+              <h3 class="px-work-name font-pixel">
+                <a href="laut.html" data-i18n="proj.lautTitle">LAUT Maritime Portal</a>
+              </h3>
+              <p class="px-work-sub" data-i18n="proj.lautDesc">
+                maritime vessels, QR licensing · react, leaflet geofencing · 2026
+              </p>
+              <div class="px-work-links">
+                <a href="laut.html" class="px-work-link is-primary">
+                  <span data-i18n="proj.liveDemo">live showcase</span> →
+                </a>
+                <span class="px-work-sep" aria-hidden="true">·</span>
+                <button type="button" class="px-work-link view-project-btn" data-project="laut"
+                  data-i18n="proj.openCase">case study</button>
+              </div>
+            </div>
+          </article>
 
-          <!-- Project 3: SPIN 2.0 -->
-          <div class="px-frame px-corners-2 px-card-hover">
-            <article class="px-card-inner px-corners px-project-card">
-              <div class="px-project-media">
-                <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence and Case Management Portal"
-                  loading="lazy">
-                <span class="px-media-tag px-corners">Enforcement Sector • 2026</span>
-              </div>
-              <div class="px-project-body">
-                <h3 class="px-card-title font-pixel" data-i18n="proj.spinTitle">SPIN 2.0 — Narcotics Intelligence Portal
-                </h3>
-                <p class="px-card-desc" data-i18n="proj.spinDesc">
-                  25-module intelligence prototype with interactive Leaflet radar views, syndicate link-analysis graphs,
-                  RBAC, and built-in ChatSPIN AI assistant.
-                </p>
-                <div class="px-tag-row">
-                  <span class="px-tag">React / Vite</span>
-                  <span class="px-tag">Leaflet Radar</span>
-                  <span class="px-tag">Link Graphs</span>
-                  <span class="px-tag">ChatSPIN AI</span>
-                </div>
-                <div class="px-card-foot">
-                  <a href="spin2.html" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
-                      <span data-i18n="proj.liveDemo">live showcase</span> →
-                    </span>
-                  </a>
-                  <button type="button" class="px-btn-wrap px-corners-2 view-project-btn" data-project="spin2">
-                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
-                      <span data-i18n="proj.openCase">case study</span> →
-                    </span>
-                  </button>
+          <!-- Work 3: SPIN 2.0 -->
+          <article class="px-work-item">
+            <a href="spin2.html" class="px-laptop" aria-label="Open SPIN 2.0 Intelligence Portal live showcase">
+              <div class="px-laptop-lid">
+                <div class="px-laptop-screen">
+                  <img src="assets/screen_spin2.svg?v=1"
+                    alt="SPIN 2.0 intelligence radar and link analysis portal preview" loading="lazy">
+                  <span class="px-laptop-hover-pill">
+                    <span data-i18n="proj.liveDemo">live showcase</span> ↗
+                  </span>
                 </div>
               </div>
-            </article>
-          </div>
+              <div class="px-laptop-base" aria-hidden="true">
+                <div class="px-laptop-deck">
+                  <span class="px-laptop-notch"></span>
+                </div>
+                <div class="px-laptop-foot"></div>
+              </div>
+            </a>
+            <div class="px-work-meta">
+              <h3 class="px-work-name font-pixel">
+                <a href="spin2.html" data-i18n="proj.spinTitle">SPIN 2.0 Intelligence</a>
+              </h3>
+              <p class="px-work-sub" data-i18n="proj.spinDesc">
+                intelligence radar, link graphs · react, leaflet, chatspin ai · 2026
+              </p>
+              <div class="px-work-links">
+                <a href="spin2.html" class="px-work-link is-primary">
+                  <span data-i18n="proj.liveDemo">live showcase</span> →
+                </a>
+                <span class="px-work-sep" aria-hidden="true">·</span>
+                <button type="button" class="px-work-link view-project-btn" data-project="spin2"
+                  data-i18n="proj.openCase">case study</button>
+              </div>
+            </div>
+          </article>
 
-          <!-- Project 4: MBI GIS Dashboards -->
-          <div class="px-frame px-corners-2 px-card-hover">
-            <article class="px-card-inner px-corners px-project-card">
-              <div class="px-project-media">
-                <img src="assets/project_mbi.jpg" alt="MBI Geospatial Dashboards and Routing" loading="lazy">
-                <span class="px-media-tag px-corners">Majlis Bandaraya Ipoh • 2025</span>
-              </div>
-              <div class="px-project-body">
-                <h3 class="px-card-title font-pixel" data-i18n="proj.mbiTitle">MBI Geospatial Dashboards &amp; Routing
-                </h3>
-                <p class="px-card-desc" data-i18n="proj.mbiDesc">
-                  11 municipal dashboards and GIS maps across 4 Ipoh departments (PKS, PJB, PLB, PNB) covering
-                  compounds, flash floods, realtime Waze potholes, MyNoRisk, and assessment tax.
-                </p>
-                <div class="px-tag-row">
-                  <span class="px-tag">HTML5 / PHP / SQL</span>
-                  <span class="px-tag">REST APIs</span>
-                  <span class="px-tag">Leaflet &amp; Waze GIS</span>
-                  <span class="px-tag">4 Depts · 11 Apps</span>
-                </div>
-                <div class="px-card-foot">
-                  <a href="mbi.html" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
-                      <span data-i18n="proj.liveDemo">live showcase</span> →
-                    </span>
-                  </a>
-                  <button type="button" class="px-btn-wrap px-corners-2 view-project-btn" data-project="mbi">
-                    <span class="px-btn-face px-btn-ink px-btn-sm px-corners">
-                      <span data-i18n="proj.openCase">case study</span> →
-                    </span>
-                  </button>
+          <!-- Work 4: MBI Smart GIS -->
+          <article class="px-work-item">
+            <a href="mbi.html" class="px-laptop" aria-label="Open MBI Smart GIS Suite live showcase">
+              <div class="px-laptop-lid">
+                <div class="px-laptop-screen">
+                  <img src="assets/screen_mbi.svg?v=1"
+                    alt="MBI Smart GIS 4 municipal departments and 11 dashboards preview" loading="lazy">
+                  <span class="px-laptop-hover-pill">
+                    <span data-i18n="proj.liveDemo">live showcase</span> ↗
+                  </span>
                 </div>
               </div>
-            </article>
-          </div>
+              <div class="px-laptop-base" aria-hidden="true">
+                <div class="px-laptop-deck">
+                  <span class="px-laptop-notch"></span>
+                </div>
+                <div class="px-laptop-foot"></div>
+              </div>
+            </a>
+            <div class="px-work-meta">
+              <h3 class="px-work-name font-pixel">
+                <a href="mbi.html" data-i18n="proj.mbiTitle">MBI Smart GIS Suite</a>
+              </h3>
+              <p class="px-work-sub" data-i18n="proj.mbiDesc">
+                11 municipal dashboards &amp; GIS · php, sql, waze live feed · 2025
+              </p>
+              <div class="px-work-links">
+                <a href="mbi.html" class="px-work-link is-primary">
+                  <span data-i18n="proj.liveDemo">live showcase</span> →
+                </a>
+                <span class="px-work-sep" aria-hidden="true">·</span>
+                <button type="button" class="px-work-link view-project-btn" data-project="mbi"
+                  data-i18n="proj.openCase">case study</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1015,7 +1019,7 @@
   <div id="toastContainer" class="px-toast-container" aria-live="polite"></div>
 
   <!-- Interaction & Strolling Avatar Engine -->
-  <script src="script.js?v=pixel10"></script>
+  <script src="script.js?v=pixel11"></script>
 </body>
 
 </html>
