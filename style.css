@@ -1617,6 +1617,41 @@ button {
   border-color: var(--color-grass);
 }
 
+.px-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.px-form-hint {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-ink-soft);
+  margin-top: -4px;
+}
+
+.px-form-status {
+  padding: 14px 16px;
+  background: var(--color-grass-soft);
+  border: 2.5px solid var(--color-ink);
+  font-size: 0.88rem;
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.px-form-status[hidden] {
+  display: none;
+}
+
+.px-form-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .px-footer {
   padding: 34px 0;
   background: var(--color-paper);

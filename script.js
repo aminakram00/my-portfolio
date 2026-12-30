@@ -119,7 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "contact.emailLabel": "your email",
       "contact.subjectLabel": "what are we building?",
       "contact.messageLabel": "message",
-      "contact.sendBtn": "send message",
+      "contact.sendBtn": "send to email & WhatsApp",
+      "contact.waBtn": "WhatsApp directly",
+      "contact.formHint": "Delivers respondent details to alaminakram21@gmail.com and opens WhatsApp (+60 11-2382 4021).",
 
       "modal.close": "close",
       "modal.discuss": "book a call"
@@ -199,7 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "contact.emailLabel": "e-mel anda",
       "contact.subjectLabel": "apa yang ingin dibina?",
       "contact.messageLabel": "mesej",
-      "contact.sendBtn": "hantar mesej",
+      "contact.sendBtn": "hantar ke e-mel & WhatsApp",
+      "contact.waBtn": "WhatsApp terus",
+      "contact.formHint": "Menghantar maklumat responden ke alaminakram21@gmail.com dan membuka WhatsApp (+60 11-2382 4021).",
 
       "modal.close": "tutup",
       "modal.discuss": "hubungi saya"
@@ -821,30 +825,137 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // -------------------------------------------------------------------------
-  // 8. Contact Form & Toast
+  // 8. Contact Form (Email via FormSubmit + Direct WhatsApp) & Toast
   // -------------------------------------------------------------------------
   const toastContainer = document.getElementById('toastContainer');
   function showToast(msg) {
     if (!toastContainer) return;
     const t = document.createElement('div');
     t.className = 'px-toast';
-    t.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--meadow);"></i><span>${msg}</span>`;
+    t.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--color-grass);"></i><span>${msg}</span>`;
     toastContainer.appendChild(t);
-    setTimeout(() => t.remove(), 3000);
+    setTimeout(() => t.remove(), 3600);
   }
 
+  const TARGET_EMAIL = 'alaminakram21@gmail.com';
+  const TARGET_WA_NUM = '601123824021';
   const contactForm = document.getElementById('contactForm');
+  const submitFormBtn = document.getElementById('submitFormBtn');
+  const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+  const formStatusBox = document.getElementById('formStatusBox');
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
+  async function dispatchInquiry({ openWaImmediately = true } = {}) {
+    if (!contactForm) return;
+    if (!contactForm.reportValidity()) return;
+
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const subject = document.getElementById('contactSubject').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+
+    const waText =
+      `Hi Al-Amin! New inquiry from amindev portfolio:\n\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Topic: ${subject}\n` +
+      `Message:\n${message}`;
+    const waUrl = `https://wa.me/${TARGET_WA_NUM}?text=${encodeURIComponent(waText)}`;
+
+    const mailBody =
+      `Respondent Details\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Topic: ${subject}\n\n` +
+      `Message:\n${message}`;
+    const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent('[Portfolio Inquiry] ' + subject + ' from ' + name)}&body=${encodeURIComponent(mailBody)}`;
+
+    // Open WhatsApp synchronously within the click gesture so browsers do not block the tab
+    if (openWaImmediately) {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    if (submitFormBtn) submitFormBtn.disabled = true;
+    if (sendWhatsappBtn) sendWhatsappBtn.disabled = true;
+
+    if (formStatusBox) {
+      formStatusBox.hidden = false;
+      formStatusBox.innerHTML =
+        `<div><strong>Sending your details...</strong> Delivering to <strong>${TARGET_EMAIL}</strong> and opening WhatsApp (<strong>+60 11-2382 4021</strong>).</div>`;
+    }
+
+    let emailDelivered = false;
+    try {
+      const resp = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          topic: subject,
+          message,
+          _replyto: email,
+          _subject: `[Portfolio Inquiry] ${subject} (${name})`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      emailDelivered = resp.ok && (data.success === 'true' || data.success === true);
+    } catch {
+      emailDelivered = false;
+    }
+
+    if (submitFormBtn) submitFormBtn.disabled = false;
+    if (sendWhatsappBtn) sendWhatsappBtn.disabled = false;
+
+    const statusTitle = emailDelivered
+      ? `Details sent to ${TARGET_EMAIL} and prepared for WhatsApp (+60 11-2382 4021).`
+      : `WhatsApp (+60 11-2382 4021) opened. Use the email button below to also send directly to ${TARGET_EMAIL}.`;
+
+    if (formStatusBox) {
+      formStatusBox.hidden = false;
+      formStatusBox.innerHTML = `
+        <div><strong>${escapeHtml(statusTitle)}</strong></div>
+        <div class="px-form-status-actions">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-btn-wrap px-corners-2">
+            <span class="px-btn-face px-btn-grass px-btn-sm px-corners"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp ↗</span>
+          </a>
+          <a href="${mailtoUrl}" class="px-btn-wrap px-corners-2">
+            <span class="px-btn-face px-btn-paper px-btn-sm px-corners"><i class="fa-regular fa-envelope"></i> Open Email App</span>
+          </a>
+        </div>
+      `;
+    }
+
+    showToast(emailDelivered ? 'Sent to email and opened WhatsApp!' : 'WhatsApp opened with your details!');
+    if (emailDelivered) {
+      contactForm.reset();
+    }
+  }
+
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('contactName').value;
-      const email = document.getElementById('contactEmail').value;
-      const subject = document.getElementById('contactSubject').value;
-      const message = document.getElementById('contactMessage').value;
-      const body = encodeURIComponent(`From: ${name} (${email})\n\nSubject: ${subject}\n\nMessage:\n${message}`);
-      window.location.href = `mailto:alaminakram21@gmail.com?subject=${encodeURIComponent(subject + ' - ' + name)}&body=${body}`;
-      showToast('Opening your email app, or message me on WhatsApp!');
-      contactForm.reset();
+      dispatchInquiry({ openWaImmediately: true });
+    });
+  }
+
+  if (sendWhatsappBtn) {
+    sendWhatsappBtn.addEventListener('click', () => {
+      dispatchInquiry({ openWaImmediately: true });
     });
   }
 });
