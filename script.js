@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.spinTitle": "SPIN 2.0 — Narcotics Intelligence Portal",
       "proj.spinDesc": "25-module intelligence prototype with interactive Leaflet radar views, syndicate link-analysis graphs, RBAC, and built-in ChatSPIN AI assistant.",
       "proj.mbiTitle": "MBI Geospatial Dashboards & Routing",
-      "proj.mbiDesc": "Three interactive municipal dashboards with color-coded pins, heatmaps, multi-criteria search, Google Maps routing, and fast REST APIs.",
+      "proj.mbiDesc": "11 municipal dashboards and GIS maps across 4 Ipoh departments (PKS, PJB, PLB, PNB) covering compounds, flash floods, realtime Waze potholes, MyNoRisk, and assessment tax.",
 
       "exp.tag": "industry record",
       "exp.title": "where i've worked.",
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "proj.spinTitle": "SPIN 2.0 — Portal Risikan Narkotik",
       "proj.spinDesc": "Prototaip 25 modul dengan paparan radar geospatial Leaflet, graf pautan sindiket, RBAC, dan pembantu AI ChatSPIN.",
       "proj.mbiTitle": "Papan Pemuka Geospatial & Laluan MBI",
-      "proj.mbiDesc": "Tiga papan pemuka perbandaran dengan pin berkod warna, peta haba, carian berbilang kriteria, laluan Google Maps, dan REST API pantas.",
+      "proj.mbiDesc": "11 papan pemuka dan peta GIS perbandaran merentasi 4 jabatan Ipoh (PKS, PJB, PLB, PNB) merangkumi kompaun, banjir kilat, jalan berlubang Waze masa nyata, MyNoRisk, dan cukai taksiran.",
 
       "exp.tag": "REKOD INDUSTRI",
       "exp.title": "pengalaman kerja.",
@@ -784,16 +784,25 @@ document.addEventListener('DOMContentLoaded', () => {
       html: `
         <img src="assets/project_mbi.jpg" alt="MBI Municipal GIS Dashboards" class="px-modal-img">
         <h4>Platform Overview</h4>
-        <p>Designed and built 3 interactive web dashboards and GIS mapping applications for municipal departments using <strong>HTML5, CSS3, JavaScript, PHP, and SQL</strong> — handling delivery from Figma wireframes to final stakeholder presentations.</p>
+        <p>Built and integrated 11 interactive municipal dashboards and GIS mapping applications across 4 MBI departments (<strong>PKS, PJB, PLB, and PNB</strong>) using <strong>HTML5, CSS3, JavaScript, PHP, SQL, and REST APIs</strong> — covering compounds, flash flood response, realtime Waze pothole feeds, MyNoRisk premises inspection, and assessment tax analytics.</p>
         <h4>Key Highlights</h4>
         <ul>
-          <li><strong>Multi-Layer GIS Visualization:</strong> Color-coded pins, heatmaps, multi-criteria search, and Google Maps API routing for field teams.</li>
-          <li><strong>REST API &amp; Query Optimization:</strong> Connected front-end dashboards to internal databases via REST APIs and optimized SQL queries &amp; map coordinate rendering for faster load times.</li>
+          <li><strong>4 Municipal Departments (11 Apps):</strong> PKS Enforcement Compounds, PJB Flash Flood &amp; Waze Pothole Realtime/Report/GIS, PLB MyNoRisk &amp; GIS, and PNB Assessment Tax Dashboard &amp; GIS.</li>
+          <li><strong>Multi Layer GIS &amp; Dispatch Routing:</strong> Color coded pins, hotspot overlays, multi criteria search, and field dispatch routing for Ipoh municipal crews.</li>
+          <li><strong>REST API &amp; Query Optimization:</strong> Connected front end dashboards to internal databases via REST APIs and optimized SQL queries &amp; map coordinate rendering for faster load times.</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: All showcase metrics and map coordinates use sanitized mockup data. Real municipal and taxpayer records are kept private and confidential.</em></p>
         <div class="px-tag-row">
-          <span class="px-tag">3 Municipal Apps</span>
-          <span class="px-tag">Google Maps API</span>
+          <span class="px-tag">4 Depts · 11 Apps</span>
+          <span class="px-tag">Waze &amp; Flood GIS</span>
           <span class="px-tag">Optimized REST APIs</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="mbi.html" class="px-btn-wrap px-corners-2">
+            <span class="px-btn-face px-btn-grass px-btn-sm px-corners">
+              open MBI showcase page →
+            </span>
+          </a>
         </div>
       `
     }

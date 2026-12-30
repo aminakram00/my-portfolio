@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>MBI Smart GIS: Municipal Dashboards, Waze Potholes and GIS Suite | amindev</title>
+  <meta name="description"
+    content="Interactive overview of the MBI municipal dashboard and GIS suite covering PKS Compounds, PJB Flash Flood and Waze Potholes, PLB MyNoRisk, and PNB Assessment Tax using sample mockup data.">
+  <link rel="icon" type="image/png" href="assets/amindev_favicon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/amindev_favicon.png?v=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="mbi.css?v=1">
+</head>
+
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="mb-header">
+    <div class="mb-container mb-header-row">
+      <div class="mb-header-left">
+        <a href="index.html#projects" class="mb-back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span data-i18n="nav.back">back to portfolio</span>
+        </a>
+        <div class="mb-brand">
+          <span class="mb-logo-mark"><i class="fa-solid fa-city"></i></span>
+          <div>
+            <strong>MBI Smart GIS</strong>
+            <small data-i18n="nav.sub">Municipal Suite Showcase</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mb-anchor-nav" aria-label="Page sections">
+        <a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        <a href="#graphs" data-i18n="nav.graphs">Analytics Graphs</a>
+        <a href="#map" data-i18n="nav.map">Interactive GIS</a>
+        <a href="#modules" data-i18n="nav.modules">11 Systems</a>
+      </nav>
+
+      <div class="mb-header-right">
+        <span class="mb-safe-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="nav.safe">Mockup Data Only</span>
+        </span>
+        <div class="mb-lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="mb-lang-btn" data-lang-btn="bm">BM</button>
+          <button type="button" class="mb-lang-btn is-active" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="mb-hero">
+      <div class="mb-container mb-hero-inner">
+        <div class="mb-hero-copy">
+          <span class="mb-kicker">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span data-i18n="hero.kicker">MUNICIPAL GEOSPATIAL SUITE • MOCKUP SHOWCASE</span>
+          </span>
+          <h1 data-i18n="hero.title">MBI Smart GIS: 4 Municipal Departments, 11 Dashboards and Maps</h1>
+          <p class="mb-hero-desc" data-i18n="hero.desc">
+            An interactive overview of the municipal web dashboards and GIS maps spanning PKS Compounds, PJB Flash
+            Flood and Waze Pothole monitoring, PLB MyNoRisk risk mapping, and PNB Assessment Tax tracking using
+            sample mockup data with no real taxpayer or municipal records shown.
+          </p>
+          <div class="mb-hero-tags">
+            <span><i class="fa-brands fa-html5"></i> HTML5 + CSS3 + JS</span>
+            <span><i class="fa-brands fa-php"></i> PHP + SQL</span>
+            <span><i class="fa-solid fa-map-pin"></i> Leaflet &amp; Maps Routing</span>
+            <span><i class="fa-solid fa-car-burst"></i> Waze Live Feed</span>
+            <span><i class="fa-solid fa-lock"></i> Sample Mockup Data</span>
+          </div>
+        </div>
+
+        <div class="mb-hero-stats">
+          <div class="mb-stat-card accent">
+            <span data-i18n="hero.stat1Label">Municipal Systems</span>
+            <strong>11 Apps</strong>
+            <small data-i18n="hero.stat1Sub">Across PKS, PJB, PLB and PNB</small>
+          </div>
+          <div class="mb-stat-card">
+            <span data-i18n="hero.stat2Label">Departments</span>
+            <strong>4 Units</strong>
+            <small data-i18n="hero.stat2Sub">Unified dashboard &amp; GIS view</small>
+          </div>
+          <div class="mb-stat-card">
+            <span data-i18n="hero.stat3Label">Live Telemetry</span>
+            <strong>Waze + Flood</strong>
+            <small data-i18n="hero.stat3Sub">Realtime alerts &amp; route history</small>
+          </div>
+          <div class="mb-stat-card">
+            <span data-i18n="hero.stat4Label">Language Support</span>
+            <strong>BM / EN</strong>
+            <small data-i18n="hero.stat4Sub">Full bilingual interface</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. DEPARTMENT SWITCHER & 5 KPI DASHBOARD ==================== -->
+    <section class="mb-section" id="dashboard">
+      <div class="mb-container">
+        <div class="mb-sec-head">
+          <div>
+            <span class="mb-sec-kicker" data-i18n="dash.kicker">01 • MUNICIPAL EXECUTIVE DASHBOARD (MOCKUP)</span>
+            <h2 id="mbDeptHeading">PKS: Enforcement Compound Dashboard and GIS</h2>
+          </div>
+          <div class="mb-dept-switch" role="tablist" aria-label="Select department">
+            <button type="button" class="mb-dept-btn is-active" data-dept="pks" role="tab">PKS · Compounds</button>
+            <button type="button" class="mb-dept-btn" data-dept="pjb" role="tab">PJB · Flood &amp; Waze</button>
+            <button type="button" class="mb-dept-btn" data-dept="plb" role="tab">PLB · MyNoRisk</button>
+            <button type="button" class="mb-dept-btn" data-dept="pnb" role="tab">PNB · Assessment Tax</button>
+          </div>
+        </div>
+
+        <div class="mb-kpi-grid-5" id="mbKpiGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DEPARTMENT ANALYTICS GRAPHS ==================== -->
+    <section class="mb-section mb-section-tint" id="graphs">
+      <div class="mb-container">
+        <div class="mb-sec-head">
+          <div>
+            <span class="mb-sec-kicker" data-i18n="gr.kicker">02 • LIVE DEPARTMENT ANALYTICS GRAPHS</span>
+            <h2 id="mbGraphsTitle">Trends, Zone Breakdown, Status Mix and Field Response SLA</h2>
+          </div>
+          <span class="mb-chip amber" id="mbDeptChip">PKS · 2 Applications</span>
+        </div>
+
+        <div class="mb-charts-grid">
+          <!-- Chart A: Monthly Trend -->
+          <article class="mb-card mb-chart-card">
+            <div class="mb-card-head">
+              <div>
+                <h3 id="mbTrendTitle">Monthly Compound Notices vs Settled</h3>
+                <p id="mbTrendSub">Sample monthly enforcement volume across 12 months.</p>
+              </div>
+              <span class="mb-chip blue" id="mbTrendBadge">12 Months</span>
+            </div>
+            <div class="mb-chart-canvas-box">
+              <canvas id="mbTrendCanvas" aria-label="Monthly department trend"></canvas>
+            </div>
+            <div class="mb-legend" id="mbTrendLegend"></div>
+          </article>
+
+          <!-- Chart B: Zone Comparison -->
+          <article class="mb-card mb-chart-card">
+            <div class="mb-card-head">
+              <div>
+                <h3 id="mbZoneTitle">Activity Across Municipal Zones</h3>
+                <p id="mbZoneSub">Sample distribution across five Ipoh city operating zones.</p>
+              </div>
+              <span class="mb-chip slate" data-i18n="gr.zonesBadge">5 City Zones</span>
+            </div>
+            <div class="mb-chart-canvas-box">
+              <canvas id="mbZoneCanvas" aria-label="Activity across municipal zones"></canvas>
+            </div>
+          </article>
+
+          <!-- Chart C: Category / Risk / Payment Mix -->
+          <article class="mb-card mb-chart-card">
+            <div class="mb-card-head">
+              <div>
+                <h3 id="mbMixTitle">Status Breakdown</h3>
+                <p id="mbMixSub">Proportional split across sample operational statuses.</p>
+              </div>
+              <span class="mb-chip emerald" data-i18n="gr.mixBadge">Status Share</span>
+            </div>
+            <div class="mb-chart-canvas-box">
+              <canvas id="mbMixCanvas" aria-label="Status breakdown"></canvas>
+            </div>
+            <div class="mb-legend" id="mbMixLegend"></div>
+          </article>
+
+          <!-- Chart D: SLA / Resolution Benchmark -->
+          <article class="mb-card mb-chart-card">
+            <div class="mb-card-head">
+              <div>
+                <h3 id="mbSlaTitle">Field Response &amp; Resolution Benchmark</h3>
+                <p id="mbSlaSub">Zone resolution rates monitored against the 85% municipal SLA target.</p>
+              </div>
+              <span class="mb-chip amber" data-i18n="gr.slaBadge">85% Target</span>
+            </div>
+            <div class="mb-chart-canvas-box">
+              <canvas id="mbSlaCanvas" aria-label="Field response benchmark"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE IPOH GIS & ROUTING MAP ==================== -->
+    <section class="mb-section" id="map">
+      <div class="mb-container">
+        <div class="mb-sec-head">
+          <div>
+            <span class="mb-sec-kicker" data-i18n="map.kicker">03 • INTERACTIVE IPOH MUNICIPAL GIS AND ROUTING (MOCKUP)</span>
+            <h2 data-i18n="map.title">Multi Department Pins, Flood &amp; Waze Hazards, Tax Parcels and Dispatch Routing</h2>
+          </div>
+
+          <div class="mb-inline-controls">
+            <div class="mb-seg-group" role="group" aria-label="Earth basemap">
+              <button type="button" class="mb-seg-btn is-active" data-basemap="hybrid"><i class="fa-solid fa-earth-asia"></i> <span data-i18n="map.baseHybrid">Earth Hybrid</span></button>
+              <button type="button" class="mb-seg-btn" data-basemap="satellite"><i class="fa-solid fa-satellite"></i> <span data-i18n="map.baseSat">Satellite</span></button>
+              <button type="button" class="mb-seg-btn" data-basemap="terrain"><i class="fa-solid fa-mountain"></i> <span data-i18n="map.baseTerrain">Terrain</span></button>
+            </div>
+            <button type="button" class="mb-pill-btn" id="mbRouteBtn"><i class="fa-solid fa-route"></i> <span data-i18n="map.route">Field Route</span></button>
+            <button type="button" class="mb-pill-btn" id="mbMeasureBtn"><i class="fa-solid fa-ruler"></i> <span data-i18n="map.measure">Measure</span></button>
+          </div>
+        </div>
+
+        <div class="mb-map-toolbar">
+          <div class="mb-layer-bar">
+            <button type="button" class="mb-layer-btn is-on" data-layer="pks"><i class="fa-solid fa-file-invoice-dollar"></i> <span>PKS Compounds</span></button>
+            <button type="button" class="mb-layer-btn is-on" data-layer="pjb"><i class="fa-solid fa-cloud-showers-heavy"></i> <span>PJB Flood &amp; Waze</span></button>
+            <button type="button" class="mb-layer-btn is-on" data-layer="plb"><i class="fa-solid fa-shield-heart"></i> <span>PLB MyNoRisk</span></button>
+            <button type="button" class="mb-layer-btn is-on" data-layer="pnb"><i class="fa-solid fa-building-columns"></i> <span>PNB Assessment Tax</span></button>
+          </div>
+          <span class="mb-chip amber" id="mbMeasureReadout" style="display:none;">0 m</span>
+        </div>
+
+        <div class="mb-map-shell">
+          <div class="mb-card mb-viewport-card">
+            <div class="mb-2d-stage" id="mbMap"></div>
+          </div>
+
+          <aside class="mb-card mb-inspector" id="mbInspector"></aside>
+        </div>
+
+        <div class="mb-gis-legend">
+          <span><i class="dot amber"></i><span>PKS Compounds</span></span>
+          <span><i class="dot rose"></i><span>PJB Waze Potholes &amp; Flood</span></span>
+          <span><i class="dot emerald"></i><span>PLB MyNoRisk Zones</span></span>
+          <span><i class="dot blue"></i><span>PNB Tax Parcels</span></span>
+          <span class="mb-gis-disclaimer"><i class="fa-solid fa-circle-info"></i> <span data-i18n="map.disclaimer">Public Ipoh city map with sample pins. No real municipal or taxpayer records are exposed.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ALL 4 DEPARTMENTS & 11 SYSTEMS ==================== -->
+    <section class="mb-section mb-section-tint" id="modules">
+      <div class="mb-container">
+        <div class="mb-sec-head">
+          <div>
+            <span class="mb-sec-kicker" data-i18n="mod.kicker">04 • COMPLETE MUNICIPAL SUITE ARCHITECTURE</span>
+            <h2 data-i18n="mod.title">All 11 Dashboards and GIS Applications Across 4 Departments</h2>
+          </div>
+          <span class="mb-chip slate" data-i18n="mod.hintChip">Click any department to preview live</span>
+        </div>
+
+        <div class="mb-module-groups" id="mbModuleGroups"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mb-footer">
+    <div class="mb-container mb-footer-row">
+      <div class="mb-footer-note">
+        <i class="fa-solid fa-lock"></i>
+        <span data-i18n="foot.note">Sample mockup data only. No real municipal or taxpayer information is shown.</span>
+      </div>
+      <div class="mb-footer-actions">
+        <a href="index.html#projects" class="mb-btn-outline" data-i18n="nav.back">back to portfolio</a>
+        <a href="index.html#contact" class="mb-btn-primary" data-i18n="foot.cta">book a call →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="mbi.js?v=1"></script>
+</body>
+
+</html>
