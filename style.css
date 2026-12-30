@@ -691,6 +691,9 @@ button {
   color: var(--color-ink-soft);
   max-width: 440px;
   padding-bottom: 6px;
+  text-align: justify;
+  text-justify: inter-word;
+  justify-self: end;
 }
 
 .px-work-grid {
@@ -1776,6 +1779,7 @@ button {
   .px-work-lead {
     max-width: 100%;
     padding-bottom: 0;
+    justify-self: start;
   }
 
   .px-contact-strip {
