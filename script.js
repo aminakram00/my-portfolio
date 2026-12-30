@@ -77,15 +77,15 @@ document.addEventListener('DOMContentLoaded', () => {
       "exp.saCard1Title": "Agency PoC Prototypes",
       "exp.saCard1Desc": "Built working government & regulatory PoC systems via modern web stacks & Antigravity IDE.",
       "exp.saCard2Title": "Smart Agri IoT Fieldwork",
-      "exp.saCard2Desc": "Deployed, configured & tested IoT sensors, on-site field hardware, and device-to-device links.",
-      "exp.saCard3Title": "Multi-Site Network Rollout",
+      "exp.saCard2Desc": "Deployed, configured & tested IoT sensors, on site field hardware, and device to device links.",
+      "exp.saCard3Title": "Multi Site Network Rollout",
       "exp.saCard3Desc": "Coordinated system requirements, stakeholder updates, and technical docs for government agencies.",
       "exp.mbiCard1Title": "3 Municipal Web & GIS Apps",
       "exp.mbiCard1Desc": "Designed and built 3 interactive web dashboards using HTML5, CSS3, JS, PHP & SQL from Figma to demo.",
-      "exp.mbiCard2Title": "Multi-Layer GIS Maps",
-      "exp.mbiCard2Desc": "Created color-coded pins, heatmaps, multi-criteria search & Google Maps API routing for field teams.",
+      "exp.mbiCard2Title": "Multi Layer GIS Maps",
+      "exp.mbiCard2Desc": "Created color coded pins, heatmaps, multi criteria search & Google Maps API routing for field teams.",
       "exp.mbiCard3Title": "Optimized REST APIs & SQL",
-      "exp.mbiCard3Desc": "Connected front-end dashboards to internal DBs, optimizing SQL queries & coordinate rendering.",
+      "exp.mbiCard3Desc": "Connected front end dashboards to internal DBs, optimizing SQL queries & coordinate rendering.",
 
       "skills.tag": "technical stack",
       "skills.title": "what i use.",
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       "about.tag": "a bit about me",
       "about.title": "a bit about me.",
-      "about.bio": "25, based in Ipoh, Perak. I build websites, full-stack enterprise web apps, 2D/3D GIS mapping systems, and connected IoT solutions — blending rapid AI-assisted prototyping with solid software engineering.",
+      "about.bio": "25, based in Ipoh, Perak. I build websites, full stack enterprise web apps, 2D and 3D GIS mapping systems, and connected IoT solutions, blending rapid AI assisted prototyping with solid software engineering.",
       "about.refTitle": "endorsed by",
 
       "contact.tag": "get in touch",
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       "about.tag": "sedikit tentang saya",
       "about.title": "sedikit tentang saya.",
-      "about.bio": "25 tahun, berpangkalan di Ipoh, Perak. Saya membina laman web, aplikasi perusahaan, sistem pemetaan GIS 2D/3D, dan penyelesaian IoT — menggabungkan prototaip pantas berbantukan AI dengan kejuruteraan perisian yang mantap.",
+      "about.bio": "25 tahun, berpangkalan di Ipoh, Perak. Saya membina laman web, aplikasi perusahaan, sistem pemetaan GIS 2D dan 3D, dan penyelesaian IoT, menggabungkan prototaip pantas berbantukan AI dengan kejuruteraan perisian yang mantap.",
       "about.refTitle": "disokong oleh",
 
       "contact.tag": "hubungi saya",
@@ -637,27 +637,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Live Ipoh / Malaysia Clock
-  const liveMytClock = document.getElementById('liveMytClock');
-  if (liveMytClock) {
-    function tickClock() {
-      try {
-        const str = new Intl.DateTimeFormat('en-MY', {
-          timeZone: 'Asia/Kuala_Lumpur',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        }).format(new Date());
-        liveMytClock.textContent = `${str} MYT`;
-      } catch {
-        liveMytClock.textContent = 'GMT+8 MYT';
-      }
-    }
-    tickClock();
-    setInterval(tickClock, 1000);
-  }
-
   // -------------------------------------------------------------------------
   // 6. Instant Skill Search (40 Skills)
   // -------------------------------------------------------------------------
@@ -696,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectDetails = {
     eprojek360: {
       tag: "Smart Agriculture • 2026 (Confidential Client)",
-      title: "eProjek360 — Integrated Project Management System",
+      title: "eProjek360: Integrated Project Management System",
       html: `
         <img src="assets/project_esawah.jpg" alt="eProjek360 Integrated Project Management System" class="px-modal-img">
         <h4>Platform Overview</h4>
@@ -724,20 +703,20 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     laut: {
       tag: "Maritime Sector • 2026 (Confidential Client)",
-      title: "LAUT — Maritime Vessel Management & Licensing System",
+      title: "LAUT: Maritime Vessel Management & Licensing System",
       html: `
         <img src="assets/project_laut.svg" alt="LAUT Maritime Vessel Management System" class="px-modal-img">
         <h4>Platform Overview</h4>
-        <p>Developed an 8-phase maritime web platform (<strong>React, Vite, Tailwind CSS</strong>) covering vessel registration, digital safety inspections, QR-verified navigation licensing (LNAV), and FPX payment workflows.</p>
+        <p>Developed an 8 phase maritime web platform (<strong>React, Vite, Tailwind CSS</strong>) covering vessel registration, digital safety inspections, QR verified navigation licensing (LNAV), and FPX payment workflows.</p>
         <h4>Key Highlights</h4>
         <ul>
-          <li><strong>Live Leaflet GIS &amp; Geofencing:</strong> Real-time vessel tracking with automated boundary geofencing alerts.</li>
-          <li><strong>QR-Verified LNAV Licensing:</strong> End-to-end digital inspection &amp; QR licensing workflow integrated with FPX payments.</li>
-          <li><strong>Enforcement Audit &amp; Analytics:</strong> Role-Based Access Control (RBAC), enforcement audit trails, and executive compliance dashboards.</li>
+          <li><strong>Live Leaflet GIS &amp; Geofencing:</strong> Real time vessel tracking with automated boundary geofencing alerts.</li>
+          <li><strong>QR Verified LNAV Licensing:</strong> End to end digital inspection &amp; QR licensing workflow integrated with FPX payments.</li>
+          <li><strong>Enforcement Audit &amp; Analytics:</strong> Role Based Access Control (RBAC), enforcement audit trails, and executive compliance dashboards.</li>
         </ul>
         <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: Client identity and operational records are kept private and confidential.</em></p>
         <div class="px-tag-row">
-          <span class="px-tag">8-Phase Workflow</span>
+          <span class="px-tag">8 Phase Workflow</span>
           <span class="px-tag">QR LNAV &amp; FPX</span>
           <span class="px-tag">Leaflet Geofencing</span>
         </div>
@@ -752,16 +731,16 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     spin2: {
       tag: "Enforcement Sector • 2026 (Confidential Client)",
-      title: "SPIN 2.0 — Narcotics Intelligence & Case Management Portal",
+      title: "SPIN 2.0: Narcotics Intelligence & Case Management Portal",
       html: `
         <img src="assets/project_spin2.svg" alt="SPIN 2.0 Narcotics Intelligence Portal" class="px-modal-img">
         <h4>Platform Overview</h4>
         <p>Engineered a modular web prototype (<strong>React, Vite, Tailwind CSS</strong>) spanning executive analytics, intelligence surveillance, field enforcement, investigation, and case dossier workflows with RBAC.</p>
         <h4>Key Highlights</h4>
         <ul>
-          <li><strong>Geospatial Radar &amp; Link Analysis:</strong> Interactive Leaflet radar views paired with visual link-analysis graphs.</li>
-          <li><strong>Built-In ChatSPIN AI Assistant:</strong> Conversational intelligence helper for rapid case triage and executive briefing summaries.</li>
-          <li><strong>Inter-Agency Workflows:</strong> Simulated inter-agency integrations and role-restricted access across operational modules.</li>
+          <li><strong>Geospatial Radar &amp; Link Analysis:</strong> Interactive Leaflet radar views paired with visual link analysis graphs.</li>
+          <li><strong>Built In ChatSPIN AI Assistant:</strong> Conversational intelligence helper for rapid case triage and executive briefing summaries.</li>
+          <li><strong>Inter Agency Workflows:</strong> Simulated inter agency integrations and role restricted access across operational modules.</li>
         </ul>
         <p style="font-size:0.85rem;color:var(--color-muted);margin-top:8px;"><em>Note: Agency identity and sensitive workflow details are kept private and confidential.</em></p>
         <div class="px-tag-row">
@@ -784,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
       html: `
         <img src="assets/project_mbi.jpg" alt="MBI Municipal GIS Dashboards" class="px-modal-img">
         <h4>Platform Overview</h4>
-        <p>Built and integrated 11 interactive municipal dashboards and GIS mapping applications across 4 MBI departments (<strong>PKS, PJB, PLB, and PNB</strong>) using <strong>HTML5, CSS3, JavaScript, PHP, SQL, and REST APIs</strong> — covering compounds, flash flood response, realtime Waze pothole feeds, MyNoRisk premises inspection, and assessment tax analytics.</p>
+        <p>Built and integrated 11 interactive municipal dashboards and GIS mapping applications across 4 MBI departments (<strong>PKS, PJB, PLB, and PNB</strong>) using <strong>HTML5, CSS3, JavaScript, PHP, SQL, and REST APIs</strong>, covering compounds, flash flood response, realtime Waze pothole feeds, MyNoRisk premises inspection, and assessment tax analytics.</p>
         <h4>Key Highlights</h4>
         <ul>
           <li><strong>4 Municipal Departments (11 Apps):</strong> PKS Enforcement Compounds, PJB Flash Flood &amp; Waze Pothole Realtime/Report/GIS, PLB MyNoRisk &amp; GIS, and PNB Assessment Tax Dashboard &amp; GIS.</li>
@@ -864,7 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = document.getElementById('contactMessage').value;
       const body = encodeURIComponent(`From: ${name} (${email})\n\nSubject: ${subject}\n\nMessage:\n${message}`);
       window.location.href = `mailto:alaminakram21@gmail.com?subject=${encodeURIComponent(subject + ' - ' + name)}&body=${body}`;
-      showToast('Opening your email app — or message me on WhatsApp!');
+      showToast('Opening your email app, or message me on WhatsApp!');
       contactForm.reset();
     });
   }
