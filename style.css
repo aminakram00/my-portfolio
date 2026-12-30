@@ -900,6 +900,7 @@ button {
   display: grid;
   grid-template-columns: 310px 1fr;
   gap: 24px;
+  align-items: stretch;
 }
 
 .px-exp-tabs {
@@ -975,22 +976,35 @@ button {
   color: var(--color-ink-soft);
 }
 
+.px-exp-panels {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .px-exp-panel {
   display: none;
+  height: 100%;
 }
 
 .px-exp-panel.active {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
 }
 
 .px-impact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  flex: 1;
   height: 100%;
+  align-items: stretch;
 }
 
 .px-mini-card {
+  height: 100%;
   padding: 18px;
   background: var(--color-paper);
   border: 2px solid var(--color-line);
