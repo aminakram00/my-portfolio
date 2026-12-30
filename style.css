@@ -139,11 +139,23 @@ button {
 /* Tactile Pixel-Notched Buttons */
 .px-btn-wrap {
   display: inline-block;
+  width: fit-content;
+  align-self: flex-start;
   background: var(--color-ink);
   padding: 3px;
   cursor: pointer;
   user-select: none;
   transition: transform 0.1s steps(2);
+}
+
+.px-btn-wrap.w-full {
+  display: block;
+  width: 100%;
+  align-self: stretch;
+}
+
+.px-btn-wrap.w-full .px-btn-face {
+  width: 100%;
 }
 
 .px-btn-wrap:hover {
@@ -1328,6 +1340,7 @@ button {
   padding: 20px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
 }
 
