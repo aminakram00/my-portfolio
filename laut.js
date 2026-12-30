@@ -281,16 +281,16 @@
     },
   };
 
-  // Generic public coastal bay demonstration area (open Straits bay — zero real agency coordinates!)
-  const BAY_CENTER = { lat: 4.212, lng: 100.568 };
+  // Generic public coastal strait demonstration area — all zones, vessels & routes strictly on open sea
+  const BAY_CENTER = { lat: 4.198, lng: 100.582 };
 
   const DEMO_VESSELS = [
-    { id: 'V01', name: 'Sample Ferry 01', type: { en: 'Passenger Ferry', bm: 'Feri Penumpang' }, zone: 'Zone A', speed: 14.2, status: 'valid', qr: 'LNAV 2026 0104', pos: [4.222, 100.556] },
-    { id: 'V02', name: 'Sample Cruiser 02', type: { en: 'Tourism Boat', bm: 'Bot Pelancongan' }, zone: 'Zone B', speed: 11.8, status: 'valid', qr: 'LNAV 2026 0219', pos: [4.205, 100.580] },
-    { id: 'V03', name: 'Sample Cargo 03', type: { en: 'Coastal Cargo', bm: 'Kargo Pesisir' }, zone: 'Zone A', speed: 9.4, status: 'valid', qr: 'LNAV 2026 0312', pos: [4.230, 100.578] },
-    { id: 'V04', name: 'Sample Patrol 04', type: { en: 'Patrol Craft', bm: 'Bot Rondaan' }, zone: 'Zone C', speed: 18.5, status: 'patrol', qr: 'UNIT PATROL 04', pos: [4.196, 100.552] },
-    { id: 'V05', name: 'Sample Charter 05', type: { en: 'Charter Vessel', bm: 'Vesel Sewa Khas' }, zone: 'Zone B', speed: 7.2, status: 'expiring', qr: 'LNAV 2026 0408', pos: [4.214, 100.592] },
-    { id: 'V06', name: 'Sample Utility 06', type: { en: 'Utility Barge', bm: 'Barge Utiliti' }, zone: 'Zone C', speed: 4.1, status: 'alert', qr: 'LNAV 2026 0511', pos: [4.189, 100.562] },
+    { id: 'V01', name: 'Sample Ferry 01', type: { en: 'Passenger Ferry', bm: 'Feri Penumpang' }, zone: 'Zone A', speed: 14.2, status: 'valid', qr: 'LNAV 2026 0104', pos: [4.231, 100.591] },
+    { id: 'V02', name: 'Sample Cruiser 02', type: { en: 'Tourism Boat', bm: 'Bot Pelancongan' }, zone: 'Zone B', speed: 11.8, status: 'valid', qr: 'LNAV 2026 0219', pos: [4.196, 100.592] },
+    { id: 'V03', name: 'Sample Cargo 03', type: { en: 'Coastal Cargo', bm: 'Kargo Pesisir' }, zone: 'Zone A', speed: 9.4, status: 'valid', qr: 'LNAV 2026 0312', pos: [4.218, 100.589] },
+    { id: 'V04', name: 'Sample Patrol 04', type: { en: 'Patrol Craft', bm: 'Bot Rondaan' }, zone: 'Zone C', speed: 18.5, status: 'patrol', qr: 'UNIT PATROL 04', pos: [4.174, 100.556] },
+    { id: 'V05', name: 'Sample Charter 05', type: { en: 'Charter Vessel', bm: 'Vesel Sewa Khas' }, zone: 'Zone B', speed: 7.2, status: 'expiring', qr: 'LNAV 2026 0408', pos: [4.183, 100.599] },
+    { id: 'V06', name: 'Sample Utility 06', type: { en: 'Utility Barge', bm: 'Barge Utiliti' }, zone: 'Zone C', speed: 4.1, status: 'alert', qr: 'LNAV 2026 0511', pos: [4.167, 100.569] },
   ];
 
   const DEMO_ZONES = [
@@ -298,34 +298,34 @@
       id: 'ZA',
       name: 'Zone A: Commercial Navigation',
       color: '#0284c7',
-      ring: [[4.238, 100.544], [4.238, 100.588], [4.214, 100.588], [4.214, 100.544]],
+      ring: [[4.240, 100.585], [4.240, 100.597], [4.210, 100.597], [4.210, 100.583]],
     },
     {
       id: 'ZB',
       name: 'Zone B: Tourism Corridor',
       color: '#10b981',
-      ring: [[4.214, 100.572], [4.214, 100.602], [4.194, 100.602], [4.194, 100.572]],
+      ring: [[4.208, 100.583], [4.208, 100.596], [4.194, 100.606], [4.174, 100.610], [4.174, 100.583]],
     },
     {
       id: 'ZC',
       name: 'Zone C: Restricted Conservation',
       color: '#e11d48',
-      ring: [[4.206, 100.538], [4.206, 100.568], [4.182, 100.568], [4.182, 100.538]],
+      ring: [[4.182, 100.542], [4.182, 100.578], [4.160, 100.578], [4.160, 100.542]],
     },
   ];
 
   const DEMO_PATROL_ROUTE = [
-    [4.228, 100.548],
-    [4.216, 100.566],
-    [4.202, 100.560],
-    [4.192, 100.578],
-    [4.210, 100.594],
+    [4.236, 100.592],
+    [4.216, 100.590],
+    [4.196, 100.592],
+    [4.178, 100.584],
+    [4.172, 100.558],
   ];
 
   const DEMO_JETTIES = [
-    { name: 'Sample Jetty North', pos: [4.234, 100.586] },
-    { name: 'Sample Jetty Central', pos: [4.212, 100.598] },
-    { name: 'Sample Jetty South', pos: [4.190, 100.576] },
+    { name: 'Sample Jetty North', pos: [4.228, 100.582] },
+    { name: 'Sample Jetty Central', pos: [4.210, 100.600] },
+    { name: 'Sample Jetty South', pos: [4.186, 100.579] },
   ];
 
   const state = {
