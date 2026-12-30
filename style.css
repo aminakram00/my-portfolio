@@ -679,9 +679,9 @@ button {
 
 .px-work-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
-  gap: 28px 44px;
+  gap: 28px 46px;
   margin-bottom: 58px;
 }
 
@@ -701,11 +701,12 @@ button {
   font-size: 1.02rem;
   line-height: 1.6;
   color: var(--color-ink-soft);
-  max-width: 440px;
+  width: 100%;
+  max-width: none;
   padding-bottom: 6px;
   text-align: justify;
   text-justify: inter-word;
-  justify-self: end;
+  justify-self: stretch;
 }
 
 .px-work-grid {
