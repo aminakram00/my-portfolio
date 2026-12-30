@@ -849,40 +849,11 @@ button {
 }
 
 .px-work-links {
-  margin-top: 10px;
-  display: inline-flex;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.px-work-link {
-  cursor: pointer;
-  color: var(--color-ink-soft);
-  font-weight: 600;
-  padding: 2px 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.px-work-link.is-primary {
-  color: var(--color-grass-dark);
-}
-
-.px-work-link:hover {
-  color: var(--color-ink);
-  border-bottom-color: var(--color-ink);
-}
-
-.px-work-link.is-primary:hover {
-  color: var(--color-grass-dark);
-  border-bottom-color: var(--color-grass-dark);
-}
-
-.px-work-sep {
-  color: var(--color-line);
-  font-weight: 700;
 }
 
 /* Shared Tag Chips (used in Modals & Skills) */
