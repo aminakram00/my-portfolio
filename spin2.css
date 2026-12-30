@@ -655,7 +655,8 @@ a {
   overflow: hidden;
   border: 1px solid #cbd5e1;
   background: #0e1840;
-  height: 360px;
+  flex: 1;
+  min-height: 360px;
   position: relative;
   z-index: 1;
 }
@@ -684,25 +685,51 @@ a {
 .sp-sector-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .sp-sector-btn {
   border: 1px solid var(--sp-line);
   background: #f8fafc;
   color: var(--sp-ink);
-  border-radius: 8px;
-  padding: 7px 6px;
-  font-size: 11px;
-  font-weight: 700;
+  border-radius: 10px;
+  padding: 9px 8px;
+  font-family: inherit;
   cursor: pointer;
-  text-align: center;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.sp-sector-btn:hover {
+  border-color: var(--sp-royal);
+}
+
+.sp-sector-btn-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sp-sector-btn-meta {
+  font-family: var(--sp-mono);
+  font-size: 10px;
+  color: var(--sp-subtle);
 }
 
 .sp-sector-btn.is-active {
   background: var(--sp-royal);
   border-color: var(--sp-royal);
   color: #ffffff;
+}
+
+.sp-sector-btn.is-active .sp-sector-btn-meta {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* Dark Tactical Link Analysis Card (matching LinkAnalysisCanvas.jsx) */
@@ -736,7 +763,8 @@ a {
 }
 
 .sp-link-stage {
-  height: 360px;
+  flex: 1;
+  min-height: 360px;
   border-radius: 11px;
   border: 1px solid #1e293b;
   background-color: #070d18;

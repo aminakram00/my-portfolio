@@ -283,10 +283,10 @@
 
   // Generic public urban junction demo coordinates (neutral mockup radar sectors)
   const RADAR_SECTORS = [
-    { id: 'S1', name: 'Sector Alpha', level: 'High', radius: 520, color: '#e11d48', pos: [4.5975, 101.0901] },
-    { id: 'S2', name: 'Sector Bravo', level: 'Medium', radius: 440, color: '#f59e0b', pos: [4.6062, 101.1045] },
-    { id: 'S3', name: 'Sector Charlie', level: 'Watch', radius: 400, color: '#2563eb', pos: [4.5880, 101.1060] },
-    { id: 'S4', name: 'Sector Delta', level: 'Cleared', radius: 360, color: '#10b981', pos: [4.5920, 101.0760] },
+    { id: 'S1', name: 'Sector Alpha', level: 'High', alerts: '4 alerts', radius: 520, color: '#e11d48', pos: [4.5975, 101.0901] },
+    { id: 'S2', name: 'Sector Bravo', level: 'Medium', alerts: '2 alerts', radius: 440, color: '#f59e0b', pos: [4.6062, 101.1045] },
+    { id: 'S3', name: 'Sector Charlie', level: 'Watch', alerts: '1 alert', radius: 400, color: '#2563eb', pos: [4.5880, 101.1060] },
+    { id: 'S4', name: 'Sector Delta', level: 'Cleared', alerts: 'Clear', radius: 360, color: '#10b981', pos: [4.5920, 101.0760] },
   ];
 
   // 100% anonymized sample network link entities (zero real names or IC numbers!)
@@ -631,6 +631,9 @@
     });
 
     updateRadarOverlays();
+    setTimeout(() => {
+      if (leafMap) leafMap.invalidateSize();
+    }, 100);
   }
 
   function setBasemap(key) {
@@ -705,7 +708,11 @@
     if (!strip) return;
     strip.innerHTML = RADAR_SECTORS.map((sec) => `
       <button type="button" class="sp-sector-btn ${sec.id === state.selectedSectorId ? 'is-active' : ''}" data-pick-sector="${sec.id}">
-        ${sec.name}
+        <span class="sp-sector-btn-top">
+          <i class="dot" style="background:${sec.color};"></i>
+          <span>${sec.name}</span>
+        </span>
+        <span class="sp-sector-btn-meta">${sec.level} · ${sec.alerts}</span>
       </button>
     `).join('');
 
@@ -752,12 +759,13 @@
 
         ${LINK_NODES.map((n) => {
           const isSel = n.id === active.id;
+          const lblY = n.id === 'E1' ? n.y - 34 : n.y + 36;
           return `
             <g data-link-node="${n.id}" style="cursor:pointer;">
               ${isSel ? `<circle cx="${n.x}" cy="${n.y}" r="29" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
               <circle cx="${n.x}" cy="${n.y}" r="22" fill="${n.color}" stroke="#ffffff" stroke-width="${isSel ? 3 : 1.8}"/>
               <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">${n.id}</text>
-              <text x="${n.x}" y="${n.y + 36}" text-anchor="middle" font-size="10" font-weight="700" fill="#e2e8f0">${n.code}</text>
+              <text x="${n.x}" y="${lblY}" text-anchor="middle" font-size="10" font-weight="700" fill="#e2e8f0">${n.code}</text>
             </g>
           `;
         }).join('')}
